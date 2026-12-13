@@ -1,5 +1,12 @@
 # Historial de Actualizaciones
 
+## 2026-12-13
+* **Migración a OKF v0.3 y perfil ODKN v0.3/v0.4**: se actualizó [index.md](index.md) a `okf_version: "0.3"` con configuración `x-odkn` (`base_uri`, `tlp_ceiling: TLP:CLEAR`, `trust_policy: gradual`, `prefixes` y `type_map`) y se añadió `.gitattributes` para finales de línea LF.
+* **Normalización de conceptos existentes**: se migraron los 27 conceptos existentes corrigiendo actores `sources[].author` (`org:bcb-bolivia`, `team:bcb-data`, `org:internet-archive`, `org:datosbolivia`), rutas con `/` inicial (OKF §6.2), etiqueta `TLP:CLEAR`, bloques `x-odkn` (`labels`, `coverage`, `metadata`, `contracts`, `distributions`, `lineage`, `relations`) y preservación íntegra de `generated`/`verified`.
+* **Contratos de Plano 0**: se añadieron contratos independientes Frictionless Table Schema (`resources/series_long.schema.json`, `resources/kpis_long.schema.json`, `resources/familias_catalogo.schema.json`) y OpenAPI 3.1.0 (`api/bcb_estadisticas_api.openapi.yaml`).
+* **Clasificación y Variables Contract-First DRY**: se añadieron [classifications/denominaciones_monetarias.md](classifications/denominaciones_monetarias.md) (CSV + Table Schema) y 4 variables (`moneda`, `sector`, `fecha_iso`, `valor`) en `variables/` con índice generado por `odkn schema-index` (`status: draft`, pendientes de verificación humana).
+* **Sidecars de Capa 2 y Capa 3**: se incorporaron descriptores `.odkn/access/` (`tabular-descriptor`, `api-stream`) y hints declarativos no autoritativos `.odkn/policy/` (`authoritative: false`, `access_tier_hint: L0`).
+
 ## 2026-11-18
 * **Respaldo completo**: los 1.345 crudos quedaron con enlace permanente; 1.232 capturas en Wayback y 113 archivos en el ítem público `bcb-documentos-respaldo-20261118` de archive.org, verificados por SHA-256.
 * **Respaldo en IA**: los 113 respaldos están en el [ítem público de archive.org](https://archive.org/details/bcb-documentos-respaldo-20261118) y se registraron en [archivo.csv](data/documentos/archivo.csv).

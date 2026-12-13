@@ -1,12 +1,14 @@
 ---
-type: dcat:Dataset
+type: Dataset
 title: Estadísticas Semanales del Banco Central de Bolivia
 description: Serie histórica de estadísticas semanales del BCB normalizada a formato tabular.
+resource: https://www.bcb.gob.bo/bcb_estadisticas/index.php
 tags:
 - bcb
 - series-temporales
 - bolivia
 - macroeconomia
+- TLP:CLEAR
 generated:
   by: process:okf_build.py/1.0
   at: '2026-11-16T20:42:27-04:00'
@@ -19,44 +21,76 @@ sources:
 - id: panel-bcb
   resource: https://www.bcb.gob.bo/bcb_estadisticas/index.php
   title: Panel de Estadísticas Semanales del BCB
-  author: Banco Central de Bolivia
+  author: org:bcb-bolivia
   last_modified: '2026-11-06T00:00:00Z'
 - id: api-bcb
   resource: https://www.bcb.gob.bo/bcb_estadisticas/api.php?v=4.0.5
   title: API JSON de Estadísticas Semanales (v=4.0.5)
-  author: Banco Central de Bolivia
+  author: org:bcb-bolivia
   last_modified: '2026-11-06T00:00:00Z'
-id: bcb_estadisticas_semanales
-conformsTo: https://openknowledge.org/okf/v0.2
-spatial:
-  country: BO
-temporal:
-  start: '1987-12-31T00:00:00Z'
-  end: '2026-11-06T00:00:00Z'
-  frequency: monthly
-license: NOASSERTION
-resources:
-- name: series_long
-  path: data/series_long.csv
-  format: csv
-  rows: 53938
-  columns: 6
-  bytes: 4866684
-  hash: sha256:82d3dcedc1ece1930a88a025fd5e7184326f85e824f57abba9a9d36595ff45ad
-- name: series_wide
-  path: data/series_wide.csv
-  format: csv
-  rows: 469
-  columns: 146
-  bytes: 882194
-  hash: sha256:f4a2e29520afee5fff375033f9380b9dd25b0a08fa79dc6d9a72dc4bcb27fa08
-- name: kpis_long
-  path: data/kpis_long.csv
-  format: csv
-  rows: 430
-  columns: 9
-  bytes: 60414
-  hash: sha256:b305802290664d63a4e7c0f4b7e9b1f829536ff21495bc23fcfffb88514d13ce
+x-odkn:
+  labels:
+    pref_label:
+      es: Estadísticas Semanales del Banco Central de Bolivia
+      en: Central Bank of Bolivia Weekly Statistics
+    alt_label:
+      es:
+      - Estadísticas BCB
+      - Panel bcb_estadisticas
+  coverage:
+    temporal:
+      start: '1987-12-31'
+      end: '2026-11-06'
+      accrual_periodicity: P1M
+  metadata:
+  - standard: datapackage/2.0
+    path: /datapackage.json
+    sha256: fc919550c3a6be1f5c53437e6509a6531dc8176258eea89d0c2a02e4e6f8b6a1
+    format: json
+    publisher:
+      name: Banco Central de Bolivia (BCB)
+      ref: https://www.bcb.gob.bo/
+    license: NOASSERTION
+  contracts:
+  - standard: tableschema/2.0
+    path: /resources/series_long.schema.json
+    sha256: f4451e735ccf6d033f9625dd289dd0d5e037b59d9840195da1ae6c9ada9c4202
+    format: json
+  - standard: tableschema/2.0
+    path: /resources/kpis_long.schema.json
+    sha256: b9ccdc44de16ebd1cfc4f8739fc14eb5e774990bb8251c63c18ed74bdda47647
+    format: json
+  distributions:
+  - path: /data/series_long.csv
+    sha256: 82d3dcedc1ece1930a88a025fd5e7184326f85e824f57abba9a9d36595ff45ad
+    format: csv
+    media_type: text/csv
+    byte_size: 4866684
+  - path: /data/series_wide.csv
+    sha256: f4a2e29520afee5fff375033f9380b9dd25b0a08fa79dc6d9a72dc4bcb27fa08
+    format: csv
+    media_type: text/csv
+    byte_size: 882194
+  - path: /data/kpis_long.csv
+    sha256: b305802290664d63a4e7c0f4b7e9b1f829536ff21495bc23fcfffb88514d13ce
+    format: csv
+    media_type: text/csv
+    byte_size: 60414
+  lineage:
+  - relation: prov:wasGeneratedBy
+    path: /pipeline/bcb_scraper.md
+    engine: python
+    job: bcb_scraper.py
+    repository: https://github.com/andres-chirinos/bcb-data
+  relations:
+  - predicate: dct:spatial
+    ref: wd:Q750
+  - predicate: skos:related
+    path: /datasets/familias_documentos_bcb.md
+  - predicate: skos:related
+    path: /api/bcb_estadisticas_api.md
+  - predicate: skos:related
+    path: /references/glosario.md
 ---
 
 # Estadísticas Semanales del Banco Central de Bolivia

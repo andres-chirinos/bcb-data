@@ -1,12 +1,15 @@
 ---
 type: Software Pipeline
 title: bcb_drupal_scraper.py — descarga de documentos crudos
-description: Rastrea el sitio Drupal del BCB respetando robots.txt, descubre hojas de cálculo y las descarga con un manifiesto SHA-256.
+description: Rastrea el sitio Drupal del BCB respetando robots.txt, descubre hojas de cálculo y las descarga con un manifiesto
+  SHA-256.
+resource: /pipeline/scripts/02_documentos/bcb_drupal_scraper.py
 tags:
 - python
 - scraping
 - bcb
 - raw
+- TLP:CLEAR
 generated:
   by: process:bcb_drupal_scraper.py/1.0
   at: '2026-11-17T00:05:00-04:00'
@@ -19,13 +22,22 @@ sources:
 - id: portal-bcb
   resource: https://www.bcb.gob.bo/
   title: Portal del Banco Central de Bolivia
-  author: Banco Central de Bolivia
+  author: org:bcb-bolivia
   last_modified: '2026-11-16T00:00:00Z'
-resource: scripts/02_documentos/bcb_drupal_scraper.py
 executor:
-  resource: scripts/02_documentos/bcb_drupal_scraper.py
+  resource: /pipeline/scripts/02_documentos/bcb_drupal_scraper.py
 attester:
-  resource: scripts/02_documentos/bcb_drupal_scraper.py
+  resource: /pipeline/scripts/02_documentos/bcb_drupal_scraper.py
+x-odkn:
+  lineage:
+  - relation: prov:used
+    ref: https://www.bcb.gob.bo/
+    engine: python
+    job: bcb_drupal_scraper.py
+    repository: https://github.com/andres-chirinos/bcb-data
+  relations:
+  - predicate: skos:related
+    path: /datasets/familias_documentos_bcb.md
 ---
 
 # bcb_drupal_scraper.py — descarga de documentos crudos

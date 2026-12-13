@@ -1,0 +1,54 @@
+{
+  "$schema": "https://specs.frictionlessdata.io/schemas/table-schema.json",
+  "fields": [
+    {
+      "name": "code",
+      "type": "string",
+      "description": "Código de denominación tal como aparece en la columna moneda de series_long.csv.",
+      "constraints": {
+        "required": true,
+        "unique": true
+      }
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "description": "Denominación descriptiva.",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "parent_code",
+      "type": "string",
+      "description": "Código padre jerárquico opcional (p. ej. para partidas PRO MEMORIA).",
+      "constraints": {
+        "required": false
+      }
+    },
+    {
+      "name": "valid_from",
+      "type": "date",
+      "description": "Primera fecha observada en series_long.csv (intervalo semiabierto [valid_from, valid_to)).",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "valid_to",
+      "type": "date",
+      "description": "Fecha de cierre exclusivo si la denominación dejó de publicarse; vacío si sigue vigente.",
+      "constraints": {
+        "required": false
+      }
+    },
+    {
+      "name": "notes",
+      "type": "string",
+      "description": "Notas de alcance y advertencias de agregación.",
+      "constraints": {
+        "required": false
+      }
+    }
+  ]
+}

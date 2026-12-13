@@ -7,4 +7,5 @@ knowledge/data/documentos/*
 !knowledge/data/documentos/archivo.csv
 knowledge/data/api/raw/
 knowledge/data/familias/.cache/
+knowledge/.odkn/drift/
 .env

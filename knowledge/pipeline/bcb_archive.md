@@ -2,11 +2,13 @@
 type: Software Pipeline
 title: bcb_archive.py — archivo y respaldo de crudos
 description: Captura cada documento crudo en Wayback o lo respalda en archive.org y registra el enlace permanente como procedencia.
+resource: /pipeline/scripts/05_archivo/bcb_archive.py
 tags:
 - python
 - wayback
 - procedencia
 - bcb
+- TLP:CLEAR
 generated:
   by: process:bcb_archive.py/1.0
   at: '2026-11-17T00:05:00-04:00'
@@ -19,23 +21,32 @@ sources:
 - id: wayback
   resource: https://web.archive.org/
   title: Internet Archive — Wayback Machine
-  author: Banco Central de Bolivia
+  author: org:internet-archive
   last_modified: '2026-11-16T00:00:00Z'
 - id: ia-respaldo
   resource: https://archive.org/details/bcb-documentos-respaldo-20261118
   title: Internet Archive — respaldo de crudos BCB
-  author: bcb-data
+  author: team:bcb-data
   last_modified: '2026-11-18T00:00:00Z'
 - id: portal-bcb
   resource: https://www.bcb.gob.bo/
   title: Portal del Banco Central de Bolivia
-  author: Banco Central de Bolivia
+  author: org:bcb-bolivia
   last_modified: '2026-11-16T00:00:00Z'
-resource: scripts/05_archivo/bcb_archive.py
 executor:
-  resource: scripts/05_archivo/bcb_archive.py
+  resource: /pipeline/scripts/05_archivo/bcb_archive.py
 attester:
-  resource: scripts/05_archivo/bcb_archive.py
+  resource: /pipeline/scripts/05_archivo/bcb_archive.py
+x-odkn:
+  lineage:
+  - relation: prov:used
+    path: /pipeline/bcb_drupal_scraper.md
+    engine: python
+    job: bcb_archive.py
+    repository: https://github.com/andres-chirinos/bcb-data
+  relations:
+  - predicate: skos:related
+    path: /datasets/familias_documentos_bcb.md
 ---
 
 # bcb_archive.py — archivo y respaldo de crudos

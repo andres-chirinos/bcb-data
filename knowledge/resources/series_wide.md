@@ -2,10 +2,12 @@
 type: Tabular Resource
 title: series_wide.csv — formato ancho
 description: Matriz de fechas por series con columnas 'Sector | Variable [Moneda]'.
+resource: /data/series_wide.csv
 tags:
 - csv
 - wide-data
 - series-temporales
+- TLP:CLEAR
 generated:
   by: process:okf_build.py/1.0
   at: '2026-11-16T20:42:27-04:00'
@@ -18,14 +20,46 @@ sources:
 - id: panel-bcb
   resource: https://www.bcb.gob.bo/bcb_estadisticas/index.php
   title: Panel de Estadísticas Semanales del BCB
-  author: Banco Central de Bolivia
+  author: org:bcb-bolivia
   last_modified: '2026-11-06T00:00:00Z'
 - id: api-bcb
   resource: https://www.bcb.gob.bo/bcb_estadisticas/api.php?v=4.0.5
   title: API JSON de Estadísticas Semanales (v=4.0.5)
-  author: Banco Central de Bolivia
+  author: org:bcb-bolivia
   last_modified: '2026-11-06T00:00:00Z'
-resource: ../data/series_wide.csv
+x-odkn:
+  labels:
+    pref_label:
+      es: Series históricas BCB (formato ancho)
+      en: BCB historical series (wide format)
+  metadata:
+  - standard: datapackage/2.0
+    path: /datapackage.json
+    sha256: fc919550c3a6be1f5c53437e6509a6531dc8176258eea89d0c2a02e4e6f8b6a1
+    format: json
+    publisher:
+      name: Banco Central de Bolivia (BCB)
+      ref: https://www.bcb.gob.bo/
+    license: NOASSERTION
+  distributions:
+  - path: /data/series_wide.csv
+    sha256: f4a2e29520afee5fff375033f9380b9dd25b0a08fa79dc6d9a72dc4bcb27fa08
+    format: csv
+    media_type: text/csv
+    byte_size: 882194
+  lineage:
+  - relation: prov:wasDerivedFrom
+    path: /resources/series_long.md
+  - relation: prov:wasGeneratedBy
+    path: /pipeline/bcb_scraper.md
+    engine: python
+    job: bcb_scraper.py
+    repository: https://github.com/andres-chirinos/bcb-data
+  relations:
+  - predicate: skos:broader
+    path: /datasets/estadisticas_semanales_bcb.md
+  - predicate: dct:spatial
+    ref: wd:Q750
 ---
 
 # series_wide.csv

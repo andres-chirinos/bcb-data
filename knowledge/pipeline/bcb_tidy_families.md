@@ -1,13 +1,16 @@
 ---
 type: Software Pipeline
 title: bcb_tidy_families.py — normalización de familias BCB
-description: Extrae y normaliza hojas de cálculo del BCB a un esquema tidy por familia usando unpivotr, con detección de layouts long, wide y category.
+description: Extrae y normaliza hojas de cálculo del BCB a un esquema tidy por familia usando unpivotr, con detección de layouts
+  long, wide y category.
+resource: /pipeline/scripts/04_tidy/bcb_tidy_families.py
 tags:
 - python
 - etl
 - unpivotr
 - tidy-data
 - bcb
+- TLP:CLEAR
 generated:
   by: process:bcb_tidy_families.py/1.0
   at: '2026-11-16T23:01:50-04:00'
@@ -20,13 +23,22 @@ sources:
 - id: portal-bcb
   resource: https://www.bcb.gob.bo/
   title: Portal del Banco Central de Bolivia
-  author: Banco Central de Bolivia
+  author: org:bcb-bolivia
   last_modified: '2026-11-16T00:00:00Z'
-resource: scripts/04_tidy/bcb_tidy_families.py
 executor:
-  resource: scripts/04_tidy/bcb_tidy_families.py
+  resource: /pipeline/scripts/04_tidy/bcb_tidy_families.py
 attester:
-  resource: scripts/04_tidy/bcb_tidy_families.py
+  resource: /pipeline/scripts/04_tidy/bcb_tidy_families.py
+x-odkn:
+  lineage:
+  - relation: prov:used
+    path: /resources/familias_catalogo.md
+    engine: python
+    job: bcb_tidy_families.py
+    repository: https://github.com/andres-chirinos/bcb-data
+  relations:
+  - predicate: skos:related
+    path: /datasets/familias_documentos_bcb.md
 ---
 
 # bcb_tidy_families.py — normalización de familias BCB

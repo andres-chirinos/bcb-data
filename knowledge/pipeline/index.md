@@ -1,12 +1,12 @@
 # Pipeline
 
-Automatización reproducible de la descarga y normalización.
+Automatización reproducible de la descarga, clasificación, normalización, archivo y linaje.
 
 ## Conceptos
 
-* [bcb_scraper.py: token con requests/BeautifulSoup, plan completo, salidas y opciones CLI.](bcb_scraper.md)
-* [bcb_drupal_scraper.py: rastreo del sitio Drupal y descarga de hojas de cálculo crudas con manifiesto.](bcb_drupal_scraper.md)
-* [bcb_archive.py: captura o respalda cada crudo en archive.org para citarlo como procedencia.](bcb_archive.md)
-* [bcb_lineage.py: linaje RAW → limpio en el datapackage, validado con datamesh-sdk.](bcb_lineage.md)
-* [bcb_families.py: clasificación del corpus documental en familias y catálogo de entrada.](bcb_families.md)
-* [bcb_tidy_families.py: extracción de hojas a un panel tidy por familia con unpivotr.](bcb_tidy_families.md)
+* [bcb_scraper.py — pipeline de extracción](bcb_scraper.md) - Script Python que descarga todo el catálogo del BCB y genera CSV tabulares.
+* [bcb_drupal_scraper.py — descarga de documentos crudos](bcb_drupal_scraper.md) - Rastrea el sitio Drupal del BCB respetando robots.txt, descubre hojas de cálculo y las descarga con un manifiesto SHA-256.
+* [bcb_families.py — clasificación documental del BCB](bcb_families.md) - Clasifica el corpus descargado del BCB en familias tabulares, excluye formularios, calendarios y ODS duplicados, y genera el catálogo de entrada para la normalización.
+* [bcb_tidy_families.py — normalización de familias BCB](bcb_tidy_families.md) - Extrae y normaliza hojas de cálculo del BCB a un esquema tidy por familia usando unpivotr, con detección de layouts long, wide y category.
+* [bcb_archive.py — archivo y respaldo de crudos](bcb_archive.md) - Captura cada documento crudo en Wayback o lo respalda en archive.org y registra el enlace permanente como procedencia.
+* [bcb_lineage.py — linaje RAW → limpio con datamesh-sdk](bcb_lineage.md) - Escribe el linaje de cada familia limpia (documentos crudos y scripts) en datapackage.json y lo valida con el grafo de datamesh-sdk.

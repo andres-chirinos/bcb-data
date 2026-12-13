@@ -4,4 +4,4 @@ Recetas listas para ejecutar sobre los CSV del bundle.
 
 ## Conceptos
 
-* [Consultas SQL (DuckDB) y pandas para series y KPI.](consultas_ejemplo.md)
+* [Consultas de ejemplo](consultas_ejemplo.md) - Recetas SQL (DuckDB) y pandas para explorar los CSV del bundle.

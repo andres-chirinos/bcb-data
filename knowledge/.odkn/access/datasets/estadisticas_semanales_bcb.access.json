@@ -1,0 +1,32 @@
+{
+  "schema_version": "0.4",
+  "concept_id": "datasets/estadisticas_semanales_bcb",
+  "resources": [
+    {
+      "id": "series-long-csv-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "data/series_long.csv",
+      "contract_ref": "resources/series_long.schema.json",
+      "connector_id": "duckdb-tabular",
+      "capabilities": ["local-csv", "sql-query"],
+      "max_bytes_hint": 10485760
+    },
+    {
+      "id": "series-wide-csv-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "data/series_wide.csv",
+      "connector_id": "duckdb-tabular",
+      "capabilities": ["local-csv", "sql-query"],
+      "max_bytes_hint": 5242880
+    },
+    {
+      "id": "kpis-long-csv-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "data/kpis_long.csv",
+      "contract_ref": "resources/kpis_long.schema.json",
+      "connector_id": "duckdb-tabular",
+      "capabilities": ["local-csv", "sql-query"],
+      "max_bytes_hint": 1048576
+    }
+  ]
+}
