@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.4",
+  "concept_id": "api/bcb_estadisticas_api",
+  "resources": [
+    {
+      "id": "bcb-estadisticas-openapi",
+      "access_kind": "api-stream",
+      "protocol": "openapi-3.1",
+      "contract_ref": "api/bcb_estadisticas_api.openapi.yaml",
+      "connector_id": "http-openapi",
+      "read_only": true
+    }
+  ]
+}

@@ -1,0 +1,176 @@
+openapi: 3.1.0
+info:
+  title: API JSON de Estadísticas Semanales del BCB
+  version: 4.0.5
+  description: >-
+    Contrato observado del endpoint JSON del panel de Estadísticas Semanales
+    del Banco Central de Bolivia (BCB). Requiere cookie de sesión y cabecera
+    X-BCB-Token obtenidos previamente desde index.php.
+servers:
+  - url: https://www.bcb.gob.bo/bcb_estadisticas
+    description: Panel público de Estadísticas Semanales del BCB
+paths:
+  /api.php:
+    post:
+      operationId: queryEstadisticasSemanales
+      summary: Consulta metadata, series históricas o KPI de coyuntura del BCB
+      parameters:
+        - name: v
+          in: query
+          required: true
+          schema:
+            type: string
+            const: "4.0.5"
+        - name: X-BCB-Token
+          in: header
+          required: true
+          description: Token de sesión extraído de la etiqueta meta bcb-api-token en index.php.
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              oneOf:
+                - $ref: "#/components/schemas/MetadataRequest"
+                - $ref: "#/components/schemas/SeriesRequest"
+                - $ref: "#/components/schemas/KpisRequest"
+      responses:
+        "200":
+          description: Respuesta JSON con ok=true o ok=false y detalle de error.
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - $ref: "#/components/schemas/MetadataResponse"
+                  - $ref: "#/components/schemas/SeriesResponse"
+                  - $ref: "#/components/schemas/KpisResponse"
+                  - $ref: "#/components/schemas/ErrorResponse"
+components:
+  schemas:
+    MetadataRequest:
+      type: object
+      required: [action]
+      properties:
+        action:
+          type: string
+          const: metadata
+    SeriesRequest:
+      type: object
+      required: [action, sector, variables, moneda, desde, hasta]
+      properties:
+        action:
+          type: string
+          const: series
+        sector:
+          type: string
+        variables:
+          type: array
+          minItems: 1
+          maxItems: 5
+          items:
+            type: string
+        moneda:
+          type: string
+        desde:
+          type: string
+          description: Fecha inicial en formato dd/mm/aaaa.
+        hasta:
+          type: string
+          description: Fecha final en formato dd/mm/aaaa.
+    KpisRequest:
+      type: object
+      required: [action, sector, corte, variacion]
+      properties:
+        action:
+          type: string
+          const: kpis
+        sector:
+          type: string
+        corte:
+          type: string
+          enum: [mensual, semanal, diario]
+        variacion:
+          type: string
+          enum: [mensual, interanual, acumulada]
+    MetadataResponse:
+      type: object
+      required: [ok, meses, series, actualizado, conteos]
+      properties:
+        ok:
+          type: boolean
+          const: true
+        meses:
+          type: array
+          items:
+            type: string
+        series:
+          type: object
+          additionalProperties:
+            type: object
+            additionalProperties:
+              type: array
+              items:
+                type: string
+        actualizado:
+          type: string
+        conteos:
+          type: object
+          properties:
+            temas:
+              type: integer
+            series:
+              type: integer
+    SeriesResponse:
+      type: object
+      required: [ok, meses, series]
+      properties:
+        ok:
+          type: boolean
+          const: true
+        meses:
+          type: array
+          items:
+            type: string
+        series:
+          type: object
+          additionalProperties:
+            type: object
+            additionalProperties:
+              type: array
+              items:
+                type: [number, "null"]
+    KpisResponse:
+      type: object
+      required: [ok, fecha, items]
+      properties:
+        ok:
+          type: boolean
+          const: true
+        fecha:
+          type: string
+        items:
+          type: array
+          items:
+            type: object
+            properties:
+              variable:
+                type: string
+              valor:
+                type: [number, "null"]
+              fecha:
+                type: string
+              anterior:
+                type: [number, "null"]
+    ErrorResponse:
+      type: object
+      required: [ok]
+      properties:
+        ok:
+          type: boolean
+          const: false
+        error:
+          type: string
+        message:
+          type: string

@@ -2,11 +2,13 @@
 type: API Endpoint
 title: API JSON de Estadísticas Semanales del BCB
 description: Endpoint POST que entrega metadata, series y KPI del panel del BCB.
+resource: https://www.bcb.gob.bo/bcb_estadisticas/api.php?v=4.0.5
 tags:
 - bcb
 - api
 - json
 - scraping
+- TLP:CLEAR
 generated:
   by: process:okf_build.py/1.0
   at: '2026-11-16T20:42:27-04:00'
@@ -19,14 +21,28 @@ sources:
 - id: panel-bcb
   resource: https://www.bcb.gob.bo/bcb_estadisticas/index.php
   title: Panel de Estadísticas Semanales del BCB
-  author: Banco Central de Bolivia
+  author: org:bcb-bolivia
   last_modified: '2026-11-06T00:00:00Z'
 - id: api-bcb
   resource: https://www.bcb.gob.bo/bcb_estadisticas/api.php?v=4.0.5
   title: API JSON de Estadísticas Semanales (v=4.0.5)
-  author: Banco Central de Bolivia
+  author: org:bcb-bolivia
   last_modified: '2026-11-06T00:00:00Z'
-resource: https://www.bcb.gob.bo/bcb_estadisticas/api.php?v=4.0.5
+x-odkn:
+  labels:
+    pref_label:
+      es: API JSON de Estadísticas Semanales del BCB
+      en: BCB Weekly Statistics JSON API
+  contracts:
+  - standard: openapi/3.1.0
+    path: /api/bcb_estadisticas_api.openapi.yaml
+    sha256: 67c978dc0d265d2240bcddddcdf2bd1487dc8f14cc40e9817e006e6cdace59e8
+    format: yaml
+  relations:
+  - predicate: skos:related
+    path: /datasets/estadisticas_semanales_bcb.md
+  - predicate: dct:spatial
+    ref: wd:Q750
 ---
 
 # API JSON de Estadísticas Semanales del BCB

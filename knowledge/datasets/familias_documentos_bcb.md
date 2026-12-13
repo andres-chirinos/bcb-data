@@ -1,13 +1,16 @@
 ---
-type: dcat:Dataset
+type: Dataset
 title: Familias de documentos tabulares del BCB
-description: Catálogo de los 1.345 documentos descargados del portal del BCB, clasificados en 32 familias tabulares y con reglas de exclusión de formularios y duplicados.
+description: Catálogo de los 1.345 documentos descargados del portal del BCB, clasificados en 32 familias tabulares y con
+  reglas de exclusión de formularios y duplicados.
+resource: https://www.bcb.gob.bo/
 tags:
 - bcb
 - catalogo
 - documentos
 - clasificacion
 - bolivia
+- TLP:CLEAR
 generated:
   by: process:bcb_families.py/1.0
   at: '2026-11-16T23:01:50-04:00'
@@ -20,26 +23,63 @@ sources:
 - id: portal-bcb
   resource: https://www.bcb.gob.bo/
   title: Portal del Banco Central de Bolivia
-  author: Banco Central de Bolivia
+  author: org:bcb-bolivia
   last_modified: '2026-11-16T00:00:00Z'
-id: familias_documentos_bcb
-conformsTo: https://openknowledge.org/okf/v0.2
-spatial:
-  country: BO
-license: NOASSERTION
-resources:
-- name: familias_catalogo
-  path: data/familias_catalogo.csv
-  format: csv
-  rows: 1345
-  columns: 13
-  bytes: 290384
-  hash: sha256:77bffb705fb532d2a00e4b3af9072ff631026035f9aa56f70bae0adfc214a9f1
-- name: familias_resumen
-  path: data/familias_resumen.json
-  format: json
-  bytes: 1353
-  hash: sha256:d5995f25665ce58f61e0f5cd7d8df84ce1fdd9653848705568374f42b1af8ca5
+x-odkn:
+  labels:
+    pref_label:
+      es: Familias de documentos tabulares del BCB
+      en: Central Bank of Bolivia Tabular Document Families
+    alt_label:
+      es:
+      - Catálogo documental BCB
+      - Familias BCB
+  metadata:
+  - standard: datapackage/2.0
+    path: /datapackage.json
+    sha256: fc919550c3a6be1f5c53437e6509a6531dc8176258eea89d0c2a02e4e6f8b6a1
+    format: json
+    publisher:
+      name: Banco Central de Bolivia (BCB)
+      ref: https://www.bcb.gob.bo/
+    license: NOASSERTION
+  contracts:
+  - standard: tableschema/2.0
+    path: /resources/familias_catalogo.schema.json
+    sha256: ac83d10cf78479038ad7eda872be5f17804db4041e0567fcdffa4f0fa2cbc968
+    format: json
+  distributions:
+  - path: /data/familias_catalogo.csv
+    sha256: 77bffb705fb532d2a00e4b3af9072ff631026035f9aa56f70bae0adfc214a9f1
+    format: csv
+    media_type: text/csv
+    byte_size: 290384
+  - path: /data/familias_resumen.json
+    sha256: d5995f25665ce58f61e0f5cd7d8df84ce1fdd9653848705568374f42b1af8ca5
+    format: json
+    media_type: application/json
+    byte_size: 1353
+  lineage:
+  - relation: prov:wasGeneratedBy
+    path: /pipeline/bcb_families.md
+    engine: python
+    job: bcb_families.py
+    repository: https://github.com/andres-chirinos/bcb-data
+  - relation: prov:wasGeneratedBy
+    path: /pipeline/bcb_tidy_families.md
+    engine: python
+    job: bcb_tidy_families.py
+    repository: https://github.com/andres-chirinos/bcb-data
+  - relation: prov:wasGeneratedBy
+    path: /pipeline/bcb_lineage.md
+    engine: python
+    job: bcb_lineage.py
+    repository: https://github.com/andres-chirinos/bcb-data
+  relations:
+  - predicate: dct:spatial
+    ref: wd:Q750
+  - predicate: skos:related
+    path: /datasets/estadisticas_semanales_bcb.md
 ---
 
 # Familias de documentos tabulares del BCB

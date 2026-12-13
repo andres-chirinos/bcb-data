@@ -1,75 +1,27 @@
 ---
-okf_version: '0.2'
-type: dcat:Dataset
-id: bcb_estadisticas_semanales
-title: Estadísticas Semanales del Banco Central de Bolivia
-description: Series monetarias, financieras, externas, de precios y de encaje publicadas por el BCB, normalizadas a CSV tabular, más el catálogo de familias documentales y la documentación del API y de los pipelines.
-conformsTo: https://openknowledge.org/okf/v0.2
-publisher:
-  name: Banco Central de Bolivia (BCB)
-  url: https://www.bcb.gob.bo/
-spatial:
-  country: BO
-temporal:
-  start: '1987-12-31T00:00:00Z'
-  end: '2026-11-06T00:00:00Z'
-  frequency: monthly
-license: NOASSERTION
-tags:
-- bcb
-- bolivia
-- estadisticas
-- macroeconomia
-- series-temporales
-- banca-central
-resources:
-- name: series_long
-  path: data/series_long.csv
-  format: csv
-  rows: 53938
-  columns: 6
-  bytes: 4866684
-  hash: sha256:82d3dcedc1ece1930a88a025fd5e7184326f85e824f57abba9a9d36595ff45ad
-- name: series_wide
-  path: data/series_wide.csv
-  format: csv
-  rows: 469
-  columns: 146
-  bytes: 882194
-  hash: sha256:f4a2e29520afee5fff375033f9380b9dd25b0a08fa79dc6d9a72dc4bcb27fa08
-- name: kpis_long
-  path: data/kpis_long.csv
-  format: csv
-  rows: 430
-  columns: 9
-  bytes: 60414
-  hash: sha256:b305802290664d63a4e7c0f4b7e9b1f829536ff21495bc23fcfffb88514d13ce
-- name: familias_catalogo
-  path: data/familias_catalogo.csv
-  format: csv
-  rows: 1345
-  columns: 13
-  bytes: 290384
-  hash: sha256:77bffb705fb532d2a00e4b3af9072ff631026035f9aa56f70bae0adfc214a9f1
-sources:
-- id: panel-bcb
-  resource: https://www.bcb.gob.bo/bcb_estadisticas/index.php
-  title: Panel de Estadísticas Semanales del BCB
-  author: Banco Central de Bolivia
-  last_modified: '2026-11-06T00:00:00Z'
-- id: api-bcb
-  resource: https://www.bcb.gob.bo/bcb_estadisticas/api.php?v=4.0.5
-  title: API JSON de Estadísticas Semanales (v=4.0.5)
-  author: Banco Central de Bolivia
-  last_modified: '2026-11-06T00:00:00Z'
-generated:
-  by: process:okf_build.py/1.0
-  at: '2026-11-16T20:42:27-04:00'
-verified:
-- by: process:bcb_scraper.py/1.0
-  at: '2026-11-16T20:42:27-04:00'
-status: stable
-stale_after: '2027-06-30T00:00:00Z'
+okf_version: "0.3"
+title: "Estadísticas Semanales del Banco Central de Bolivia"
+description: "Series monetarias, financieras, externas, de precios y de encaje publicadas por el BCB, normalizadas a CSV tabular, más el catálogo de familias documentales y la documentación del API y de los pipelines."
+license: "NOASSERTION"
+x-odkn:
+  base_uri: https://github.com/andres-chirinos/bcb-data/blob/main/knowledge/
+  tlp_ceiling: TLP:CLEAR
+  trust_policy: gradual
+  prefixes:
+    bcb: https://www.bcb.gob.bo/
+    bcbdata: https://github.com/andres-chirinos/bcb-data/blob/main/knowledge/
+    dct: http://purl.org/dc/terms/
+    dcat: http://www.w3.org/ns/dcat#
+    skos: http://www.w3.org/2004/02/skos/core#
+    prov: http://www.w3.org/ns/prov#
+    wd: https://www.wikidata.org/wiki/
+    eurovoc: http://eurovoc.europa.eu/
+  type_map:
+    "Tabular Resource": data
+    "BCB Statistical Sector": data
+    "Software Pipeline": computation
+    Classification: data
+    Crosswalk: data
 ---
 
 # Estadísticas Semanales del Banco Central de Bolivia
@@ -84,9 +36,11 @@ más 430 filas de indicadores (KPI) diarios, semanales y mensuales.
 
 * [Dataset: Estadísticas Semanales del BCB](datasets/estadisticas_semanales_bcb.md) - Alcance, metodología, cobertura y sesgos.
 * [Familias de documentos tabulares](datasets/familias_documentos_bcb.md) - Catálogo de 1.345 archivos, exclusiones y cobertura por familia.
-* [Recursos tabulares](resources/index.md) - Esquemas de `series_long.csv`, `series_wide.csv`, `kpis_long.csv` y `familias_catalogo.csv`.
+* [Recursos tabulares](resources/index.md) - Esquemas Table Schema y metadatos de `series_long.csv`, `series_wide.csv`, `kpis_long.csv` y `familias_catalogo.csv`.
+* [Clasificaciones](classifications/index.md) - Listas controladas tabulares (denominaciones monetarias del BCB).
+* [Variables](variables/index.md) - Definiciones semánticas Contract-First DRY e índice de columnas generado desde los contratos.
 * [Sectores](sectors/index.md) - Variables y denominaciones de cada uno de los 10 sectores.
-* [API del BCB](api/bcb_estadisticas_api.md) - Endpoint, token, acciones `metadata`/`series`/`kpis` y límites.
+* [API del BCB](api/bcb_estadisticas_api.md) - Endpoint, contrato OpenAPI 3.1.0, token, acciones `metadata`/`series`/`kpis` y límites.
 * [Pipeline de extracción](pipeline/bcb_scraper.md) - Script reproducible, opciones CLI y manejo de errores.
 * [Clasificación documental](pipeline/bcb_families.md) - Familias, exclusiones y catálogo de entrada.
 * [Normalización tidy](pipeline/bcb_tidy_families.md) - Extracción con `unpivotr` y esquema de salida.

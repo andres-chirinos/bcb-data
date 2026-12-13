@@ -2,10 +2,12 @@
 type: Tabular Resource
 title: kpis_long.csv — indicadores de coyuntura
 description: KPI por sector, corte, variación, variable y fecha.
+resource: /data/kpis_long.csv
 tags:
 - csv
 - kpi
 - coyuntura
+- TLP:CLEAR
 generated:
   by: process:okf_build.py/1.0
   at: '2026-11-16T20:42:27-04:00'
@@ -18,14 +20,51 @@ sources:
 - id: panel-bcb
   resource: https://www.bcb.gob.bo/bcb_estadisticas/index.php
   title: Panel de Estadísticas Semanales del BCB
-  author: Banco Central de Bolivia
+  author: org:bcb-bolivia
   last_modified: '2026-11-06T00:00:00Z'
 - id: api-bcb
   resource: https://www.bcb.gob.bo/bcb_estadisticas/api.php?v=4.0.5
   title: API JSON de Estadísticas Semanales (v=4.0.5)
-  author: Banco Central de Bolivia
+  author: org:bcb-bolivia
   last_modified: '2026-11-06T00:00:00Z'
-resource: ../data/kpis_long.csv
+x-odkn:
+  labels:
+    pref_label:
+      es: Indicadores KPI de coyuntura BCB
+      en: BCB short-term KPI indicators
+  metadata:
+  - standard: datapackage/2.0
+    path: /datapackage.json
+    sha256: fc919550c3a6be1f5c53437e6509a6531dc8176258eea89d0c2a02e4e6f8b6a1
+    format: json
+    publisher:
+      name: Banco Central de Bolivia (BCB)
+      ref: https://www.bcb.gob.bo/
+    license: NOASSERTION
+  contracts:
+  - standard: tableschema/2.0
+    path: /resources/kpis_long.schema.json
+    sha256: b9ccdc44de16ebd1cfc4f8739fc14eb5e774990bb8251c63c18ed74bdda47647
+    format: json
+  distributions:
+  - path: /data/kpis_long.csv
+    sha256: b305802290664d63a4e7c0f4b7e9b1f829536ff21495bc23fcfffb88514d13ce
+    format: csv
+    media_type: text/csv
+    byte_size: 60414
+  lineage:
+  - relation: prov:wasDerivedFrom
+    path: /datasets/estadisticas_semanales_bcb.md
+  - relation: prov:wasGeneratedBy
+    path: /pipeline/bcb_scraper.md
+    engine: python
+    job: bcb_scraper.py
+    repository: https://github.com/andres-chirinos/bcb-data
+  relations:
+  - predicate: skos:broader
+    path: /datasets/estadisticas_semanales_bcb.md
+  - predicate: dct:spatial
+    ref: wd:Q750
 ---
 
 # kpis_long.csv

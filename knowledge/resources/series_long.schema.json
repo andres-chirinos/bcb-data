@@ -1,0 +1,51 @@
+{
+  "$schema": "https://specs.frictionlessdata.io/schemas/table-schema.json",
+  "fields": [
+    {
+      "name": "sector",
+      "type": "string",
+      "description": "Sector temático del panel de Estadísticas Semanales del BCB.",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "variable",
+      "type": "string",
+      "description": "Nombre de la variable tal como la publica el BCB.",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "moneda",
+      "type": "string",
+      "description": "Denominación monetaria o partida informativa (MN, ME, MVDOL, UFV, Total o PRO MEMORIA).",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "fecha",
+      "type": "string",
+      "format": "%d/%m/%Y",
+      "description": "Fecha original del API en formato dd/mm/aaaa.",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "fecha_iso",
+      "type": "date",
+      "description": "Fecha normalizada ISO 8601 (aaaa-mm-dd) para ordenar y unir.",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "valor",
+      "type": "number",
+      "description": "Valor numérico observado de la serie; puede ser negativo."
+    }
+  ]
+}

@@ -6,6 +6,7 @@ tags:
 - fuentes
 - procedencia
 - licencia
+- TLP:CLEAR
 generated:
   by: process:okf_build.py/1.0
   at: '2026-11-16T20:42:27-04:00'
@@ -18,13 +19,19 @@ sources:
 - id: panel-bcb
   resource: https://www.bcb.gob.bo/bcb_estadisticas/index.php
   title: Panel de Estadísticas Semanales del BCB
-  author: Banco Central de Bolivia
+  author: org:bcb-bolivia
   last_modified: '2026-11-06T00:00:00Z'
 - id: api-bcb
   resource: https://www.bcb.gob.bo/bcb_estadisticas/api.php?v=4.0.5
   title: API JSON de Estadísticas Semanales (v=4.0.5)
-  author: Banco Central de Bolivia
+  author: org:bcb-bolivia
   last_modified: '2026-11-06T00:00:00Z'
+x-odkn:
+  relations:
+  - predicate: skos:related
+    path: /datasets/estadisticas_semanales_bcb.md
+  - predicate: skos:related
+    path: /datasets/familias_documentos_bcb.md
 ---
 
 # Fuentes y procedencia

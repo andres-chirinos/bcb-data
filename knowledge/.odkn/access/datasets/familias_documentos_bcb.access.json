@@ -1,0 +1,15 @@
+{
+  "schema_version": "0.4",
+  "concept_id": "datasets/familias_documentos_bcb",
+  "resources": [
+    {
+      "id": "familias-catalogo-csv-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "data/familias_catalogo.csv",
+      "contract_ref": "resources/familias_catalogo.schema.json",
+      "connector_id": "duckdb-tabular",
+      "capabilities": ["local-csv", "sql-query"],
+      "max_bytes_hint": 1048576
+    }
+  ]
+}

@@ -1,13 +1,16 @@
 ---
 type: Software Pipeline
 title: bcb_lineage.py — linaje RAW → limpio con datamesh-sdk
-description: Escribe el linaje de cada familia limpia (documentos crudos y scripts) en datapackage.json y lo valida con el grafo de datamesh-sdk.
+description: Escribe el linaje de cada familia limpia (documentos crudos y scripts) en datapackage.json y lo valida con el
+  grafo de datamesh-sdk.
+resource: /pipeline/scripts/06_linaje/bcb_lineage.py
 tags:
 - python
 - linaje
 - datamesh
 - prov-o
 - bcb
+- TLP:CLEAR
 generated:
   by: process:bcb_lineage.py/1.0
   at: '2026-11-17T00:05:00-04:00'
@@ -20,13 +23,27 @@ sources:
 - id: datamesh-sdk
   resource: https://github.com/datosbolivia/datamesh
   title: datamesh-sdk (DatasetLineageUseCase)
-  author: Banco Central de Bolivia
+  author: org:datosbolivia
   last_modified: '2026-11-16T00:00:00Z'
-resource: scripts/06_linaje/bcb_lineage.py
 executor:
-  resource: scripts/06_linaje/bcb_lineage.py
+  resource: /pipeline/scripts/06_linaje/bcb_lineage.py
 attester:
-  resource: scripts/06_linaje/bcb_lineage.py
+  resource: /pipeline/scripts/06_linaje/bcb_lineage.py
+x-odkn:
+  lineage:
+  - relation: prov:used
+    path: /pipeline/bcb_archive.md
+    engine: python
+    job: bcb_lineage.py
+    repository: https://github.com/andres-chirinos/bcb-data
+  - relation: prov:used
+    path: /pipeline/bcb_tidy_families.md
+    engine: python
+    job: bcb_lineage.py
+    repository: https://github.com/andres-chirinos/bcb-data
+  relations:
+  - predicate: skos:related
+    path: /datasets/familias_documentos_bcb.md
 ---
 
 # bcb_lineage.py — linaje RAW → limpio con datamesh-sdk

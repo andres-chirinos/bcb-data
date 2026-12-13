@@ -1,0 +1,11 @@
+code,label,parent_code,valid_from,valid_to,notes
+MN,Moneda Nacional (boliviano),,1987-12-31,,Denominación en moneda nacional (boliviano). No sumar con otras denominaciones.
+ME,Moneda Extranjera,,1987-12-31,,Denominación en moneda extranjera principalmente dólares estadounidenses.
+MVDOL,Mantenimiento de Valor respecto al Dólar,,2001-01-31,,Unidad de cuenta indexada al dólar estadounidense mantenida por el BCB.
+UFV,Unidad de Fomento de Vivienda,,2005-06-30,,Unidad de cuenta indexada a la inflación.
+"MN, UFV",Moneda Nacional y UFV,,1998-09-30,,Combinación publicada por el BCB que agrupa MN y UFV.
+"ME, MVDOL",Moneda Extranjera y MVDOL,,1998-09-30,,Combinación publicada por el BCB que agrupa ME y MVDOL.
+Total,Total agregado publicado por el BCB,,1987-12-31,,Agregado publicado por el BCB; no siempre equivale a MN + ME.
+PRO MEMORIA MN,Pro memoria en Moneda Nacional,MN,1987-12-31,,Partida informativa en MN que no forma parte del total.
+PRO MEMORIA ME,Pro memoria en Moneda Extranjera,ME,1987-12-31,,Partida informativa en ME que no forma parte del total.
+PRO MEMORIA ME + MVDOL,Pro memoria en ME + MVDOL,ME,1994-12-31,,Partida informativa en ME + MVDOL que no forma parte del total.

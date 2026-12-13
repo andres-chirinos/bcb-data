@@ -1,13 +1,16 @@
 ---
 type: Software Pipeline
 title: bcb_families.py — clasificación documental del BCB
-description: Clasifica el corpus descargado del BCB en familias tabulares, excluye formularios, calendarios y ODS duplicados, y genera el catálogo de entrada para la normalización.
+description: Clasifica el corpus descargado del BCB en familias tabulares, excluye formularios, calendarios y ODS duplicados,
+  y genera el catálogo de entrada para la normalización.
+resource: /pipeline/scripts/03_familias/bcb_families.py
 tags:
 - python
 - etl
 - clasificacion
 - bcb
 - reproducibilidad
+- TLP:CLEAR
 generated:
   by: process:bcb_families.py/1.0
   at: '2026-11-16T23:01:50-04:00'
@@ -20,13 +23,22 @@ sources:
 - id: portal-bcb
   resource: https://www.bcb.gob.bo/
   title: Portal del Banco Central de Bolivia
-  author: Banco Central de Bolivia
+  author: org:bcb-bolivia
   last_modified: '2026-11-16T00:00:00Z'
-resource: scripts/03_familias/bcb_families.py
 executor:
-  resource: scripts/03_familias/bcb_families.py
+  resource: /pipeline/scripts/03_familias/bcb_families.py
 attester:
-  resource: scripts/03_familias/bcb_families.py
+  resource: /pipeline/scripts/03_familias/bcb_families.py
+x-odkn:
+  lineage:
+  - relation: prov:used
+    path: /pipeline/bcb_drupal_scraper.md
+    engine: python
+    job: bcb_families.py
+    repository: https://github.com/andres-chirinos/bcb-data
+  relations:
+  - predicate: skos:related
+    path: /resources/familias_catalogo.md
 ---
 
 # bcb_families.py — clasificación documental del BCB
