@@ -145,7 +145,7 @@ jobs:
         if: steps.changes.outputs.changed == 'true'
         run: |
           python3 /tmp/odkn/skills/okf-generate/scripts/validate.py --strict knowledge
-          OUT=$(odkn validate --check-crosswalk --strict --json knowledge)
+          OUT=$(odkn validate --check-crosswalk --strict --json knowledge) || { echo "$OUT"; exit 1; }
           echo "$OUT"
           test "$OUT" = "[]"
           odkn schema-index --check knowledge

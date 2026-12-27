@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-27T13:58:43Z",
+  "checked_at": "2026-12-27T14:01:18Z",
   "concept_id": "sectors/tipo_de_cambio_oficial",
   "distributions": [
     {
@@ -9,7 +9,7 @@
           "end": "2026-12-18",
           "start": "2026-06-30"
         },
-        "profiled_at": "2026-12-27T13:58:43Z",
+        "profiled_at": "2026-12-27T14:01:18Z",
         "row_count": 7
       },
       "target_ref": "data/sectores/tipo_de_cambio_oficial.csv",
