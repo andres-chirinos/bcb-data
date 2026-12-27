@@ -193,8 +193,8 @@ export async function mountSectores() {
           marginTop: 10,
           marginBottom: 28,
           style: { background: 'transparent', fontSize: '12px', color: '#3A4046' },
-          x: { label: null, grid: true, tickFormat: (d) => fmtCompact(d) },
-          y: { label: null },
+          x: { label: null, grid: true, ticks: 4, tickFormat: (d) => fmtCompact(d) },
+          y: { type: 'band', label: null },
           marks: [
             Plot.barX(siblings, {
               x: 'ultimoValor',
@@ -245,7 +245,7 @@ export async function mountSectores() {
           marginTop: 12,
           marginBottom: 34,
           style: { background: 'transparent', fontSize: '12px', color: '#3A4046' },
-          x: { label: null, tickRotate: -30 },
+          x: { type: 'band', label: null, tickRotate: -30 },
           y: { label: null, grid: true, tickFormat: (d) => fmtCompact(d) },
           marks: [
             Plot.barY(annual, {

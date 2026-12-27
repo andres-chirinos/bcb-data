@@ -164,8 +164,8 @@ export async function mountResumen() {
         marginTop: 8,
         marginBottom: 28,
         style: { background: 'transparent', fontSize: '12px', color: '#3A4046' },
-        x: { label: 'Series disponibles', grid: true },
-        y: { label: null },
+        x: { label: null, grid: true, ticks: 4 },
+        y: { type: 'band', label: null },
         marks: [
           Plot.barX(data, {
             x: 'series',
@@ -238,8 +238,8 @@ export async function mountResumen() {
         marginTop: 8,
         marginBottom: 28,
         style: { background: 'transparent', fontSize: '12px', color: '#3A4046' },
-        x: { label: 'Series documentales', grid: true, tickFormat: (d) => fmtCompact(d) },
-        y: { label: null },
+        x: { label: null, grid: true, ticks: 4, tickFormat: (d) => fmtCompact(d) },
+        y: { type: 'band', label: null },
         marks: [
           Plot.barX(groups, {
             x: 'series',
