@@ -47,7 +47,7 @@ x-odkn:
    anuales (`1987–1988`), cierres mensuales (`1989+`) y una ventana móvil
    semanal/diaria en el tramo más reciente que el BCB colapsa a cierre mensual
    cuando termina cada mes. No todas las series cubren todos los cortes
-   disponibles; use `fecha_iso`, verifique nulos implícitos y deduplica a cierre
+   disponibles; use `fecha_iso`, verifique nulos implícitos y deduplique a cierre
    mensual antes de promediar por año.
 3. **Denominaciones no sumables.** `MN`, `ME`, `MVDOL`, `UFV`, sus combinaciones
    y `Total` miden conceptos distintos. No agregue denominaciones sin revisar el
@@ -81,10 +81,13 @@ x-odkn:
     catálogo tiene 1.266 archivos procesables en 32 familias, pero no todas las
     hojas producen series útiles. Además, en el snapshot tidy actual existen
     **709 series** (`1.209` celdas de `primera_fecha`/`ultima_fecha`) fuera de
-    `[1950-01-01, 2026-12-31]` (`1900-01-01`..`2096-01-01`): 7 series de
-    `sector_externo_deuda_externa` (`2026-07-01..2028-07-01`) corresponden a
-    proyecciones legítimas de deuda, mientras que el resto proviene de números
-    seriales de Excel o encabezados numéricos mal interpretados (concentrados en
-    `sector_monetario_creditos_depositos_osd`, `boletin_estadistico`,
-    `memoria_anual` y `sector_monetario_balances_consolidados`). Filtre por
-    rango temporal válido al consultar esas familias.
+    `[1950-01-01, 2026-12-31]` (`1900-01-01`..`2096-01-01`): en
+    `sector_externo_deuda_externa` (7 series fuera de rango), **3** (`Capital`,
+    `Interés`, `Pago total de Deuda Externa Bruta`, `2026-07-01..2028-07-01`)
+    corresponden a proyecciones legítimas de deuda, mientras que las otras **4**
+    (`COL_3`, `COL_5`, `COL_14`, `COL_15`) y el resto de las series provienen de
+    números seriales de Excel o encabezados numéricos mal interpretados
+    (concentrados en `sector_monetario_creditos_depositos_osd`,
+    `boletin_estadistico`, `memoria_anual` y
+    `sector_monetario_balances_consolidados`). Filtre por rango temporal válido
+    al consultar esas familias.

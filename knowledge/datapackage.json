@@ -398,7 +398,7 @@
           {
             "tool": "bcb_tidy_families.py",
             "type": "python",
-            "hash": "sha256:c3712d113b663c3e2ac71ffebb3509c40b8db530d68895c5ec48f4f4899af651",
+            "hash": "sha256:614dda364fe516f89afb7a9f732cf0673563129744f0fa23d6d7987f6a89b46e",
             "description": "Aplana cada hoja a un panel tidy (long/wide/category) con unpivotr.",
             "params": {
               "familia": "balanza_pagos"
@@ -1636,7 +1636,7 @@
           {
             "tool": "bcb_tidy_families.py",
             "type": "python",
-            "hash": "sha256:c3712d113b663c3e2ac71ffebb3509c40b8db530d68895c5ec48f4f4899af651",
+            "hash": "sha256:614dda364fe516f89afb7a9f732cf0673563129744f0fa23d6d7987f6a89b46e",
             "description": "Aplana cada hoja a un panel tidy (long/wide/category) con unpivotr.",
             "params": {
               "familia": "boletin_estadistico"
@@ -1684,7 +1684,7 @@
           {
             "tool": "bcb_tidy_families.py",
             "type": "python",
-            "hash": "sha256:c3712d113b663c3e2ac71ffebb3509c40b8db530d68895c5ec48f4f4899af651",
+            "hash": "sha256:614dda364fe516f89afb7a9f732cf0673563129744f0fa23d6d7987f6a89b46e",
             "description": "Aplana cada hoja a un panel tidy (long/wide/category) con unpivotr.",
             "params": {
               "familia": "deuda_externa_bruta"
@@ -2383,7 +2383,7 @@
           {
             "tool": "bcb_tidy_families.py",
             "type": "python",
-            "hash": "sha256:c3712d113b663c3e2ac71ffebb3509c40b8db530d68895c5ec48f4f4899af651",
+            "hash": "sha256:614dda364fe516f89afb7a9f732cf0673563129744f0fa23d6d7987f6a89b46e",
             "description": "Aplana cada hoja a un panel tidy (long/wide/category) con unpivotr.",
             "params": {
               "familia": "estadisticas_semanales"
@@ -2438,7 +2438,7 @@
           {
             "tool": "bcb_tidy_families.py",
             "type": "python",
-            "hash": "sha256:c3712d113b663c3e2ac71ffebb3509c40b8db530d68895c5ec48f4f4899af651",
+            "hash": "sha256:614dda364fe516f89afb7a9f732cf0673563129744f0fa23d6d7987f6a89b46e",
             "description": "Aplana cada hoja a un panel tidy (long/wide/category) con unpivotr.",
             "params": {
               "familia": "memoria_anual"
@@ -2535,7 +2535,7 @@
           {
             "tool": "bcb_tidy_families.py",
             "type": "python",
-            "hash": "sha256:c3712d113b663c3e2ac71ffebb3509c40b8db530d68895c5ec48f4f4899af651",
+            "hash": "sha256:614dda364fe516f89afb7a9f732cf0673563129744f0fa23d6d7987f6a89b46e",
             "description": "Aplana cada hoja a un panel tidy (long/wide/category) con unpivotr.",
             "params": {
               "familia": "posicion_inversion_internacional"
@@ -2583,7 +2583,7 @@
           {
             "tool": "bcb_tidy_families.py",
             "type": "python",
-            "hash": "sha256:c3712d113b663c3e2ac71ffebb3509c40b8db530d68895c5ec48f4f4899af651",
+            "hash": "sha256:614dda364fe516f89afb7a9f732cf0673563129744f0fa23d6d7987f6a89b46e",
             "description": "Aplana cada hoja a un panel tidy (long/wide/category) con unpivotr.",
             "params": {
               "familia": "programa_monetario"
@@ -2631,7 +2631,7 @@
           {
             "tool": "bcb_tidy_families.py",
             "type": "python",
-            "hash": "sha256:c3712d113b663c3e2ac71ffebb3509c40b8db530d68895c5ec48f4f4899af651",
+            "hash": "sha256:614dda364fe516f89afb7a9f732cf0673563129744f0fa23d6d7987f6a89b46e",
             "description": "Aplana cada hoja a un panel tidy (long/wide/category) con unpivotr.",
             "params": {
               "familia": "resumen_cifras"
@@ -2819,7 +2819,7 @@
           {
             "tool": "bcb_tidy_families.py",
             "type": "python",
-            "hash": "sha256:c3712d113b663c3e2ac71ffebb3509c40b8db530d68895c5ec48f4f4899af651",
+            "hash": "sha256:614dda364fe516f89afb7a9f732cf0673563129744f0fa23d6d7987f6a89b46e",
             "description": "Aplana cada hoja a un panel tidy (long/wide/category) con unpivotr.",
             "params": {
               "familia": "sector_externo_comercio_bienes"
@@ -2895,7 +2895,7 @@
           {
             "tool": "bcb_tidy_families.py",
             "type": "python",
-            "hash": "sha256:c3712d113b663c3e2ac71ffebb3509c40b8db530d68895c5ec48f4f4899af651",
+            "hash": "sha256:614dda364fe516f89afb7a9f732cf0673563129744f0fa23d6d7987f6a89b46e",
             "description": "Aplana cada hoja a un panel tidy (long/wide/category) con unpivotr.",
             "params": {
               "familia": "sector_externo_comercio_servicios"
@@ -3104,7 +3104,7 @@
           {
             "tool": "bcb_tidy_families.py",
             "type": "python",
-            "hash": "sha256:c3712d113b663c3e2ac71ffebb3509c40b8db530d68895c5ec48f4f4899af651",
+            "hash": "sha256:614dda364fe516f89afb7a9f732cf0673563129744f0fa23d6d7987f6a89b46e",
             "description": "Aplana cada hoja a un panel tidy (long/wide/category) con unpivotr.",
             "params": {
               "familia": "sector_externo_deuda_externa"
@@ -3152,7 +3152,7 @@
           {
             "tool": "bcb_tidy_families.py",
             "type": "python",
-            "hash": "sha256:c3712d113b663c3e2ac71ffebb3509c40b8db530d68895c5ec48f4f4899af651",
+            "hash": "sha256:614dda364fe516f89afb7a9f732cf0673563129744f0fa23d6d7987f6a89b46e",
             "description": "Aplana cada hoja a un panel tidy (long/wide/category) con unpivotr.",
             "params": {
               "familia": "sector_externo_inversion_directa"
@@ -3284,7 +3284,7 @@
           {
             "tool": "bcb_tidy_families.py",
             "type": "python",
-            "hash": "sha256:c3712d113b663c3e2ac71ffebb3509c40b8db530d68895c5ec48f4f4899af651",
+            "hash": "sha256:614dda364fe516f89afb7a9f732cf0673563129744f0fa23d6d7987f6a89b46e",
             "description": "Aplana cada hoja a un panel tidy (long/wide/category) con unpivotr.",
             "params": {
               "familia": "sector_externo_otras_variables"
@@ -3332,7 +3332,7 @@
           {
             "tool": "bcb_tidy_families.py",
             "type": "python",
-            "hash": "sha256:c3712d113b663c3e2ac71ffebb3509c40b8db530d68895c5ec48f4f4899af651",
+            "hash": "sha256:614dda364fe516f89afb7a9f732cf0673563129744f0fa23d6d7987f6a89b46e",
             "description": "Aplana cada hoja a un panel tidy (long/wide/category) con unpivotr.",
             "params": {
               "familia": "sector_externo_remesas"
@@ -3387,7 +3387,7 @@
           {
             "tool": "bcb_tidy_families.py",
             "type": "python",
-            "hash": "sha256:c3712d113b663c3e2ac71ffebb3509c40b8db530d68895c5ec48f4f4899af651",
+            "hash": "sha256:614dda364fe516f89afb7a9f732cf0673563129744f0fa23d6d7987f6a89b46e",
             "description": "Aplana cada hoja a un panel tidy (long/wide/category) con unpivotr.",
             "params": {
               "familia": "sector_externo_reservas"
@@ -3540,7 +3540,7 @@
           {
             "tool": "bcb_tidy_families.py",
             "type": "python",
-            "hash": "sha256:c3712d113b663c3e2ac71ffebb3509c40b8db530d68895c5ec48f4f4899af651",
+            "hash": "sha256:614dda364fe516f89afb7a9f732cf0673563129744f0fa23d6d7987f6a89b46e",
             "description": "Aplana cada hoja a un panel tidy (long/wide/category) con unpivotr.",
             "params": {
               "familia": "sector_monetario_balances_consolidados"
@@ -3602,7 +3602,7 @@
           {
             "tool": "bcb_tidy_families.py",
             "type": "python",
-            "hash": "sha256:c3712d113b663c3e2ac71ffebb3509c40b8db530d68895c5ec48f4f4899af651",
+            "hash": "sha256:614dda364fe516f89afb7a9f732cf0673563129744f0fa23d6d7987f6a89b46e",
             "description": "Aplana cada hoja a un panel tidy (long/wide/category) con unpivotr.",
             "params": {
               "familia": "sector_monetario_creditos_depositos_bcb"
@@ -3741,7 +3741,7 @@
           {
             "tool": "bcb_tidy_families.py",
             "type": "python",
-            "hash": "sha256:c3712d113b663c3e2ac71ffebb3509c40b8db530d68895c5ec48f4f4899af651",
+            "hash": "sha256:614dda364fe516f89afb7a9f732cf0673563129744f0fa23d6d7987f6a89b46e",
             "description": "Aplana cada hoja a un panel tidy (long/wide/category) con unpivotr.",
             "params": {
               "familia": "sector_monetario_creditos_depositos_osd"
@@ -3803,7 +3803,7 @@
           {
             "tool": "bcb_tidy_families.py",
             "type": "python",
-            "hash": "sha256:c3712d113b663c3e2ac71ffebb3509c40b8db530d68895c5ec48f4f4899af651",
+            "hash": "sha256:614dda364fe516f89afb7a9f732cf0673563129744f0fa23d6d7987f6a89b46e",
             "description": "Aplana cada hoja a un panel tidy (long/wide/category) con unpivotr.",
             "params": {
               "familia": "sector_monetario_cuentas_monetarias"
@@ -3893,7 +3893,7 @@
           {
             "tool": "bcb_tidy_families.py",
             "type": "python",
-            "hash": "sha256:c3712d113b663c3e2ac71ffebb3509c40b8db530d68895c5ec48f4f4899af651",
+            "hash": "sha256:614dda364fe516f89afb7a9f732cf0673563129744f0fa23d6d7987f6a89b46e",
             "description": "Aplana cada hoja a un panel tidy (long/wide/category) con unpivotr.",
             "params": {
               "familia": "sector_monetario_indicadores"
@@ -3934,7 +3934,7 @@
           {
             "tool": "bcb_tidy_families.py",
             "type": "python",
-            "hash": "sha256:c3712d113b663c3e2ac71ffebb3509c40b8db530d68895c5ec48f4f4899af651",
+            "hash": "sha256:614dda364fe516f89afb7a9f732cf0673563129744f0fa23d6d7987f6a89b46e",
             "description": "Aplana cada hoja a un panel tidy (long/wide/category) con unpivotr.",
             "params": {
               "familia": "sector_monetario_tasas_monetarias"
@@ -3975,7 +3975,7 @@
           {
             "tool": "bcb_tidy_families.py",
             "type": "python",
-            "hash": "sha256:c3712d113b663c3e2ac71ffebb3509c40b8db530d68895c5ec48f4f4899af651",
+            "hash": "sha256:614dda364fe516f89afb7a9f732cf0673563129744f0fa23d6d7987f6a89b46e",
             "description": "Aplana cada hoja a un panel tidy (long/wide/category) con unpivotr.",
             "params": {
               "familia": "sector_precios_inflacion_nucleo"
@@ -4016,7 +4016,7 @@
           {
             "tool": "bcb_tidy_families.py",
             "type": "python",
-            "hash": "sha256:c3712d113b663c3e2ac71ffebb3509c40b8db530d68895c5ec48f4f4899af651",
+            "hash": "sha256:614dda364fe516f89afb7a9f732cf0673563129744f0fa23d6d7987f6a89b46e",
             "description": "Aplana cada hoja a un panel tidy (long/wide/category) con unpivotr.",
             "params": {
               "familia": "sector_precios_inflacion_subyacente"
@@ -4638,7 +4638,7 @@
           {
             "tool": "bcb_tidy_families.py",
             "type": "python",
-            "hash": "sha256:c3712d113b663c3e2ac71ffebb3509c40b8db530d68895c5ec48f4f4899af651",
+            "hash": "sha256:614dda364fe516f89afb7a9f732cf0673563129744f0fa23d6d7987f6a89b46e",
             "description": "Aplana cada hoja a un panel tidy (long/wide/category) con unpivotr.",
             "params": {
               "familia": "sistema_pagos"
@@ -4861,7 +4861,7 @@
           {
             "tool": "bcb_tidy_families.py",
             "type": "python",
-            "hash": "sha256:c3712d113b663c3e2ac71ffebb3509c40b8db530d68895c5ec48f4f4899af651",
+            "hash": "sha256:614dda364fe516f89afb7a9f732cf0673563129744f0fa23d6d7987f6a89b46e",
             "description": "Aplana cada hoja a un panel tidy (long/wide/category) con unpivotr.",
             "params": {
               "familia": "tasas_destino_credito_mensual"
@@ -5077,7 +5077,7 @@
           {
             "tool": "bcb_tidy_families.py",
             "type": "python",
-            "hash": "sha256:c3712d113b663c3e2ac71ffebb3509c40b8db530d68895c5ec48f4f4899af651",
+            "hash": "sha256:614dda364fe516f89afb7a9f732cf0673563129744f0fa23d6d7987f6a89b46e",
             "description": "Aplana cada hoja a un panel tidy (long/wide/category) con unpivotr.",
             "params": {
               "familia": "tasas_destino_credito_semanal"
@@ -8044,7 +8044,7 @@
           {
             "tool": "bcb_tidy_families.py",
             "type": "python",
-            "hash": "sha256:c3712d113b663c3e2ac71ffebb3509c40b8db530d68895c5ec48f4f4899af651",
+            "hash": "sha256:614dda364fe516f89afb7a9f732cf0673563129744f0fa23d6d7987f6a89b46e",
             "description": "Aplana cada hoja a un panel tidy (long/wide/category) con unpivotr.",
             "params": {
               "familia": "tasas_diarias"
@@ -8085,7 +8085,7 @@
           {
             "tool": "bcb_tidy_families.py",
             "type": "python",
-            "hash": "sha256:c3712d113b663c3e2ac71ffebb3509c40b8db530d68895c5ec48f4f4899af651",
+            "hash": "sha256:614dda364fe516f89afb7a9f732cf0673563129744f0fa23d6d7987f6a89b46e",
             "description": "Aplana cada hoja a un panel tidy (long/wide/category) con unpivotr.",
             "params": {
               "familia": "tasas_historicas_anuales"
@@ -8301,7 +8301,7 @@
           {
             "tool": "bcb_tidy_families.py",
             "type": "python",
-            "hash": "sha256:c3712d113b663c3e2ac71ffebb3509c40b8db530d68895c5ec48f4f4899af651",
+            "hash": "sha256:614dda364fe516f89afb7a9f732cf0673563129744f0fa23d6d7987f6a89b46e",
             "description": "Aplana cada hoja a un panel tidy (long/wide/category) con unpivotr.",
             "params": {
               "familia": "tasas_historicas_mensuales"
@@ -8524,7 +8524,7 @@
           {
             "tool": "bcb_tidy_families.py",
             "type": "python",
-            "hash": "sha256:c3712d113b663c3e2ac71ffebb3509c40b8db530d68895c5ec48f4f4899af651",
+            "hash": "sha256:614dda364fe516f89afb7a9f732cf0673563129744f0fa23d6d7987f6a89b46e",
             "description": "Aplana cada hoja a un panel tidy (long/wide/category) con unpivotr.",
             "params": {
               "familia": "tasas_historicas_semanales"
@@ -9209,7 +9209,7 @@
           {
             "tool": "bcb_tidy_families.py",
             "type": "python",
-            "hash": "sha256:c3712d113b663c3e2ac71ffebb3509c40b8db530d68895c5ec48f4f4899af651",
+            "hash": "sha256:614dda364fe516f89afb7a9f732cf0673563129744f0fa23d6d7987f6a89b46e",
             "description": "Aplana cada hoja a un panel tidy (long/wide/category) con unpivotr.",
             "params": {
               "familia": "tasas_publicacion"
@@ -9390,7 +9390,7 @@
           {
             "tool": "bcb_tidy_families.py",
             "type": "python",
-            "hash": "sha256:c3712d113b663c3e2ac71ffebb3509c40b8db530d68895c5ec48f4f4899af651",
+            "hash": "sha256:614dda364fe516f89afb7a9f732cf0673563129744f0fa23d6d7987f6a89b46e",
             "description": "Aplana cada hoja a un panel tidy (long/wide/category) con unpivotr.",
             "params": {
               "familia": "tasas_referencia"

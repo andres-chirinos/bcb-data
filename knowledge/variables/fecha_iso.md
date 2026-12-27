@@ -40,7 +40,7 @@ El tipo físico reside exclusivamente en los contratos de Plano 0 (`/datapackage
 
 ## Advertencias longitudinales
 
-* **Grano temporal mixto y ventana móvil:** las fechas combinan cierres **anuales** (`1987–1988`), cierres **mensuales** (`1989` en adelante) y una **ventana móvil semanal/diaria** en el tramo más reciente que el BCB colapsa a cierre de mes al concluir cada mes. Antes de calcular promedios anuales, deduplica a la última observación de cada mes (`date_trunc('month', fecha_iso)`).[^limitaciones-bcb]
+* **Grano temporal mixto y ventana móvil:** las fechas combinan cierres **anuales** (`1987–1988`), cierres **mensuales** (`1989` en adelante) y una **ventana móvil semanal/diaria** en el tramo más reciente que el BCB colapsa a cierre de mes al concluir cada mes. Antes de calcular promedios anuales, deduplique a la última observación de cada mes (`date_trunc('month', fecha_iso)`).[^limitaciones-bcb]
 * **Cobertura desigual:** no todas las series cubren todos los cortes temporales disponibles desde `1987-12-31`, y las filas con valor nulo se omiten.[^limitaciones-bcb]
 * Utilice siempre `fecha_iso` (en lugar de `fecha`) para ordenar, unir o calcular ventanas temporales.[^limitaciones-bcb]
 

@@ -51,7 +51,7 @@ tamaño y SHA-256; ese manifiesto es la entrada de
 [bcb_families.py](bcb_families.md) y de [bcb_archive.py](bcb_archive.md).
 
 * Script: [scripts/02_documentos/bcb_drupal_scraper.py](scripts/02_documentos/bcb_drupal_scraper.py)
-* SHA-256: `sha256:54b7172e59f7b10bddd1dda6c7069caee23ef204b59b9162411c7f7ac651b94c`
+* SHA-256: `sha256:030ee16705cb26df54f7c0c0e384e8f1e62612808c1c497fe36eb2d2764d8ba5`
 * Dependencias: [scripts/02_documentos/requirements.txt](scripts/02_documentos/requirements.txt)
 * Salida: `knowledge/data/documentos/` (`manifiesto.csv`, `manifiesto.jsonl`, `resumen.json`, `crawl.log`, `webdocs/…`)
 

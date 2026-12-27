@@ -24,7 +24,7 @@ sources:
   resource: https://www.bcb.gob.bo/
   title: Portal del Banco Central de Bolivia
   author: org:bcb-bolivia
-  last_modified: '2026-11-16T00:00:00Z'
+  last_modified: '2026-11-17T00:00:00Z'
 x-odkn:
   labels:
     pref_label:
@@ -42,7 +42,7 @@ x-odkn:
   metadata:
   - standard: datapackage/2.0
     path: /datapackage.json
-    sha256: fd4abf69e09d29f5653b619229339bf7b6f63bf5c1a14bc27f14500ce7059706
+    sha256: 0c418d4bd6b083a9c2d14f8592c159c0c4e5d69bb65093768ab1c9905d004338
     format: json
     publisher:
       name: Banco Central de Bolivia (BCB)
@@ -198,12 +198,14 @@ ORDER BY publicacion;
 * **Artefactos de fechas fuera de rango (`709` series):** en el snapshot tidy
   actual, **709 de las 26.639 series** (`1.209` celdas de `primera_fecha`/
   `ultima_fecha`) registran fechas fuera de `[1950-01-01, 2026-12-31]`
-  (`1900-01-01` hasta `2096-01-01`). Mientras que 7 series en
-  `sector_externo_deuda_externa` (`2026-07-01..2028-07-01`) corresponden a
-  proyecciones legítimas de vencimientos de deuda externa, el resto —concentrado
-  en `sector_monetario_creditos_depositos_osd` (355), `boletin_estadistico`
+  (`1900-01-01` hasta `2096-01-01`). En `sector_externo_deuda_externa` (7 series
+  fuera de rango), **3** (`Capital`, `Interés`, `Pago total de Deuda Externa
+  Bruta`, `2026-07-01..2028-07-01`) corresponden a proyecciones legítimas de
+  vencimientos de deuda externa, mientras que las otras **4** (`COL_3`, `COL_5`,
+  `COL_14`, `COL_15`) y el resto —concentrado en
+  `sector_monetario_creditos_depositos_osd` (355), `boletin_estadistico`
   (172), `memoria_anual` (93) y `sector_monetario_balances_consolidados` (63)—
-  proviene de números seriales de Excel o encabezados numéricos interpretados
+  provienen de números seriales de Excel o encabezados numéricos interpretados
   como fechas. Filtre explícitamente el rango de fechas al consumir estas
   familias (ver [regla de extracción documental](../rules/extraccion_documental_familias.md)).
 * **Extracción posterior:** la calidad final depende de la detección de layout

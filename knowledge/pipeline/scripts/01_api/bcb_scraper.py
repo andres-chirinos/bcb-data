@@ -67,6 +67,10 @@ KPI_COLUMNS = (
 )
 
 
+WAF_VARIABLE_PATTERN = re.compile(r"\(\d+=\d+\)")
+DEFAULT_MAX_WAF_FALLBACK = 10
+
+
 class ApiError(RuntimeError):
     """Error devuelto por la API del BCB o fallo de red persistente."""
 
@@ -440,6 +444,8 @@ def _waf_series_fallback(
     if not sector or not variables:
         return None
     variable = variables[0]
+    if not WAF_VARIABLE_PATTERN.search(variable):
+        return None
     merged: dict[str, Any] = {}
 
     annual = client.fetch_annual_data()
@@ -458,18 +464,36 @@ def _waf_series_fallback(
 
     if moneda == "Total":
         resumen_resp = client.fetch_resumen(sector)
+        if not isinstance(resumen_resp, dict) or resumen_resp.get("ok") is not True:
+            return None
         res_pts = (resumen_resp.get("resumen") or {}).get(variable)
         meta_meses = (metadata or {}).get("meses") or []
-        if isinstance(res_pts, list) and meta_meses:
-            for pair in res_pts:
-                if (
-                    isinstance(pair, list)
-                    and len(pair) == 2
-                    and isinstance(pair[0], int)
-                    and 0 <= pair[0] < len(meta_meses)
-                    and pair[1] is not None
-                ):
-                    merged[meta_meses[pair[0]]] = pair[1]
+        if not isinstance(res_pts, list) or not meta_meses:
+            return None
+        for pair in res_pts:
+            if (
+                isinstance(pair, list)
+                and len(pair) == 2
+                and isinstance(pair[0], int)
+                and 0 <= pair[0] < len(meta_meses)
+                and pair[1] is not None
+            ):
+                merged[meta_meses[pair[0]]] = pair[1]
+
+    desde_dt = parse_fecha(payload.get("desde"))
+    hasta_dt = parse_fecha(payload.get("hasta"))
+    if desde_dt or hasta_dt:
+        filtered: dict[str, Any] = {}
+        for fecha, valor in merged.items():
+            dt = parse_fecha(fecha)
+            if dt is None:
+                continue
+            if desde_dt and dt < desde_dt:
+                continue
+            if hasta_dt and dt > hasta_dt:
+                continue
+            filtered[fecha] = valor
+        merged = filtered
 
     if not merged:
         return None
@@ -890,6 +914,15 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         help="Permite publicar CSV parciales aunque haya errores de API (desactiva --fail-on-error).",
     )
     parser.add_argument(
+        "--max-waf-fallback",
+        type=int,
+        default=DEFAULT_MAX_WAF_FALLBACK,
+        help=(
+            "Maximo de series recuperables via respaldo WAF antes de abortar "
+            f"como error (por defecto: {DEFAULT_MAX_WAF_FALLBACK})."
+        ),
+    )
+    parser.add_argument(
         "--quiet",
         action="store_true",
         help="Reduce la salida por consola.",
@@ -994,10 +1027,22 @@ def main(argv: list[str] | None = None) -> int:
     kpis = kpi_rows(collection.kpis, collection.errors)
 
     planned_series = sum(1 for p in plan if p.get("action") == "series")
-    if planned_series > 0 and len(collection.series) == 0:
+    if planned_series == 0:
+        collection.errors.append(
+            "El plan de descarga no incluyo ninguna serie (metadata.series vacio)."
+        )
+    elif len(collection.series) == 0:
         collection.errors.append("No se obtuvo ninguna respuesta de series del API.")
-    if planned_series > 0 and len(series) == 0:
+    if len(series) == 0:
         collection.errors.append("El conjunto de filas de series resulto vacio.")
+
+    waf_fallbacks = collection.counters.get("series_waf_fallback", 0)
+    if waf_fallbacks > args.max_waf_fallback:
+        collection.errors.append(
+            f"Demasiadas series bloqueadas por WAF HTTP 403 ({waf_fallbacks} > "
+            f"--max-waf-fallback={args.max_waf_fallback}); se aborta para evitar "
+            "truncamiento silencioso."
+        )
 
     if fail_on_error and collection.errors:
         log(

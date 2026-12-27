@@ -57,7 +57,7 @@ QUALIFY row_number() OVER (
 ORDER BY variable, moneda;
 
 -- 3. Evolución anual de la Base Monetaria (Total)
--- Deduplica a cierre de mes antes de promediar para no sobreponderar
+-- Deduplicando a cierre de mes antes de promediar para no sobreponderar
 -- los cortes semanales o diarios de la ventana móvil reciente.
 WITH cierres_mensuales AS (
   SELECT fecha_iso, valor

@@ -174,10 +174,22 @@ Respuesta (abreviada):
   "ok": true,
   "fecha": "18/12/2026",
   "items": [
-    {"variable": "Base Monetaria", "valor": 153156.92, "fecha": "18/12/2026", "anterior": 150581.90}
+    {"variable": "Base Monetaria", "valor": 158830.55, "fecha": "18/12/2026", "anterior": 150581.90}
   ]
 }
 ```
+
+### `resumen`
+
+Entrega los puntos recientes indexados sobre `metadata["meses"]` para todas las
+variables `Total` de un sector (usado por el panel oficial v5 y como respaldo
+ante falsos positivos HTTP 403 del WAF en nombres con patrón `(AAAA=100)`):
+
+```json
+{"action": "resumen", "sector": "Precios y tasas de interés"}
+```
+
+La respuesta devuelve `"resumen": {"<variable>": [[indice_mes, valor], ...]}`.
 
 ## Errores y recomendaciones
 
@@ -186,7 +198,7 @@ Respuesta (abreviada):
 | `invalid_token` | Token vencido o cookie ausente | Volver a cargar `index.php` y renovar ambos. |
 | `La combinación de variables no está permitida.` | Variables de grupos distintos o más de 5 | Pedir una variable por vez. |
 | `Debe solicitar entre una y cinco variables.` | Lista vacía o demasiado grande | Ajustar el lote. |
-| HTTP 403 HTML (WAF) | Falso positivo del WAF del BCB ante cadenas con patrón `(AAAA=100)` como `(2016=100)` | `bcb_scraper.py` recupera automáticamente los puntos oficiales vía `datos-banco-central-anual.js` + `action=resumen` y registra el aviso en `manifest.json`. |
+| HTTP 403 HTML (WAF) | Falso positivo del WAF del BCB ante cadenas con patrón `(AAAA=100)` como `(2016=100)` | `bcb_scraper.py` recupera automáticamente los puntos oficiales vía `datos-banco-central-anual.js` + `action=resumen` (acotado al patrón `(\d+=\d+)` y al límite `--max-waf-fallback`) y registra el aviso en `manifest.json`. |
 | HTTP 429/5xx | Límite temporal de consultas o fallo transitorio | Backoff exponencial (con espera extendida en 429) y reintentos. |
 
 El scraper usa `--delay 0.35` por defecto, reintenta con backoff, falla con

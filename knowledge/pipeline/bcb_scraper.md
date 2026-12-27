@@ -58,7 +58,7 @@ Script autocontenido (más `requests` y `beautifulsoup4`) que:
 
 * Script: [scripts/01_api/bcb_scraper.py](scripts/01_api/bcb_scraper.py)
 * Dependencias: [scripts/01_api/requirements.txt](scripts/01_api/requirements.txt)
-* SHA-256: `sha256:add947c6cb725bd7fbc6e6e7412fa9c10d41d4c9f6450abd08a3b6008320a893`
+* SHA-256: `sha256:0f28dc0485b5418e3f25e8f79de3dce3ac5b3b931b9fc036e9bebc35e297c822`
 
 ## Operational Interaction & Example Queries
 
@@ -66,10 +66,10 @@ Script autocontenido (más `requests` y `beautifulsoup4`) que:
 python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
 
-# 1. Descarga completa en knowledge/data/api (staging atomico + fail-on-error)
+# 1. Descarga completa en knowledge/data/api (staging atómico + fail-on-error)
 python3 knowledge/pipeline/scripts/01_api/bcb_scraper.py --delay 0.4 --retries 4
 
-# 2. Sincronizacion idempotente hacia el bundle ODKN (CSVs, datapackage.json, conceptos .md)
+# 2. Sincronización idempotente hacia el bundle ODKN (CSVs, datapackage.json, conceptos .md)
 python3 knowledge/pipeline/scripts/01_api/sync_api_to_bundle.py
 
 # Ver el plan sin descargar
@@ -91,13 +91,14 @@ python3 knowledge/pipeline/scripts/01_api/bcb_scraper.py --sector "Sector Extern
 | `--token` | Token explícito; si se omite usa `BCB_API_TOKEN` o `index.php`. |
 | `--fail-on-error` | Aborta con código distinto de cero sin sobrescribir los CSV previos si hay errores (activo por defecto). |
 | `--allow-partial` | Permite publicar CSV parciales pese a errores (desactiva `--fail-on-error`). |
+| `--max-waf-fallback` | Máximo de series recuperables vía respaldo WAF antes de abortar como error (por defecto `10`). |
 | `--quiet` | Reduce la salida por consola. |
 
 ### Sincronización al bundle (`sync_api_to_bundle.py`)
 
 * Script: [scripts/01_api/sync_api_to_bundle.py](scripts/01_api/sync_api_to_bundle.py)
 * Opciones: `--api-dir` (por defecto `knowledge/data/api`) y `--bundle` (por defecto `knowledge/`).
-* Función: copia `series_long.csv`, `series_wide.csv`, `kpis_long.csv` y `csv/*.csv` hacia `knowledge/data/` y `knowledge/data/sectores/` en UTF-8 sin BOM + LF (podando CSV de sectores obsoletos), actualiza `bytes`, `hash`, `rows`, `columns`, `temporal.end` y hashes de scripts en `datapackage.json`, y refresca de forma idempotente `knowledge/index.md`, `datasets/estadisticas_semanales_bcb.md`, `resources/*.md`, `sectors/*.md`, `sectors/index.md`, `sources[].last_modified` y los SHA-256 de `pipeline/*.md` sin mutar `verified[]`.
+* Función: copia `series_long.csv`, `series_wide.csv`, `kpis_long.csv` y `csv/*.csv` hacia `knowledge/data/` y `knowledge/data/sectores/` en UTF-8 sin BOM + LF (podando CSV de sectores obsoletos), actualiza `bytes`, `hash`, `rows`, `columns`, `temporal.end` y hashes de scripts en `datapackage.json`, y refresca de forma idempotente `knowledge/index.md`, `datasets/estadisticas_semanales_bcb.md`, `references/fuentes.md`, `resources/*.md`, `sectors/*.md`, `sectors/index.md`, `sources[].last_modified` y los SHA-256 de `pipeline/*.md` sin mutar `verified[]`.
 
 ## Salidas
 
@@ -118,9 +119,12 @@ python3 knowledge/pipeline/scripts/01_api/bcb_scraper.py --sector "Sector Extern
   errores (`--fail-on-error` activo por defecto), evitando sobrescribir datos
   válidos con corridas truncadas.
 * **Respaldo oficial ante WAF (HTTP 403):** si el WAF del BCB bloquea una serie
-  (p. ej. nombres con `(2016=100)`), `bcb_scraper.py` recupera los puntos
-  oficiales combinando `datos-banco-central-anual.js` y `action=resumen` y
-  registra el aviso en `manifest.json["warnings"]`.
+  cuyo nombre coincide con el patrón `(\d+=\d+)` (p. ej. `(2016=100)`),
+  `bcb_scraper.py` recupera los puntos oficiales combinando
+  `datos-banco-central-anual.js` y `action=resumen` (respetando `--desde`/
+  `--hasta` y acotado a `--max-waf-fallback`) y registra el aviso en
+  `manifest.json["warnings"]`; bloqueos 403 fuera de ese patrón o sobre el tope
+  se tratan como errores.
 * **Idempotencia:** los nombres de archivo crudos derivan de un hash del
   payload (`--resume` los reutiliza) y `sync_api_to_bundle.py` produce cero
   cambios en ejecuciones consecutivas sin datos nuevos.

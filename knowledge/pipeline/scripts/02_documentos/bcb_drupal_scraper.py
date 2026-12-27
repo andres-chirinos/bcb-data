@@ -451,6 +451,8 @@ class Crawler:
         if self.manifest_path.exists():
             with self.manifest_path.open("r", newline="", encoding="utf-8") as handle:
                 for record in csv.DictReader(handle):
+                    if record.get("status") != "descargado":
+                        continue
                     url = record.get("url", "")
                     if url:
                         self.existing[url] = record

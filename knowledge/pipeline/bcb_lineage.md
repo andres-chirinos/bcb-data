@@ -69,7 +69,7 @@ algún recurso limpio no tiene origen aguas arriba. Consulta posterior:
 `datamesh lineage bcb_estadisticas_semanales:familia_tasas_referencia`.
 
 * Script: [scripts/06_linaje/bcb_lineage.py](scripts/06_linaje/bcb_lineage.py)
-* SHA-256: `sha256:517135519fad6853fd62ef53a7b8f529f7cfdcdc89417ed13c4af025e1126cbf`
+* SHA-256: `sha256:fdda17b351d610099724241e1d925ff53c6fab00c6b0a97d09a54c564068f79e`
 * Dependencias: [scripts/06_linaje/requirements.txt](scripts/06_linaje/requirements.txt)
 
 ## Operational Interaction & Example Queries

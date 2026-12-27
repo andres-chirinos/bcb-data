@@ -164,7 +164,7 @@ def parse_period(value: Any, default_year: int | None = None) -> str | None:
             pass
 
     day_month = re.search(
-        r"\b(\d{1,2})\s*(?:de|[-/])\s*([A-ZÁÉÍÓÚ]{3,10})(?:\s*(?:de|[-/])?\s*(19\d{2}|20\d{2}))?",
+        r"\b(\d{1,2})\s*(?:de|[-/])\s*([A-ZÁÉÍÓÚ]{3,10})(?:\s*(?:de|[-/])?\s*(\d{4}))?",
         upper,
         re.IGNORECASE,
     )
@@ -747,7 +747,7 @@ def _series_for(ctx: Any, header_rows: list[int], label_cols: list[int]) -> str:
     return " | ".join(parts)
 
 
-def _is_form_sheet(grid: Any, max_col: int) -> bool:
+def _is_form_sheet(grid: Any, max_col: int, min_valores: int = 8) -> bool:
     numeric = 0
     for row in range(1, min(grid.max_row, 80) + 1):
         text = " ".join(
@@ -758,7 +758,7 @@ def _is_form_sheet(grid: Any, max_col: int) -> bool:
         if FORM_WORDS.search(text):
             return True
         numeric += _count_numeric(grid, row, 1, max_col)
-    return numeric < 8
+    return numeric < min_valores
 
 
 def extract_sheet(
@@ -772,7 +772,7 @@ def extract_sheet(
     layout = detect_layout(grid)
     if not layout:
         return None, "sin_layout"
-    if _is_form_sheet(grid, layout.max_col):
+    if _is_form_sheet(grid, layout.max_col, min_valores=min_valores):
         return None, "formulario"
 
     flattener = TableFlattener(f"{familia}:{archivo}:{hoja}").from_grid(grid)
@@ -817,7 +817,11 @@ def extract_sheet(
                     match = YEAR_RE.search(str(year_raw or ""))
                     default_year = int(match.group(1)) if match else None
                 parsed = parse_period(raw, default_year=default_year)
-                if parsed is None and default_year:
+                if (
+                    parsed is None
+                    and default_year
+                    and MIN_PLAUSIBLE_YEAR <= default_year <= MAX_PLAUSIBLE_YEAR
+                ):
                     raw = str(default_year)
                     parsed = str(default_year)
                 date_cache[row] = (parsed, str(raw or ""))
@@ -834,7 +838,11 @@ def extract_sheet(
                     match = YEAR_RE.search(str(year_raw or ""))
                     default_year = int(match.group(1)) if match else None
                 parsed = parse_period(raw, default_year=default_year)
-                if parsed is None and default_year:
+                if (
+                    parsed is None
+                    and default_year
+                    and MIN_PLAUSIBLE_YEAR <= default_year <= MAX_PLAUSIBLE_YEAR
+                ):
                     raw = str(default_year)
                     parsed = str(default_year)
                 date_cache[row] = (parsed, str(raw or ""))
@@ -1022,7 +1030,7 @@ class FamilyOutput:
     def add(self, frame: pd.DataFrame, archivo: str, hoja: str, keep_part: bool = False) -> None:
         if keep_part and self.keep_parts:
             safe = re.sub(r"[^A-Za-z0-9_.-]+", "_", f"{archivo}__{hoja}")[-180:]
-            frame.to_csv(self.parts_dir / f"{safe}.csv", index=False)
+            frame.to_csv(self.parts_dir / f"{safe}.csv", index=False, lineterminator="\n")
         self.buffer.append(frame)
         self.rows += len(frame)
         if sum(len(part) for part in self.buffer) >= 200_000:

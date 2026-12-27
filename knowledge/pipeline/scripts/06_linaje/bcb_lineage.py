@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
 """Registra el linaje RAW → limpio en ``datapackage.json`` y lo valida con datamesh-sdk.
 
-Por cada familia en ``data/familias/<familia>/datos.csv`` añade un recurso
+Por cada familia en ``data/familias/<familia>/datos.parquet`` o ``datos.csv`` añade un recurso
 ``familia_<familia>`` al datapackage con:
 
 * ``lineage.sources``: un documento crudo por archivo realmente usado (columna
-  ``archivo`` de ``datos.csv``), con su SHA-256 y el enlace a la captura en la
-  Wayback Machine (``archivo.csv``, etapa 05) o, si falta, la URL original.
+  ``archivo`` de ``datos.parquet`` o ``datos.csv``), con su SHA-256 y el enlace a la captura en la
+  Wayback Machine (``archivo.csv``, etapa 05). Por defecto falla con ``ValueError`` si falta
+  el respaldo en ``archivo.csv``; pase ``--allow-original-fallback`` para usar la URL original
+  del BCB con aviso en ``stderr``.
 * ``lineage.transformations``: ``bcb_families.py`` y ``bcb_tidy_families.py``
   con el hash de cada script.
 
@@ -14,6 +16,7 @@ Luego construye el grafo con ``datamesh`` (``dm.lineage``) y comprueba que cada
 recurso limpio tenga origen aguas arriba. Es idempotente.
 
     python3 bcb_lineage.py
+    python3 bcb_lineage.py --allow-original-fallback
     python3 bcb_lineage.py --mermaid linaje.mmd
 """
 

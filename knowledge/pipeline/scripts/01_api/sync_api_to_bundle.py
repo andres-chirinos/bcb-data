@@ -6,7 +6,7 @@ UTF-8 sin BOM y saltos de línea LF, y podando sectores obsoletos), actualiza
 bytes/rows/columns/hash, rango temporal y hashes de scripts en knowledge/datapackage.json,
 refresca los metadatos x-odkn (sha256, byte_size, coverage.temporal, sources[].last_modified),
 y mantiene sincronizados los conteos y tablas en knowledge/index.md, datasets/,
-resources/, sectors/ y pipeline/ sin mutar verified[] (ADR D10/D14).
+resources/, sectors/, references/fuentes.md y pipeline/ sin mutar verified[] (ADR D10/D14).
 """
 
 from __future__ import annotations
@@ -16,6 +16,7 @@ import csv
 import hashlib
 import json
 import re
+import sys
 import unicodedata
 from collections import defaultdict
 from datetime import date
@@ -171,6 +172,7 @@ def compute_api_stats(api_dir: Path, bundle_dir: Path) -> dict[str, Any]:
     max_iso = sorted_dates[-1] if sorted_dates else ""
 
     actualizado_dmy = iso_to_dmy(max_iso)
+    generated_at = ""
     manifest_path = api_dir / "manifest.json"
     if manifest_path.is_file():
         try:
@@ -178,6 +180,9 @@ def compute_api_stats(api_dir: Path, bundle_dir: Path) -> dict[str, Any]:
             act = (m.get("metadata") or {}).get("actualizado")
             if isinstance(act, str) and act.strip():
                 actualizado_dmy = act.strip()
+            gen = m.get("generated_at")
+            if isinstance(gen, str) and gen.strip():
+                generated_at = re.sub(r"\+00:00$", "Z", gen.strip())
         except (OSError, ValueError):
             pass
 
@@ -213,6 +218,7 @@ def compute_api_stats(api_dir: Path, bundle_dir: Path) -> dict[str, Any]:
         "min_date_dmy": iso_to_dmy(min_iso),
         "max_date_dmy": iso_to_dmy(max_iso),
         "actualizado_dmy": actualizado_dmy,
+        "generated_at": generated_at,
         "wide_rows": wide_rows,
         "wide_cols": wide_cols,
         "kpis_rows": kpis_rows,
@@ -315,34 +321,40 @@ def _refresh_sector_body(body: str, sec: dict[str, Any]) -> str:
     rows_fmt = fmt_int(sec["rows_wide"])
     rows_txt = "1 fila" if sec["rows_wide"] == 1 else f"{rows_fmt} filas"
 
-    new_body = re.sub(r"^# .+$", f"# {name}", body, count=1, flags=re.MULTILINE)
-    new_body = re.sub(
-        r"Sector \*\*[^*]+\*\* del panel del BCB\. Agrupa \*\*\d+ variables?\*\* y\n"
-        r"\*\*\d+ series?\*\* \(combinaciones variable × denominación\)\. El CSV ancho del\n"
-        r"sector contiene \*\*[0-9.]+ filas?\*\* de fechas\.",
+    title_repl = f"# {name}"
+    new_body = re.sub(r"^# .+$", lambda _: title_repl, body, count=1, flags=re.MULTILINE)
+    intro_repl = (
         f"Sector **{name}** del panel del BCB. Agrupa **{vars_txt}** y\n"
         f"**{series_txt}** (combinaciones variable × denominación). El CSV ancho del\n"
-        f"sector contiene **{rows_txt}** de fechas.",
+        f"sector contiene **{rows_txt}** de fechas."
+    )
+    new_body = re.sub(
+        r"Sector \*\*[^*]+\*\* del panel del BCB\. Agrupa \*\*\d+ variables?\*\* y\s+"
+        r"\*\*\d+ series?\*\* \(combinaciones variable × denominación\)\. El CSV ancho del\s+"
+        r"sector contiene \*\*[0-9.]+ filas?\*\* de fechas\.",
+        lambda _: intro_repl,
         new_body,
         count=1,
     )
-    table_md = _build_sector_table(sec["variables"])
+    table_md = _build_sector_table(sec["variables"]) + "\n"
     new_body = re.sub(
         r"## Variables y denominaciones\n.*?(?=\n## )",
-        table_md + "\n",
+        lambda _: table_md,
         new_body,
         count=1,
         flags=re.DOTALL,
     )
+    sql_comment_repl = f"-- Serie más reciente de {name}"
     new_body = re.sub(
         r"-- Serie más reciente de .+",
-        f"-- Serie más reciente de {name}",
+        lambda _: sql_comment_repl,
         new_body,
         count=1,
     )
+    where_repl = f"WHERE sector = '{name}'"
     new_body = re.sub(
         r"WHERE sector = '[^']*'",
-        f"WHERE sector = '{name}'",
+        lambda _: where_repl,
         new_body,
         count=1,
     )
@@ -353,21 +365,65 @@ def _refresh_dataset_api_body(body: str, stats: dict[str, Any]) -> str:
     p_fmt = fmt_int(stats["total_periods"])
     s_fmt = fmt_int(stats["total_series"])
     v_fmt = fmt_int(stats["total_vars"])
+    matriz_repl = f"matriz de {p_fmt} filas por\n  {s_fmt} columnas de series"
     new_body = re.sub(
-        r"matriz de [0-9.]+ filas por\n  [0-9.]+ columnas de series",
-        f"matriz de {p_fmt} filas por\n  {s_fmt} columnas de series",
+        r"matriz de [0-9.]+ filas por\s+[0-9.]+ columnas de series",
+        lambda _: matriz_repl,
         body,
     )
-    new_body = re.sub(
-        r"Cobertura: \*\*\d+ sectores\*\*, \*\*[0-9.]+ variables\*\*,\n"
-        r"\*\*[0-9.]+ series\*\* y \*\*[0-9.]+ (?:períodos|cortes temporales)\*\* entre [0-9/]+ y\n"
-        r"[0-9/]+\. La fecha de actualización declarada por el BCB al momento de la\n"
-        r"extracción fue \*\*[0-9/]+\*\*\.",
+    cobertura_repl = (
         f"Cobertura: **{stats['total_sectors']} sectores**, **{v_fmt} variables**,\n"
         f"**{s_fmt} series** y **{p_fmt} cortes temporales** entre {stats['min_date_dmy']} y\n"
         f"{stats['max_date_dmy']}. La fecha de actualización declarada por el BCB al momento de la\n"
-        f"extracción fue **{stats['actualizado_dmy']}**.",
+        f"extracción fue **{stats['actualizado_dmy']}**."
+    )
+    new_body = re.sub(
+        r"Cobertura: \*\*\d+ sectores\*\*, \*\*[0-9.]+ variables\*\*,\s+"
+        r"\*\*[0-9.]+ series\*\* y \*\*[0-9.]+ (?:períodos|cortes temporales)\*\* entre [0-9/]+ y\s+"
+        r"[0-9/]+\. La fecha de actualización declarada por el BCB al momento de la\s+"
+        r"extracción fue \*\*[0-9/]+\*\*\.",
+        lambda _: cobertura_repl,
         new_body,
+    )
+    return new_body
+
+
+def _refresh_fuentes_body(body: str, stats: dict[str, Any]) -> str:
+    new_body = body
+    act_dmy = stats["actualizado_dmy"]
+    new_body = re.sub(
+        r"(\* \*\*Última actualización declarada por el BCB:\*\* )[0-9/]+",
+        lambda m: f"{m.group(1)}{act_dmy}",
+        new_body,
+        count=1,
+    )
+    gen_at = stats.get("generated_at")
+    if gen_at:
+        new_body = re.sub(
+            r"(\* \*\*Última extracción verificada:\*\* )\S+",
+            lambda m: f"{m.group(1)}{gen_at}",
+            new_body,
+            count=1,
+        )
+    v_fmt = fmt_int(stats["total_vars"])
+    s_fmt = fmt_int(stats["total_series"])
+    p_fmt = fmt_int(stats["total_periods"])
+    corte_repl = (
+        f"(en el corte `{act_dmy}`: {stats['total_sectors']} sectores, {v_fmt} variables,\n"
+        f"   {s_fmt} series y {p_fmt} cortes temporales)."
+    )
+    new_body = re.sub(
+        r"\(en el corte `[0-9/]+`:\s+\d+ sectores,\s+[0-9.]+ variables,\s+"
+        r"[0-9.]+ series y [0-9.]+ (?:períodos|cortes temporales)\)\.",
+        lambda _: corte_repl,
+        new_body,
+        count=1,
+    )
+    new_body = re.sub(
+        r"(`bcb_estadisticas`, actualizado al )[0-9/]+\.",
+        lambda m: f"{m.group(1)}{act_dmy}.",
+        new_body,
+        count=1,
     )
     return new_body
 
@@ -377,15 +433,18 @@ def refresh_root_index(bundle_dir: Path, stats: dict[str, Any]) -> bool:
     original = idx_path.read_text(encoding="utf-8")
     updated = original
 
-    updated = re.sub(
-        r"Reúne [0-9.]+ series\n"
-        r"\([0-9.]+ variables en \d+ sectores\) para\n"
-        r"[0-9.]+ (?:cortes mensuales|cortes temporales) entre el \*\*[0-9/]+\*\* y el \*\*[0-9/]+\*\*,\n"
-        r"más [0-9.]+ filas de indicadores \(KPI\)",
+    reune_repl = (
         f"Reúne {fmt_int(stats['total_series'])} series\n"
         f"({fmt_int(stats['total_vars'])} variables en {stats['total_sectors']} sectores) para\n"
         f"{fmt_int(stats['total_periods'])} cortes temporales entre el **{stats['min_date_dmy']}** y el **{stats['max_date_dmy']}**,\n"
-        f"más {fmt_int(stats['kpis_rows'])} filas de indicadores (KPI)",
+        f"más {fmt_int(stats['kpis_rows'])} filas de indicadores (KPI)"
+    )
+    updated = re.sub(
+        r"Reúne [0-9.]+ series\s+"
+        r"\([0-9.]+ variables en \d+ sectores\) para\s+"
+        r"[0-9.]+ (?:cortes mensuales|cortes temporales) entre el \*\*[0-9/]+\*\* y el \*\*[0-9/]+\*\*,\s+"
+        r"más [0-9.]+ filas de indicadores \(KPI\)",
+        lambda _: reune_repl,
         updated,
     )
     replacements = [
@@ -417,7 +476,7 @@ def refresh_root_index(bundle_dir: Path, stats: dict[str, Any]) -> bool:
         ),
     ]
     for pat, repl in replacements:
-        updated = re.sub(pat, repl, updated)
+        updated = re.sub(pat, lambda _, r=repl: r, updated)
 
     if updated == original:
         return False
@@ -431,17 +490,33 @@ def refresh_sectors_index(bundle_dir: Path, stats: dict[str, Any]) -> bool:
         return False
     original = idx_path.read_text(encoding="utf-8")
 
-    # Conservar el orden existente de sectores y anexar nuevos si aparecieran
+    # Conservar el orden existente de sectores y omitir slugs sin archivo sectors/<slug>.md
     existing_slugs = re.findall(r"\(([a-z0-9_]+)\.md\)", original)
-    ordered_slugs = [s for s in existing_slugs if s in stats["sectors"]]
+    ordered_slugs: list[str] = []
+    missing_concepts: list[str] = []
+    for s in existing_slugs:
+        if s in stats["sectors"]:
+            if (bundle_dir / "sectors" / f"{s}.md").is_file():
+                ordered_slugs.append(s)
+            else:
+                missing_concepts.append(s)
     for s in sorted(stats["sectors"]):
-        if s not in ordered_slugs:
-            ordered_slugs.append(s)
+        if s not in ordered_slugs and s not in missing_concepts:
+            if (bundle_dir / "sectors" / f"{s}.md").is_file():
+                ordered_slugs.append(s)
+            else:
+                missing_concepts.append(s)
+    if missing_concepts:
+        print(
+            "[sync_api_to_bundle] AVISO: sectores sin archivo de concepto en "
+            f"sectors/<slug>.md (omitidos de sectors/index.md): {', '.join(missing_concepts)}",
+            file=sys.stderr,
+        )
 
     lines = [
         "# Sectores",
         "",
-        f"Los {stats['total_sectors']} sectores publicados por el BCB, con sus variables y denominaciones.",
+        f"Los {len(ordered_slugs)} sectores publicados por el BCB, con sus variables y denominaciones.",
         "",
         "## Conceptos",
         "",
@@ -555,9 +630,11 @@ def refresh_concepts(bundle_dir: Path, stats: dict[str, Any]) -> int:
                         dirty = True
             new_body = _refresh_sector_body(new_body, sec)
 
-        # Dataset principal del API
+        # Dataset principal del API y referencia de fuentes
         if rel_posix == "datasets/estadisticas_semanales_bcb.md":
             new_body = _refresh_dataset_api_body(new_body, stats)
+        elif rel_posix == "references/fuentes.md":
+            new_body = _refresh_fuentes_body(new_body, stats)
 
         # Recursos tabulares y scripts de pipeline (SHA-256, tamaño, filas, columnas)
         res_path = fm.get("resource", "")

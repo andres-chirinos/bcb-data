@@ -35,7 +35,7 @@ x-odkn:
   metadata:
   - standard: datapackage/2.0
     path: /datapackage.json
-    sha256: fd4abf69e09d29f5653b619229339bf7b6f63bf5c1a14bc27f14500ce7059706
+    sha256: 0c418d4bd6b083a9c2d14f8592c159c0c4e5d69bb65093768ab1c9905d004338
     format: json
     publisher:
       name: Banco Central de Bolivia (BCB)
@@ -94,7 +94,7 @@ agregaciones y series temporales.
 Los valores nulos se omiten (no hay filas con `valor` vacío). Cada serie puede
 tener una longitud distinta; no todas cubren los 458 cortes temporales. El grano
 combina observaciones anuales (`1987–1988`), cierres mensuales (`1989+`) y una
-ventana móvil semanal/diaria en el mes más reciente; deduplica a cierre de mes
+ventana móvil semanal/diaria en el mes más reciente; deduplique a cierre de mes
 antes de calcular promedios anuales.
 
 ## Operational Interaction & Example Queries

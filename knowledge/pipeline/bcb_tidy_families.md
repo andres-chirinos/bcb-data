@@ -55,7 +55,7 @@ panel tidy. Los XLS, XLSB y ODS se convierten primero a XLSX con LibreOffice
   (`pandas`, `pyarrow`, `openpyxl`, `xlrd`, `odfpy`), LibreOffice (`soffice`) y
   `unpivotr` (instalado en el entorno o apuntado mediante la variable de entorno
   `UNPIVOTR_SRC`).
-* SHA-256: `sha256:c3712d113b663c3e2ac71ffebb3509c40b8db530d68895c5ec48f4f4899af651`
+* SHA-256: `sha256:614dda364fe516f89afb7a9f732cf0673563129744f0fa23d6d7987f6a89b46e`
 
 ## Operational Interaction & Example Queries
 

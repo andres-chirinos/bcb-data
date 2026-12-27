@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-27T03:49:16Z",
+  "checked_at": "2026-12-27T04:12:54Z",
   "concept_id": "sectors/unidad_de_fomento_de_vivienda",
   "distributions": [
     {
@@ -9,7 +9,7 @@
           "end": "2026-12-18",
           "start": "2001-12-31"
         },
-        "profiled_at": "2026-12-27T03:49:16Z",
+        "profiled_at": "2026-12-27T04:12:54Z",
         "row_count": 301
       },
       "target_ref": "data/sectores/unidad_de_fomento_de_vivienda.csv",

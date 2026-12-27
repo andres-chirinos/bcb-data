@@ -5,7 +5,7 @@ Definiciones semánticas Contract-First DRY enlazadas a las columnas de los cont
 ## Conceptos
 
 * [Denominación Monetaria (`moneda`)](moneda.md) - Definición semántica Contract-First del campo moneda en series_long.csv enlazada al contrato físico y a la clasificación de denominaciones del BCB.
-* [Sector Temático (`sector`)](sector.md) - Definición semántica Contract-First del campo sector en series_long.csv que agrupa las 86 variables del panel del BCB en 10 sectores.
+* [Sector Temático (`sector`)](sector.md) - Definición semántica Contract-First del campo sector en series_long.csv que agrupa las variables del panel del BCB en 10 sectores.
 * [Fecha Normalizada ISO (`fecha_iso`)](fecha_iso.md) - Definición semántica Contract-First del campo fecha_iso en series_long.csv como clave temporal ordenable ISO 8601.
 * [Valor Observado de la Serie (`valor`)](valor.md) - Definición semántica Contract-First del campo valor en series_long.csv, con advertencia sobre unidades ausentes y rupturas estructurales.
 
