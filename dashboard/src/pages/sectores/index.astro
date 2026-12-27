@@ -1,0 +1,72 @@
+---
+import EditorialLayout from '../../layouts/EditorialLayout.astro';
+---
+
+<EditorialLayout
+  title="Sectores"
+  section="sectores"
+  subtitle="Exploración interactiva de los 10 sectores, 86 variables y 144 series mensuales publicadas entre 1987 y 2026."
+>
+  <form class="filter-bar" aria-label="Filtros de serie" onsubmit="return false;">
+    <div class="filter-field">
+      <label for="filtro-sector">Sector</label>
+      <select id="filtro-sector"></select>
+    </div>
+    <div class="filter-field">
+      <label for="filtro-variable">Variable</label>
+      <select id="filtro-variable"></select>
+    </div>
+    <div class="filter-field" style="flex: 0.7 1 140px;">
+      <label for="filtro-moneda">Moneda</label>
+      <select id="filtro-moneda"></select>
+    </div>
+    <div class="filter-field" style="flex: 0.6 1 130px;">
+      <label for="filtro-periodo">Período</label>
+      <select id="filtro-periodo">
+        <option value="10">Últimos 10 años</option>
+        <option value="20">Últimos 20 años</option>
+        <option value="all" selected>Toda la serie</option>
+      </select>
+    </div>
+    <div>
+      <button type="button" class="btn-editorial" id="descargar-serie-btn">Descargar</button>
+    </div>
+  </form>
+
+  <div class="editorial-notice">
+    Cada denominación monetaria (MN, ME, MVDOL, UFV, Total y partidas pro memoria) responde a una cobertura propia; no sume denominaciones distintas entre sí.
+  </div>
+
+  <section class="kpi-strip" id="sectores-kpi-strip" aria-label="Resumen de la serie"></section>
+
+  <div class="grid-12">
+    <section class="card span-7">
+      <div class="card-head">
+        <h2>Evolución</h2>
+        <p class="card-note" id="sectores-evolucion-note"></p>
+      </div>
+      <div class="chart-slot" id="sectores-evolucion-chart"></div>
+    </section>
+
+    <section class="card span-5">
+      <div class="card-head">
+        <h2>Denominaciones</h2>
+        <p class="card-note" id="sectores-denominaciones-note"></p>
+      </div>
+      <div class="chart-slot" id="sectores-denominaciones-chart"></div>
+    </section>
+  </div>
+
+  <section class="card">
+    <div class="card-head">
+      <h2>Registros</h2>
+      <p class="card-note">Hasta 120 cortes más recientes (use Descargar para la serie completa)</p>
+    </div>
+    <div id="sectores-tabla"></div>
+  </section>
+
+  <script>
+    import { mountSectores } from '../../ojs/sectores.ojs.js';
+    mountSectores();
+  </script>
+</EditorialLayout>

@@ -1,0 +1,53 @@
+---
+import EditorialLayout from '../layouts/EditorialLayout.astro';
+---
+
+<EditorialLayout
+  title="Resumen"
+  section="resumen"
+  subtitle="Panorama histórico de series monetarias, financieras, externas, cambiarias y publicaciones tabulares del Banco Central de Bolivia."
+>
+  <section class="kpi-strip" id="resumen-kpi-strip" aria-label="Cifras principales"></section>
+
+  <div class="grid-12">
+    <section class="card span-7">
+      <div class="card-head">
+        <h2>Evolución</h2>
+        <p class="card-note" id="resumen-evolucion-note">Cargando serie principal…</p>
+      </div>
+      <div class="tab-bar" id="resumen-series-tabs" role="group" aria-label="Series destacadas"></div>
+      <div class="chart-slot" id="resumen-evolucion-chart"></div>
+    </section>
+
+    <section class="card span-5">
+      <div class="card-head">
+        <h2>Sectores</h2>
+        <p class="card-note">Distribución de las 144 series por sector temático</p>
+      </div>
+      <div class="chart-slot" id="resumen-sectores-chart"></div>
+    </section>
+  </div>
+
+  <div class="grid-12">
+    <section class="card span-7">
+      <div class="card-head">
+        <h2>Indicadores</h2>
+        <p class="card-note">Últimos registros diarios con variación acumulada</p>
+      </div>
+      <div id="resumen-kpis-table"></div>
+    </section>
+
+    <section class="card span-5">
+      <div class="card-head">
+        <h2>Familias</h2>
+        <p class="card-note">Series extraídas de las 32 familias documentales</p>
+      </div>
+      <div class="chart-slot" id="resumen-familias-chart"></div>
+    </section>
+  </div>
+
+  <script>
+    import { mountResumen } from '../ojs/resumen.ojs.js';
+    mountResumen();
+  </script>
+</EditorialLayout>

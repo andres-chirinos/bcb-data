@@ -1,0 +1,48 @@
+---
+import EditorialLayout from '../../layouts/EditorialLayout.astro';
+---
+
+<EditorialLayout
+  title="Datos"
+  section="datos"
+  subtitle="Conjuntos temáticos listos para consulta y descarga directa en formato abierto."
+>
+  <section class="card" style="margin-bottom: 20px;">
+    <div class="card-head">
+      <h2>Conjuntos</h2>
+      <p class="card-note">Seleccione un conjunto para inspeccionar su vista previa o descargarlo completo</p>
+    </div>
+    <div class="dataset-grid" id="datos-conjuntos-grid"></div>
+  </section>
+
+  <section class="card" style="margin-bottom: 20px;">
+    <div class="card-head">
+      <h2>Cobertura</h2>
+      <p class="card-note">Volumen de registros por conjunto disponible para descarga</p>
+    </div>
+    <div class="chart-slot" id="datos-cobertura-chart"></div>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <h2>Vista</h2>
+      <p class="card-note" id="datos-vista-note"></p>
+    </div>
+    <div class="filter-bar" style="margin-bottom: 14px; padding: 10px 14px;">
+      <div class="filter-field">
+        <label for="datos-buscar">Filtrar</label>
+        <input
+          id="datos-buscar"
+          type="search"
+          placeholder="Buscar dentro de la vista previa…"
+        />
+      </div>
+    </div>
+    <div id="datos-vista-tabla"></div>
+  </section>
+
+  <script>
+    import { mountDatos } from '../../ojs/datos.ojs.js';
+    mountDatos();
+  </script>
+</EditorialLayout>

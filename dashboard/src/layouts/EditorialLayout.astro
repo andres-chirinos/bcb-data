@@ -1,0 +1,142 @@
+---
+import '../styles/editorial.css';
+
+interface Props {
+  title: string;
+  section: 'resumen' | 'sectores' | 'indicadores' | 'familias' | 'datos';
+  eyebrow?: string;
+  subtitle: string;
+  sourceLabel?: string;
+}
+
+const {
+  title,
+  section,
+  eyebrow = 'Banco Central de Bolivia',
+  subtitle,
+  sourceLabel = 'Fuente: Estadísticas Semanales BCB · 6 nov 2026',
+} = Astro.props;
+
+const base = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+
+const primaryLinks = [
+  { id: 'resumen', label: 'Resumen', href: `${base}` },
+  { id: 'sectores', label: 'Sectores', href: `${base}sectores/` },
+  { id: 'indicadores', label: 'Indicadores', href: `${base}indicadores/` },
+];
+
+const secondaryLinks = [
+  { id: 'familias', label: 'Familias', href: `${base}familias/` },
+  { id: 'datos', label: 'Datos', href: `${base}datos/` },
+];
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={subtitle} />
+    <title>{title} — BCB Bolivia</title>
+  </head>
+  <body data-base={base}>
+    <header class="site-navbar">
+      <div class="site-navbar-inner">
+        <a class="site-brand" href={base}>
+          <span>BCB</span>
+          <span class="site-brand-sub">Estadísticas Bolivia</span>
+        </a>
+
+        <nav class="site-nav" aria-label="Navegación principal">
+          <ul class="site-nav-links">
+            {primaryLinks.map((item) => (
+              <li>
+                <a
+                  href={item.href}
+                  aria-current={section === item.id ? 'page' : undefined}
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))}
+            <li aria-hidden="true" class="site-nav-divider"></li>
+            {secondaryLinks.map((item) => (
+              <li>
+                <a
+                  href={item.href}
+                  aria-current={section === item.id ? 'page' : undefined}
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div class="site-navbar-actions">
+          <button
+            type="button"
+            class="btn-editorial"
+            id="open-search-btn"
+            aria-haspopup="dialog"
+          >
+            Buscar
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="site-main">
+      <header class="page-header">
+        <div>
+          <p class="page-eyebrow">{eyebrow}</p>
+          <h1>{title}</h1>
+          <p class="page-subtitle">{subtitle}</p>
+        </div>
+        <span class="source-pill">{sourceLabel}</span>
+      </header>
+
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-footer-inner">
+        <span>Datos publicados por el Banco Central de Bolivia (1987–2026).</span>
+        <span>Corte de información: 6 de noviembre de 2026.</span>
+      </div>
+    </footer>
+
+    <dialog
+      id="bcb-search-dialog"
+      class="search-dialog"
+      closedby="any"
+      aria-labelledby="bcb-search-title"
+    >
+      <div class="search-dialog-head">
+        <h2 id="bcb-search-title">Buscar</h2>
+        <form method="dialog">
+          <button type="submit" class="btn-editorial">Cerrar</button>
+        </form>
+      </div>
+      <div class="search-dialog-body">
+        <label class="sr-only" for="bcb-search-input">Buscar series, sectores o familias</label>
+        <input
+          id="bcb-search-input"
+          class="search-input"
+          type="search"
+          placeholder="Buscar por sector, variable o familia documental…"
+          autofocus
+        />
+        <p id="bcb-search-count" class="card-note" role="status"></p>
+        <ul id="bcb-search-results" class="search-results"></ul>
+      </div>
+    </dialog>
+
+    <script>
+      import { initGlobalSearch } from '../ojs/search.ojs.js';
+      initGlobalSearch();
+    </script>
+  </body>
+</html>
