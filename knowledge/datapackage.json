@@ -234,9 +234,9 @@
       "path": "data/familias_catalogo.csv",
       "format": "csv",
       "mediatype": "text/csv",
-      "bytes": 289038,
-      "hash": "sha256:a21ee6922f0d8d9ddce69c96d48eb9b18a94770e9102f6a466516ec5fb0860bc",
-      "rows": 1345,
+      "bytes": 296194,
+      "hash": "sha256:a0ccb58e8c10b5a2d4b53956e75a2196e9c35e853b6a7f86601108d5c27e06a1",
+      "rows": 1381,
       "columns": 13,
       "schema": {
         "fields": [
@@ -300,8 +300,8 @@
       "path": "data/familias_resumen.json",
       "format": "json",
       "mediatype": "application/json",
-      "bytes": 1384,
-      "hash": "sha256:4b6c41e2f630f1be6c89a700f327e5e644ca608a463c84902b67bd3355acb0dd"
+      "bytes": 1385,
+      "hash": "sha256:84534c3c5fd29b5bd3ace734e243950ffd6b0b1f235f4b53bc596d405ec25e72"
     },
     {
       "name": "familia_balanza_pagos",

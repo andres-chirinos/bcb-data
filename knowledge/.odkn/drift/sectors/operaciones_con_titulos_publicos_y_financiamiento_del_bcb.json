@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-27T04:12:54Z",
+  "checked_at": "2026-12-27T13:58:43Z",
   "concept_id": "sectors/operaciones_con_titulos_publicos_y_financiamiento_del_bcb",
   "distributions": [
     {
@@ -9,7 +9,7 @@
           "end": "2026-12-18",
           "start": "1998-09-30"
         },
-        "profiled_at": "2026-12-27T04:12:54Z",
+        "profiled_at": "2026-12-27T13:58:43Z",
         "row_count": 340
       },
       "target_ref": "data/sectores/operaciones_con_titulos_publicos_y_financiamiento_del_bcb.csv",

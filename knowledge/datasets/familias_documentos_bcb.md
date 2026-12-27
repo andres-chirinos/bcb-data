@@ -42,7 +42,7 @@ x-odkn:
   metadata:
   - standard: datapackage/2.0
     path: /datapackage.json
-    sha256: 0c418d4bd6b083a9c2d14f8592c159c0c4e5d69bb65093768ab1c9905d004338
+    sha256: af201f563e2cf1381b117a96d63952a936d501fd6be80ae98d72e28e92bedb20
     format: json
     publisher:
       name: Banco Central de Bolivia (BCB)
@@ -55,15 +55,15 @@ x-odkn:
     format: json
   distributions:
   - path: /data/familias_catalogo.csv
-    sha256: a21ee6922f0d8d9ddce69c96d48eb9b18a94770e9102f6a466516ec5fb0860bc
+    sha256: a0ccb58e8c10b5a2d4b53956e75a2196e9c35e853b6a7f86601108d5c27e06a1
     format: csv
     media_type: text/csv
-    byte_size: 289038
+    byte_size: 296194
   - path: /data/familias_resumen.json
-    sha256: 4b6c41e2f630f1be6c89a700f327e5e644ca608a463c84902b67bd3355acb0dd
+    sha256: 84534c3c5fd29b5bd3ace734e243950ffd6b0b1f235f4b53bc596d405ec25e72
     format: json
     media_type: application/json
-    byte_size: 1384
+    byte_size: 1385
   - path: /data/familias/catalogo_series.csv
     sha256: c4a42ade025a5575a3ae688b0b60994da334db13f089bb2feea0bef06eae6d8d
     format: csv

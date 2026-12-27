@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-12-27T04:12:54Z",
+  "checked_at": "2026-12-27T13:58:43Z",
   "concept_id": "classifications/denominaciones_monetarias",
   "distributions": [
     {
       "observed_profile": {
         "byte_size": 1197,
-        "profiled_at": "2026-12-27T04:12:54Z",
+        "profiled_at": "2026-12-27T13:58:43Z",
         "row_count": 10
       },
       "target_ref": "classifications/denominaciones_monetarias.csv",

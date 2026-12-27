@@ -1,19 +1,19 @@
 {
-  "checked_at": "2026-12-27T04:12:54Z",
+  "checked_at": "2026-12-27T13:58:43Z",
   "concept_id": "resources/familias_catalogo",
   "distributions": [
     {
       "observed_profile": {
-        "byte_size": 289038,
+        "byte_size": 296194,
         "observed_temporal": {
-          "end": "2026-11-17",
+          "end": "2026-12-27",
           "start": "2002-01-01"
         },
-        "profiled_at": "2026-12-27T04:12:54Z",
-        "row_count": 1345
+        "profiled_at": "2026-12-27T13:58:43Z",
+        "row_count": 1381
       },
       "target_ref": "data/familias_catalogo.csv",
-      "target_sha256": "a21ee6922f0d8d9ddce69c96d48eb9b18a94770e9102f6a466516ec5fb0860bc"
+      "target_sha256": "a0ccb58e8c10b5a2d4b53956e75a2196e9c35e853b6a7f86601108d5c27e06a1"
     }
   ],
   "evidence_class": "observed_attestation",

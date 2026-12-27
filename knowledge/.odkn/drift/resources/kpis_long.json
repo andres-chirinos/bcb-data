@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-27T04:12:54Z",
+  "checked_at": "2026-12-27T13:58:43Z",
   "concept_id": "resources/kpis_long",
   "distributions": [
     {
@@ -9,7 +9,7 @@
           "end": "2026-12-18",
           "start": "2026-04-30"
         },
-        "profiled_at": "2026-12-27T04:12:54Z",
+        "profiled_at": "2026-12-27T13:58:43Z",
         "row_count": 460
       },
       "target_ref": "data/kpis_long.csv",

@@ -1,7 +1,7 @@
 {
-  "total_manifiesto": 1345,
-  "archivos_catalogo": 1345,
-  "procesables": 1266,
+  "total_manifiesto": 1381,
+  "archivos_catalogo": 1381,
+  "procesables": 1302,
   "formularios_excluidos": 7,
   "duplicados_excluidos": 71,
   "calendarios_excluidos": 1,
@@ -9,7 +9,7 @@
     "balanza_pagos": 15,
     "boletin_estadistico": 226,
     "deuda_externa_bruta": 3,
-    "estadisticas_semanales": 99,
+    "estadisticas_semanales": 105,
     "memoria_anual": 3,
     "posicion_inversion_internacional": 16,
     "programa_monetario": 3,
@@ -30,13 +30,13 @@
     "sector_precios_inflacion_nucleo": 1,
     "sector_precios_inflacion_subyacente": 1,
     "sistema_pagos": 109,
-    "tasas_destino_credito_mensual": 27,
+    "tasas_destino_credito_mensual": 28,
     "tasas_destino_credito_semanal": 26,
-    "tasas_diarias": 423,
+    "tasas_diarias": 447,
     "tasas_historicas_anuales": 1,
     "tasas_historicas_mensuales": 26,
     "tasas_historicas_semanales": 27,
-    "tasas_publicacion": 93,
+    "tasas_publicacion": 98,
     "tasas_referencia": 25
   }
 }

@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-27T04:12:54Z",
+  "checked_at": "2026-12-27T13:58:43Z",
   "concept_id": "datasets/estadisticas_semanales_bcb",
   "distributions": [
     {
@@ -9,7 +9,7 @@
           "end": "2026-12-18",
           "start": "1987-12-31"
         },
-        "profiled_at": "2026-12-27T04:12:54Z",
+        "profiled_at": "2026-12-27T13:58:43Z",
         "row_count": 54660
       },
       "target_ref": "data/series_long.csv",
@@ -22,7 +22,7 @@
           "end": "2026-12-18",
           "start": "1987-12-31"
         },
-        "profiled_at": "2026-12-27T04:12:54Z",
+        "profiled_at": "2026-12-27T13:58:43Z",
         "row_count": 458
       },
       "target_ref": "data/series_wide.csv",
@@ -35,7 +35,7 @@
           "end": "2026-12-18",
           "start": "2026-04-30"
         },
-        "profiled_at": "2026-12-27T04:12:54Z",
+        "profiled_at": "2026-12-27T13:58:43Z",
         "row_count": 460
       },
       "target_ref": "data/kpis_long.csv",
