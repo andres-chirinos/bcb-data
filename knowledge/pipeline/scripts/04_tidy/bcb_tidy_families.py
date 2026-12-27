@@ -9,16 +9,17 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 from dataclasses import dataclass, field
 from datetime import date, datetime
 from pathlib import Path
 from typing import Any
 
-_UNPIVOTR_SRC = Path(
-    os.environ.get("UNPIVOTR_SRC", "/home/andreschirinos/Proyectos/unpivotr-clone/src")
-)
-if _UNPIVOTR_SRC.exists():
-    sys.path.insert(0, str(_UNPIVOTR_SRC))
+_UNPIVOTR_ENV = os.environ.get("UNPIVOTR_SRC", "").strip()
+if _UNPIVOTR_ENV:
+    _UNPIVOTR_SRC = Path(_UNPIVOTR_ENV)
+    if _UNPIVOTR_SRC.exists():
+        sys.path.insert(0, str(_UNPIVOTR_SRC))
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "03_familias"))
 
@@ -27,6 +28,9 @@ from unpivotr import TableFlattener, WorkbookGrid, clean_number, parse_date, to_
 from unpivotr.coercers import SPANISH_MONTHS
 
 from bcb_families import build_catalog
+
+MIN_PLAUSIBLE_YEAR = 1950
+MAX_PLAUSIBLE_YEAR = 2035
 
 SKIP_SHEET = re.compile(
     r"(portada|índice|indice|metodolog|notas|formulario|instrucciones)", re.IGNORECASE
@@ -90,11 +94,32 @@ def _is_label(value: Any) -> bool:
     return _is_text(value) and not re.fullmatch(r"[\s\-–—_.]+", str(value))
 
 
+def _bound_iso_date(
+    iso_str: str | None,
+    min_year: int = MIN_PLAUSIBLE_YEAR,
+    max_year: int = MAX_PLAUSIBLE_YEAR,
+) -> str | None:
+    """Rechaza fechas fuera de [min_year, max_year] (p. ej. seriales Excel mal interpretados)."""
+    if not iso_str:
+        return None
+    m = re.match(r"^(\d{4})-(\d{2})-(\d{2})$", iso_str.strip())
+    if not m:
+        return None
+    y, mo, d = int(m.group(1)), int(m.group(2)), int(m.group(3))
+    if not (min_year <= y <= max_year):
+        return None
+    try:
+        date(y, mo, d)
+    except ValueError:
+        return None
+    return iso_str.strip()
+
+
 def _fmt_date(value: Any) -> str | None:
     if isinstance(value, datetime):
-        return value.date().isoformat()
+        return _bound_iso_date(value.date().isoformat())
     if isinstance(value, date):
-        return value.isoformat()
+        return _bound_iso_date(value.isoformat())
     return None
 
 
@@ -116,28 +141,30 @@ def parse_period(value: Any, default_year: int | None = None) -> str | None:
         y = int(quarter.group(1) or quarter.group(4) or year or 0)
         q = int(quarter.group(2) or quarter.group(3) or quarter.group(5) or 0)
         if y and 1 <= q <= 4:
-            return f"{y}-{QUARTER_END[q]}"
+            return _bound_iso_date(f"{y}-{QUARTER_END[q]}")
     trim = TRIM_RE.search(upper)
     if trim and year:
         raw_q = trim.group(1).upper()
         q = {"I": 1, "II": 2, "III": 3, "IV": 4}.get(raw_q)
         q = q or int(raw_q)
         if 1 <= q <= 4:
-            return f"{year}-{QUARTER_END[q]}"
+            return _bound_iso_date(f"{year}-{QUARTER_END[q]}")
 
     week = WEEK_RE.search(upper)
     if week:
         d, m, y = week.groups()
-        return f"{y}-{int(m):02d}-{int(d):02d}"
+        return _bound_iso_date(f"{y}-{int(m):02d}-{int(d):02d}")
     week_year = WEEK_YEAR_RE.search(upper)
     if week_year:
         try:
-            return date.fromisocalendar(int(week_year.group(2)), int(week_year.group(1)), 1).isoformat()
+            return _bound_iso_date(
+                date.fromisocalendar(int(week_year.group(2)), int(week_year.group(1)), 1).isoformat()
+            )
         except ValueError:
             pass
 
     day_month = re.search(
-        r"\b(\d{1,2})\s*(?:de|[-/])\s*([A-ZÁÉÍÓÚ]{3,10})(?:\s*(?:de|[-/])?\s*(19\d{2}|20\d{2}))?",
+        r"\b(\d{1,2})\s*(?:de|[-/])\s*([A-ZÁÉÍÓÚ]{3,10})(?:\s*(?:de|[-/])?\s*(\d{4}))?",
         upper,
         re.IGNORECASE,
     )
@@ -146,7 +173,7 @@ def parse_period(value: Any, default_year: int | None = None) -> str | None:
         for key, month in SPANISH_MONTHS.items():
             if month_name.startswith(key):
                 y = int(year_text) if year_text else (default_year or datetime.now().astimezone().year)
-                return f"{y}-{month:02d}-{int(day):02d}"
+                return _bound_iso_date(f"{y}-{month:02d}-{int(day):02d}")
 
     month_range = MONTH_RANGE_RE.search(upper)
     if month_range:
@@ -156,9 +183,9 @@ def parse_period(value: Any, default_year: int | None = None) -> str | None:
                 import calendar
 
                 last = calendar.monthrange(int(month_range.group(3)), month)[1]
-                return f"{month_range.group(3)}-{month:02d}-{last:02d}"
+                return _bound_iso_date(f"{month_range.group(3)}-{month:02d}-{last:02d}")
 
-    return parse_date(value, default_year=year)
+    return _bound_iso_date(parse_date(value, default_year=year))
 
 
 def _specificity(value: Any, parsed: str | None) -> int:
@@ -720,7 +747,7 @@ def _series_for(ctx: Any, header_rows: list[int], label_cols: list[int]) -> str:
     return " | ".join(parts)
 
 
-def _is_form_sheet(grid: Any, max_col: int) -> bool:
+def _is_form_sheet(grid: Any, max_col: int, min_valores: int = 8) -> bool:
     numeric = 0
     for row in range(1, min(grid.max_row, 80) + 1):
         text = " ".join(
@@ -731,7 +758,7 @@ def _is_form_sheet(grid: Any, max_col: int) -> bool:
         if FORM_WORDS.search(text):
             return True
         numeric += _count_numeric(grid, row, 1, max_col)
-    return numeric < 8
+    return numeric < min_valores
 
 
 def extract_sheet(
@@ -740,11 +767,12 @@ def extract_sheet(
     archivo: str,
     hoja: str,
     publicacion: str,
+    min_valores: int = 8,
 ) -> tuple[pd.DataFrame | None, str]:
     layout = detect_layout(grid)
     if not layout:
         return None, "sin_layout"
-    if _is_form_sheet(grid, layout.max_col):
+    if _is_form_sheet(grid, layout.max_col, min_valores=min_valores):
         return None, "formulario"
 
     flattener = TableFlattener(f"{familia}:{archivo}:{hoja}").from_grid(grid)
@@ -789,7 +817,11 @@ def extract_sheet(
                     match = YEAR_RE.search(str(year_raw or ""))
                     default_year = int(match.group(1)) if match else None
                 parsed = parse_period(raw, default_year=default_year)
-                if parsed is None and default_year:
+                if (
+                    parsed is None
+                    and default_year
+                    and MIN_PLAUSIBLE_YEAR <= default_year <= MAX_PLAUSIBLE_YEAR
+                ):
                     raw = str(default_year)
                     parsed = str(default_year)
                 date_cache[row] = (parsed, str(raw or ""))
@@ -806,7 +838,11 @@ def extract_sheet(
                     match = YEAR_RE.search(str(year_raw or ""))
                     default_year = int(match.group(1)) if match else None
                 parsed = parse_period(raw, default_year=default_year)
-                if parsed is None and default_year:
+                if (
+                    parsed is None
+                    and default_year
+                    and MIN_PLAUSIBLE_YEAR <= default_year <= MAX_PLAUSIBLE_YEAR
+                ):
                     raw = str(default_year)
                     parsed = str(default_year)
                 date_cache[row] = (parsed, str(raw or ""))
@@ -898,7 +934,7 @@ def extract_sheet(
         ~frame["serie"].str.contains(r"(?:al trimestre|eje derecho)", case=False, regex=True)
     ]
     frame = frame[frame["valor"].notna()]
-    if len(frame) < 8:
+    if len(frame) < min_valores:
         return None, "muy_pocos_valores"
     columns = [
         "familia",
@@ -929,18 +965,18 @@ def ensure_xlsx(path: Path, cache_dir: Path) -> Path:
     if target.exists():
         return target
     out_dir.mkdir(parents=True, exist_ok=True)
-    profile = Path("/tmp/bcb_lo_profile")
-    command = [
-        "soffice",
-        f"-env:UserInstallation=file://{profile}",
-        "--headless",
-        "--convert-to",
-        "xlsx",
-        "--outdir",
-        str(out_dir),
-        str(path),
-    ]
-    result = subprocess.run(command, capture_output=True, text=True, timeout=240, check=False)
+    with tempfile.TemporaryDirectory(prefix="bcb_lo_profile_") as lo_profile:
+        command = [
+            "soffice",
+            f"-env:UserInstallation=file://{lo_profile}",
+            "--headless",
+            "--convert-to",
+            "xlsx",
+            "--outdir",
+            str(out_dir),
+            str(path),
+        ]
+        result = subprocess.run(command, capture_output=True, text=True, timeout=240, check=False)
     if result.returncode != 0 or not target.exists():
         candidates = list(out_dir.glob("*.xlsx"))
         if candidates:
@@ -994,7 +1030,7 @@ class FamilyOutput:
     def add(self, frame: pd.DataFrame, archivo: str, hoja: str, keep_part: bool = False) -> None:
         if keep_part and self.keep_parts:
             safe = re.sub(r"[^A-Za-z0-9_.-]+", "_", f"{archivo}__{hoja}")[-180:]
-            frame.to_csv(self.parts_dir / f"{safe}.csv", index=False)
+            frame.to_csv(self.parts_dir / f"{safe}.csv", index=False, lineterminator="\n")
         self.buffer.append(frame)
         self.rows += len(frame)
         if sum(len(part) for part in self.buffer) >= 200_000:
@@ -1040,7 +1076,7 @@ class FamilyOutput:
         frame = self.frame.drop(columns=["_clave_fecha"], errors="ignore")
         if not frame.empty:
             frame = frame.sort_values(["serie_id", "fecha", "publicacion"]).reset_index(drop=True)
-        frame.to_csv(self.datos_path, index=False)
+        frame.to_csv(self.datos_path, index=False, lineterminator="\n")
         if self.datos_path.stat().st_size > 45 * 1024 * 1024:
             frame.to_parquet(self.parquet_path, index=False, compression="zstd")
             self.datos_path.unlink()
@@ -1061,7 +1097,7 @@ class FamilyOutput:
                 )
                 .reset_index()
             )
-            series.to_csv(self.out_dir / "series.csv", index=False)
+            series.to_csv(self.out_dir / "series.csv", index=False, lineterminator="\n")
         else:
             pd.DataFrame(
                 columns=[
@@ -1075,12 +1111,13 @@ class FamilyOutput:
                     "n_archivos",
                     "publicacion_ultima",
                 ]
-            ).to_csv(self.out_dir / "series.csv", index=False)
+            ).to_csv(self.out_dir / "series.csv", index=False, lineterminator="\n")
         rows = sorted(self.archivos.values(), key=lambda r: (r["archivo"], r["hoja"]))
         with self.archivos_path.open("w", encoding="utf-8", newline="") as fh:
             writer = csv.DictWriter(
                 fh,
                 fieldnames=["archivo", "hoja", "estado", "filas", "metodo", "error"],
+                lineterminator="\n",
             )
             writer.writeheader()
             writer.writerows(rows)
@@ -1121,12 +1158,12 @@ def _process_family(
     convertir: bool,
     keep_parts: bool,
     verbose: bool,
+    min_valores: int = 8,
 ) -> dict[str, Any]:
     out_dir = out_root / family
     if force and out_dir.exists():
         shutil.rmtree(out_dir)
     output = FamilyOutput(out_dir, resume=resume and not force, keep_parts=keep_parts)
-    processed = 0
     errors = 0
     for index, row in enumerate(files, start=1):
         relpath = row.get("relpath", "")
@@ -1164,6 +1201,7 @@ def _process_family(
                     relpath,
                     sheet_name,
                     row.get("publicacion", ""),
+                    min_valores=min_valores,
                 )
             except Exception as exc:  # noqa: BLE001
                 frame = None
@@ -1176,19 +1214,25 @@ def _process_family(
             metodo = str(frame["metodo"].iloc[0]) if not frame.empty else ""
             output.add(frame, relpath, sheet_name, keep_part=True)
             output.record(archivo, sheet_name, "ok", len(frame), metodo)
-            processed += 1
 
     frame = output.finalize()
+    hojas_ok = sum(
+        1
+        for r in output.archivos.values()
+        if r.get("estado") == "ok" and int(r.get("filas") or 0) > 0
+    )
     summary = {
         "familia": family,
         "archivos_entrada": len(files),
-        "hojas_ok": processed,
+        "hojas_ok": hojas_ok,
         "filas": len(frame),
         "series": int(frame["serie_id"].nunique()) if not frame.empty else 0,
         "errores": errors,
     }
     (out_dir / "resumen.json").write_text(
-        json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8"
+        json.dumps(summary, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+        newline="\n",
     )
     return summary
 
@@ -1247,6 +1291,7 @@ def main() -> int:
             convertir=not args.sin_conversion,
             keep_parts=args.guardar_partes,
             verbose=args.verbose,
+            min_valores=args.min_valores,
         )
         print(
             f"  -> {summary['filas']:,} filas, {summary['series']:,} series, "
@@ -1261,7 +1306,7 @@ def main() -> int:
             series_frames.append(pd.read_csv(path, dtype={"serie_id": str}))
     if series_frames:
         pd.concat(series_frames, ignore_index=True).to_csv(
-            args.out / "catalogo_series.csv", index=False
+            args.out / "catalogo_series.csv", index=False, lineterminator="\n"
         )
     (args.out / "resumen_familias_datos.json").write_text(
         json.dumps(
@@ -1273,8 +1318,9 @@ def main() -> int:
             },
             ensure_ascii=False,
             indent=2,
-        ),
+        ) + "\n",
         encoding="utf-8",
+        newline="\n",
     )
     return 0
 

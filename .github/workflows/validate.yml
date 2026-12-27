@@ -5,32 +5,46 @@ on:
     branches:
       - main
   pull_request:
+  workflow_run:
+    workflows:
+      - 'Update BCB Weekly'
+      - 'Update BCB Documents Monthly'
+    types: [completed]
+    branches:
+      - main
+  schedule:
+    # Auditoría mensual de integridad y vigencia (día 1 a las 08:00 UTC / 04:00 BOT)
+    - cron: '0 8 1 * *'
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: validate-${{ github.ref }}
+  group: validate-${{ github.ref }}-${{ github.event_name }}
   cancel-in-progress: true
 
 jobs:
   validate-odkn:
-    name: Validate ODKN v0.4 & CSV hygiene
+    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
+    name: Validate OKF v0.3, ODKN v0.4 & CSV hygiene
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'workflow_run' && 'main' || '' }}
 
       - name: Set up Python 3.12
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
 
-      - name: Install ODKN validator
+      - name: Install OKF & ODKN validators
         run: |
-          python3 -m pip install --upgrade pip
-          python3 -m pip install pyyaml "git+https://github.com/andres-chirinos/odkn.git#subdirectory=usecases/odkn/python"
+          python3 -m pip install --upgrade pip pyyaml
+          git clone --depth=1 https://github.com/andres-chirinos/odkn.git /tmp/odkn
+          python3 -m pip install /tmp/odkn/usecases/odkn/python
 
       - name: Verify CSV UTF-8 no-BOM LF & datapackage SHA-256 integrity
         run: |
@@ -51,8 +65,9 @@ jobs:
           print(f"OK: {len(csvs)} CSVs clean; {len(dp['resources'])} datapackage hashes verified.")
           PY
 
-      - name: Run strict ODKN validation, schema-index check, and offline verify
+      - name: Run strict OKF v0.3, ODKN v0.4, schema-index, and offline verify gates
         run: |
+          python3 /tmp/odkn/skills/okf-generate/scripts/validate.py --strict knowledge
           OUT=$(odkn validate --check-crosswalk --strict --json knowledge)
           echo "$OUT"
           test "$OUT" = "[]"
@@ -60,11 +75,14 @@ jobs:
           odkn verify knowledge --all --min-trust discovery > /dev/null
 
   validate-explorer:
+    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
     name: Build & verify Editorial Explorer (Playwright)
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'workflow_run' && 'main' || '' }}
 
       - name: Setup Node.js 22
         uses: actions/setup-node@v4
@@ -73,10 +91,12 @@ jobs:
           cache: npm
           cache-dependency-path: dashboard/package-lock.json
 
-      - name: Install dashboard dependencies & build
+      - name: Install dashboard dependencies, verify Pages BASE_PATH, and build
         working-directory: dashboard
         run: |
           npm ci --no-audit --no-fund
+          SITE_URL=https://www.andreschirinos.com BASE_PATH=/bcb-data/ npm run build
+          grep -q 'href="/bcb-data/sectores/"' dist/index.html
           npm run build
 
       - name: Set up Python 3.12 & Playwright Chromium

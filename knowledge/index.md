@@ -33,10 +33,10 @@ x-odkn:
 # Estadísticas Semanales del Banco Central de Bolivia
 
 Este bundle documenta la extracción completa del panel **Estadísticas
-Semanales** del Banco Central de Bolivia (BCB). Reúne 144 series
-(86 variables en 10 sectores) para
-469 cortes mensuales entre el **31/12/1987** y el **6/11/2026**,
-más 430 filas de indicadores (KPI) diarios, semanales y mensuales.
+Semanales** del Banco Central de Bolivia (BCB). Reúne 164 series
+(92 variables en 10 sectores) para
+458 cortes temporales entre el **31/12/1987** y el **18/12/2026**,
+más 460 filas de indicadores (KPI) diarios, semanales y mensuales.
 
 ## Contenido
 
@@ -60,13 +60,13 @@ más 430 filas de indicadores (KPI) diarios, semanales y mensuales.
 | Indicador | Valor |
 | :--- | ---: |
 | Sectores | 10 |
-| Variables | 86 |
-| Series (variable × moneda) | 144 |
-| Períodos mensuales | 469 |
-| Filas en `series_long.csv` | 53.938 |
-| Filas en `kpis_long.csv` | 430 |
-| Rango temporal | 31/12/1987 → 6/11/2026 |
-| Última actualización BCB | 6/11/2026 |
+| Variables | 92 |
+| Series (variable × moneda) | 164 |
+| Cortes temporales (anual/mensual/reciente) | 458 |
+| Filas en `series_long.csv` | 54.660 |
+| Filas en `kpis_long.csv` | 460 |
+| Rango temporal | 31/12/1987 → 18/12/2026 |
+| Última actualización BCB | 18/12/2026 |
 
 ## Inicio rápido
 

@@ -1,7 +1,7 @@
 ---
 type: BCB Statistical Sector
 title: Tipo de Cambio Oficial
-description: Sector 'Tipo de Cambio Oficial' del panel de Estadísticas Semanales del BCB con 1 variables y 1 series.
+description: Sector 'Tipo de Cambio Oficial' del panel de Estadísticas Semanales del BCB con 1 variable y 1 serie.
 resource: /data/sectores/tipo_de_cambio_oficial.csv
 tags:
 - bcb
@@ -21,17 +21,17 @@ sources:
   resource: https://www.bcb.gob.bo/bcb_estadisticas/index.php
   title: Panel de Estadísticas Semanales del BCB
   author: org:bcb-bolivia
-  last_modified: '2026-11-06T00:00:00Z'
+  last_modified: '2026-12-18T00:00:00Z'
 - id: api-bcb
   resource: https://www.bcb.gob.bo/bcb_estadisticas/api.php?v=4.0.5
   title: API JSON de Estadísticas Semanales (v=4.0.5)
   author: org:bcb-bolivia
-  last_modified: '2026-11-06T00:00:00Z'
+  last_modified: '2026-12-18T00:00:00Z'
 x-odkn:
   metadata:
   - standard: datapackage/2.0
     path: /datapackage.json
-    sha256: f53f5389eb60d644e7b2f25f358542703cfa500cd7830ff14d053ed7388295b3
+    sha256: 0c418d4bd6b083a9c2d14f8592c159c0c4e5d69bb65093768ab1c9905d004338
     format: json
     publisher:
       name: Banco Central de Bolivia (BCB)
@@ -39,10 +39,10 @@ x-odkn:
     license: NOASSERTION
   distributions:
   - path: /data/sectores/tipo_de_cambio_oficial.csv
-    sha256: de9b3bbdb66ec1b07b22fc8a9c51b92a3b4fe4562aaace23465b045255fa24aa
+    sha256: cc2daabf673722d135d8b02fdfca2327c44ebbfd88481c32d79a6264b38f4323
     format: csv
     media_type: text/csv
-    byte_size: 536
+    byte_size: 237
   lineage:
   - relation: prov:wasDerivedFrom
     path: /resources/series_long.md
@@ -51,15 +51,26 @@ x-odkn:
     path: /datasets/estadisticas_semanales_bcb.md
   - predicate: dct:spatial
     ref: wd:Q750
+  coverage:
+    temporal:
+      start: '2026-06-30'
+      end: '2026-12-18'
 ---
 
 # Tipo de Cambio Oficial
 
 ## Description & Domain Context
 
-Sector **Tipo de Cambio Oficial** del panel del BCB. Agrupa **1 variables** y
-**1 series** (combinaciones variable × denominación). El CSV ancho del
-sector contiene **18 filas** de fechas.
+Sector **Tipo de Cambio Oficial** del panel del BCB. Agrupa **1 variable** y
+**1 serie** (combinaciones variable × denominación). El CSV ancho del
+sector contiene **7 filas** de fechas.
+
+> **Transición cambiaria (junio 2026):** Esta serie comienza el `2026-06-30` tras
+> la discontinuación del sector histórico
+> [Tipos de cambio y valor referencial del dólar estadounidense](tipos_de_cambio_y_valor_referencial_del_dolar_estadounidense.md)
+> (`2026-05-31`). Debido a que cuenta con menos de 12 meses de historia, sus
+> variaciones `interanual` en `kpis_long.csv` presentan `anterior` y `delta`
+> vacíos de forma esperada.
 
 ## Variables y denominaciones
 

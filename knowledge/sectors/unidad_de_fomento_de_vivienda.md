@@ -21,17 +21,17 @@ sources:
   resource: https://www.bcb.gob.bo/bcb_estadisticas/index.php
   title: Panel de Estadísticas Semanales del BCB
   author: org:bcb-bolivia
-  last_modified: '2026-11-06T00:00:00Z'
+  last_modified: '2026-12-18T00:00:00Z'
 - id: api-bcb
   resource: https://www.bcb.gob.bo/bcb_estadisticas/api.php?v=4.0.5
   title: API JSON de Estadísticas Semanales (v=4.0.5)
   author: org:bcb-bolivia
-  last_modified: '2026-11-06T00:00:00Z'
+  last_modified: '2026-12-18T00:00:00Z'
 x-odkn:
   metadata:
   - standard: datapackage/2.0
     path: /datapackage.json
-    sha256: f53f5389eb60d644e7b2f25f358542703cfa500cd7830ff14d053ed7388295b3
+    sha256: 0c418d4bd6b083a9c2d14f8592c159c0c4e5d69bb65093768ab1c9905d004338
     format: json
     publisher:
       name: Banco Central de Bolivia (BCB)
@@ -39,10 +39,10 @@ x-odkn:
     license: NOASSERTION
   distributions:
   - path: /data/sectores/unidad_de_fomento_de_vivienda.csv
-    sha256: 37c0f50a525b9eb980a3c30cb480a2e7223ca4dd94bbfce6e0ab72382ca24c7a
+    sha256: 1f65442129c6af9079cdfd22b292b867285fbf514e436795f781d376e40563f6
     format: csv
     media_type: text/csv
-    byte_size: 11594
+    byte_size: 11266
   lineage:
   - relation: prov:wasDerivedFrom
     path: /resources/series_long.md
@@ -51,6 +51,10 @@ x-odkn:
     path: /datasets/estadisticas_semanales_bcb.md
   - predicate: dct:spatial
     ref: wd:Q750
+  coverage:
+    temporal:
+      start: '2001-12-31'
+      end: '2026-12-18'
 ---
 
 # Unidad de Fomento de Vivienda
@@ -59,7 +63,7 @@ x-odkn:
 
 Sector **Unidad de Fomento de Vivienda** del panel del BCB. Agrupa **2 variables** y
 **2 series** (combinaciones variable × denominación). El CSV ancho del
-sector contiene **312 filas** de fechas.
+sector contiene **301 filas** de fechas.
 
 ## Variables y denominaciones
 

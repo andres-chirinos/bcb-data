@@ -21,17 +21,17 @@ sources:
   resource: https://www.bcb.gob.bo/bcb_estadisticas/index.php
   title: Panel de Estadísticas Semanales del BCB
   author: org:bcb-bolivia
-  last_modified: '2026-11-06T00:00:00Z'
+  last_modified: '2026-12-18T00:00:00Z'
 - id: api-bcb
   resource: https://www.bcb.gob.bo/bcb_estadisticas/api.php?v=4.0.5
   title: API JSON de Estadísticas Semanales (v=4.0.5)
   author: org:bcb-bolivia
-  last_modified: '2026-11-06T00:00:00Z'
+  last_modified: '2026-12-18T00:00:00Z'
 x-odkn:
   metadata:
   - standard: datapackage/2.0
     path: /datapackage.json
-    sha256: f53f5389eb60d644e7b2f25f358542703cfa500cd7830ff14d053ed7388295b3
+    sha256: 0c418d4bd6b083a9c2d14f8592c159c0c4e5d69bb65093768ab1c9905d004338
     format: json
     publisher:
       name: Banco Central de Bolivia (BCB)
@@ -39,10 +39,10 @@ x-odkn:
     license: NOASSERTION
   distributions:
   - path: /data/sectores/encaje_legal.csv
-    sha256: a52cf9856ccdf67867945bd27245e02b1d80e471410d90c7ca7db2379e181e34
+    sha256: aac876b5669555956232b06587a60a44b4c666c2b563916a4b0f71cf83ad49f0
     format: csv
     media_type: text/csv
-    byte_size: 73228
+    byte_size: 70821
   lineage:
   - relation: prov:wasDerivedFrom
     path: /resources/series_long.md
@@ -51,6 +51,10 @@ x-odkn:
     path: /datasets/estadisticas_semanales_bcb.md
   - predicate: dct:spatial
     ref: wd:Q750
+  coverage:
+    temporal:
+      start: '1999-07-31'
+      end: '2026-12-18'
 ---
 
 # Encaje Legal
@@ -59,20 +63,20 @@ x-odkn:
 
 Sector **Encaje Legal** del panel del BCB. Agrupa **8 variables** y
 **11 series** (combinaciones variable × denominación). El CSV ancho del
-sector contiene **341 filas** de fechas.
+sector contiene **330 filas** de fechas.
 
 ## Variables y denominaciones
 
 | Variable | Denominaciones | Series |
 | :--- | :--- | ---: |
-| Encaje Constituido | `Total` | 1 |
-| Efectivo MN, UFV | `Total`, `PRO MEMORIA MN` | 2 |
-| Títulos MN, UFV | `Total`, `PRO MEMORIA MN` | 2 |
 | Efectivo ME, MVDOL | `Total` | 1 |
-| Títulos ME, MVDOL | `Total` | 1 |
-| Excedente de Encaje | `Total` | 1 |
-| Excedente MN, UFV | `Total`, `PRO MEMORIA MN` | 2 |
+| Efectivo MN, UFV | `PRO MEMORIA MN`, `Total` | 2 |
+| Encaje Constituido | `Total` | 1 |
 | Excedente ME, MVDOL | `Total` | 1 |
+| Excedente MN, UFV | `PRO MEMORIA MN`, `Total` | 2 |
+| Excedente de Encaje | `Total` | 1 |
+| Títulos ME, MVDOL | `Total` | 1 |
+| Títulos MN, UFV | `PRO MEMORIA MN`, `Total` | 2 |
 
 ## Operational Interaction & Example Queries
 

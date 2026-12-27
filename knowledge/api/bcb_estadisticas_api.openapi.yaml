@@ -75,10 +75,10 @@ components:
           type: string
         desde:
           type: string
-          description: Fecha inicial en formato dd/mm/aaaa.
+          description: Fecha inicial en formato d/m/aaaa (sin ceros a la izquierda, p. ej. 31/12/1987).
         hasta:
           type: string
-          description: Fecha final en formato dd/mm/aaaa.
+          description: Fecha final en formato d/m/aaaa (sin ceros a la izquierda, p. ej. 18/12/2026).
     KpisRequest:
       type: object
       required: [action, sector, corte, variacion]

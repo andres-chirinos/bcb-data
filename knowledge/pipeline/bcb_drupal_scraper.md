@@ -51,7 +51,7 @@ tamaño y SHA-256; ese manifiesto es la entrada de
 [bcb_families.py](bcb_families.md) y de [bcb_archive.py](bcb_archive.md).
 
 * Script: [scripts/02_documentos/bcb_drupal_scraper.py](scripts/02_documentos/bcb_drupal_scraper.py)
-* SHA-256: `sha256:5dafeac871cf42f628a56de5044711e6e297760c2cbaf91fde7cee4b62364190`
+* SHA-256: `sha256:030ee16705cb26df54f7c0c0e384e8f1e62612808c1c497fe36eb2d2764d8ba5`
 * Dependencias: [scripts/02_documentos/requirements.txt](scripts/02_documentos/requirements.txt)
 * Salida: `knowledge/data/documentos/` (`manifiesto.csv`, `manifiesto.jsonl`, `resumen.json`, `crawl.log`, `webdocs/…`)
 
@@ -78,6 +78,7 @@ python3 knowledge/pipeline/scripts/02_documentos/bcb_drupal_scraper.py --from-ca
 | `--delay`, `--timeout`, `--retries` | Cortesía y robustez de red. |
 | `--dry-run` | Lista hojas sin descargarlas. |
 | `--force` | Vuelve a descargar archivos ya registrados. |
+| `--manifest-only-skip` | Omite URLs ya presentes en `manifiesto.csv` sin exigir el archivo crudo local (modo CI). |
 | `--ignore-robots` | No respeta `robots.txt`; usar con precaución. |
 | `--allow-external-docs` | Acepta hojas de subdominios `*.bcb.gob.bo`. |
 | `--from-candidates` | Descarga desde un `candidatos.csv` sin rastrear. |
@@ -91,7 +92,13 @@ python3 knowledge/pipeline/scripts/02_documentos/bcb_drupal_scraper.py --from-ca
 ## Methodology, Scope & Biases
 
 * Solo descarga del dominio del BCB (y subdominios con `--allow-external-docs`).
-* Reanudable: omite archivos ya registrados salvo `--force`.
+* Reanudable en local y en CI: carga URLs previas desde `manifiesto.csv` (y
+  `manifiesto.jsonl` si existe), omite archivos ya registrados con
+  `--manifest-only-skip` salvo `--force`, y escribe todos los CSV con saltos de
+  línea LF (`\n`).
+* Tolerancia a HTTP 403 en páginas semilla: las páginas con acceso denegado
+  (p. ej. `?q=content/sector-precios`) se registran con aviso y se omiten sin
+  interrumpir el rastreo.
 * Los crudos no se versionan: se archivan con [bcb_archive.py](bcb_archive.md) y el
   datapackage los cita desde [bcb_lineage.py](bcb_lineage.md).
 

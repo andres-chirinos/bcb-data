@@ -1,0 +1,156 @@
+name: Update BCB Documents Monthly
+
+on:
+  schedule:
+    # Día 5 de cada mes a las 07:00 UTC (03:00 BOT), tras el cierre mensual de boletines y tasas del BCB
+    - cron: '0 7 5 * *'
+  workflow_dispatch:
+    inputs:
+      max_pages:
+        description: 'Máximo de páginas HTML a rastrear en www.bcb.gob.bo'
+        required: false
+        type: string
+        default: '800'
+      max_files:
+        description: 'Máximo de documentos tabulares a registrar'
+        required: false
+        type: string
+        default: '2500'
+      delay:
+        description: 'Pausa en segundos entre peticiones al portal Drupal del BCB'
+        required: false
+        type: string
+        default: '0.5'
+
+permissions: {}
+
+concurrency:
+  group: update-bcb-documents-monthly
+  cancel-in-progress: false
+
+jobs:
+  update-documents:
+    name: Refresh BCB Documentary Catalog & Family Classification
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install documentary pipeline and ODKN toolchain
+        run: |
+          python3 -m pip install --upgrade pip
+          python3 -m pip install -r requirements.txt pyyaml
+          git clone --depth=1 https://github.com/andres-chirinos/odkn.git /tmp/odkn
+          python3 -m pip install /tmp/odkn/usecases/odkn/python
+
+      - name: Run incremental documentary discovery (manifest-only skip for existing files)
+        env:
+          INPUT_MAX_PAGES: ${{ inputs.max_pages || '800' }}
+          INPUT_MAX_FILES: ${{ inputs.max_files || '2500' }}
+          INPUT_DELAY: ${{ inputs.delay || '0.5' }}
+        run: |
+          python3 knowledge/pipeline/scripts/02_documentos/bcb_drupal_scraper.py \
+            --outdir knowledge/data/documentos \
+            --manifest-only-skip \
+            --max-pages "$INPUT_MAX_PAGES" \
+            --max-files "$INPUT_MAX_FILES" \
+            --delay "$INPUT_DELAY"
+
+      - name: Reclassify documentary catalog into 32 tabular families
+        run: |
+          python3 knowledge/pipeline/scripts/03_familias/bcb_families.py --sync-bundle
+
+      - name: Detect catalog changes before refreshing ODKN digests
+        id: changes
+        run: |
+          if git diff --quiet -- \
+            knowledge/data/documentos/manifiesto.csv \
+            knowledge/data/familias_catalogo.csv \
+            knowledge/data/familias_resumen.json; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "No new BCB documentary files discovered; skipping commit."
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            echo "Documentary catalog updated."
+          fi
+
+      - name: Sync ODKN digests and refresh .odkn/drift/ profiles
+        if: steps.changes.outputs.changed == 'true'
+        run: |
+          python3 knowledge/pipeline/scripts/01_api/sync_api_to_bundle.py
+          odkn profile knowledge --json
+
+      - name: Append monthly documentary update to knowledge/log.md
+        if: steps.changes.outputs.changed == 'true'
+        run: |
+          TODAY=$(date -u +%Y-%m-%d)
+          python3 - "$TODAY" <<'PY'
+          import json, sys
+          from pathlib import Path
+
+          today = sys.argv[1]
+          res = json.loads(Path("knowledge/data/familias_resumen.json").read_text(encoding="utf-8"))
+          total = res.get("total_archivos", "?")
+          proc = res.get("procesables", "?")
+          fams = len(res.get("por_familia", {}))
+
+          log_path = Path("knowledge/log.md")
+          text = log_path.read_text(encoding="utf-8")
+          header = f"## {today}"
+          entry = (
+              f"* **Actualización mensual documental (etapas 02–03)**: catálogo sincronizado "
+              f"({total} archivos, {proc} procesables en {fams} familias), hashes SHA-256 y `.odkn/drift/` actualizados "
+              f"(la extracción `04_tidy` con LibreOffice + `unpivotr` se ejecuta manualmente por lote)."
+          )
+          if header in text:
+              if entry not in text:
+                  text = text.replace(header + "\n", f"{header}\n{entry}\n", 1)
+          else:
+              text = text.replace(
+                  "# Historial de Actualizaciones\n\n",
+                  f"# Historial de Actualizaciones\n\n{header}\n{entry}\n\n",
+                  1,
+              )
+          log_path.write_text(text, encoding="utf-8", newline="\n")
+          PY
+
+      - name: Validate OKF v0.3 & ODKN v0.4 strictly before committing
+        if: steps.changes.outputs.changed == 'true'
+        run: |
+          python3 /tmp/odkn/skills/okf-generate/scripts/validate.py --strict knowledge
+          OUT=$(odkn validate --check-crosswalk --strict --json knowledge)
+          echo "$OUT"
+          test "$OUT" = "[]"
+          odkn schema-index --check knowledge
+          odkn verify knowledge --all --min-trust discovery > /dev/null
+
+      - name: Commit and push updated documentary catalog to main
+        if: steps.changes.outputs.changed == 'true'
+        run: |
+          TODAY=$(date -u +%Y-%m-%d)
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add \
+            knowledge/data/documentos/manifiesto.csv \
+            knowledge/data/familias/catalogo.csv \
+            knowledge/data/familias/resumen_familias.json \
+            knowledge/data/familias_catalogo.csv \
+            knowledge/data/familias_resumen.json \
+            knowledge/datapackage.json \
+            knowledge/.odkn/drift/ \
+            knowledge/datasets/familias_documentos_bcb.md \
+            knowledge/resources/familias_catalogo.md \
+            knowledge/log.md
+          git commit -m "data(documentos): actualización mensual del catálogo documental BCB (${TODAY})"
+          git push origin HEAD:main

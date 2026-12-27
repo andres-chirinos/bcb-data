@@ -1,7 +1,7 @@
 ---
 type: BCB Statistical Sector
 title: Sector Financiero
-description: Sector 'Sector Financiero' del panel de Estadísticas Semanales del BCB con 14 variables y 35 series.
+description: Sector 'Sector Financiero' del panel de Estadísticas Semanales del BCB con 16 variables y 43 series.
 resource: /data/sectores/sector_financiero.csv
 tags:
 - bcb
@@ -21,17 +21,17 @@ sources:
   resource: https://www.bcb.gob.bo/bcb_estadisticas/index.php
   title: Panel de Estadísticas Semanales del BCB
   author: org:bcb-bolivia
-  last_modified: '2026-11-06T00:00:00Z'
+  last_modified: '2026-12-18T00:00:00Z'
 - id: api-bcb
   resource: https://www.bcb.gob.bo/bcb_estadisticas/api.php?v=4.0.5
   title: API JSON de Estadísticas Semanales (v=4.0.5)
   author: org:bcb-bolivia
-  last_modified: '2026-11-06T00:00:00Z'
+  last_modified: '2026-12-18T00:00:00Z'
 x-odkn:
   metadata:
   - standard: datapackage/2.0
     path: /datapackage.json
-    sha256: f53f5389eb60d644e7b2f25f358542703cfa500cd7830ff14d053ed7388295b3
+    sha256: 0c418d4bd6b083a9c2d14f8592c159c0c4e5d69bb65093768ab1c9905d004338
     format: json
     publisher:
       name: Banco Central de Bolivia (BCB)
@@ -39,10 +39,10 @@ x-odkn:
     license: NOASSERTION
   distributions:
   - path: /data/sectores/sector_financiero.csv
-    sha256: be2054175e0e2c5022d1ab40e402a342021f58d0666a7a665208dd830c72b9bf
+    sha256: b213b8410defae19573bcb3377da1c4a206807663ef7788feb5345d72b963a5e
     format: csv
     media_type: text/csv
-    byte_size: 289604
+    byte_size: 295578
   lineage:
   - relation: prov:wasDerivedFrom
     path: /resources/series_long.md
@@ -51,34 +51,40 @@ x-odkn:
     path: /datasets/estadisticas_semanales_bcb.md
   - predicate: dct:spatial
     ref: wd:Q750
+  coverage:
+    temporal:
+      start: '1987-12-31'
+      end: '2026-12-18'
 ---
 
 # Sector Financiero
 
 ## Description & Domain Context
 
-Sector **Sector Financiero** del panel del BCB. Agrupa **14 variables** y
-**35 series** (combinaciones variable × denominación). El CSV ancho del
-sector contiene **469 filas** de fechas.
+Sector **Sector Financiero** del panel del BCB. Agrupa **16 variables** y
+**43 series** (combinaciones variable × denominación). El CSV ancho del
+sector contiene **458 filas** de fechas.
 
 ## Variables y denominaciones
 
 | Variable | Denominaciones | Series |
 | :--- | :--- | ---: |
-| Ahorro en el Sistema Financiero | `MN`, `ME`, `Total`, `PRO MEMORIA MN` | 4 |
-| Depósitos | `MN`, `ME`, `Total`, `PRO MEMORIA MN` | 4 |
-| A la vista | `MN`, `ME`, `Total`, `PRO MEMORIA MN` | 4 |
-| Caja de ahorro | `MN`, `ME`, `Total`, `PRO MEMORIA MN` | 4 |
-| Plazo | `MN`, `ME`, `Total`, `PRO MEMORIA MN` | 4 |
-| Otros | `MN`, `ME`, `Total`, `PRO MEMORIA MN` | 4 |
-| Cartera | `MN`, `ME`, `Total`, `PRO MEMORIA MN` | 4 |
-| Bolivianización del Ahorro | `Total` | 1 |
-| Bolivianización de Depósitos | `Total` | 1 |
+| A la vista | `ME`, `MN`, `PRO MEMORIA MN`, `Total` | 4 |
+| Ahorro en el Sistema Financiero | `ME`, `MN`, `PRO MEMORIA MN`, `Total` | 4 |
+| Bolivianización Caja de Ahorro | `Total` | 1 |
 | Bolivianización Créditos | `Total` | 1 |
 | Bolivianización Otros | `Total` | 1 |
 | Bolivianización Plazo | `Total` | 1 |
-| Bolivianización Caja de Ahorro | `Total` | 1 |
 | Bolivianización Vista | `Total` | 1 |
+| Bolivianización de Depósitos | `Total` | 1 |
+| Bolivianización del Ahorro | `Total` | 1 |
+| Caja de ahorro | `ME`, `MN`, `PRO MEMORIA MN`, `Total` | 4 |
+| Cartera | `ME`, `MN`, `PRO MEMORIA MN`, `Total` | 4 |
+| Crédito del sistema financiero a Empresas públicas | `ME`, `MN`, `PRO MEMORIA MN`, `Total` | 4 |
+| Crédito del sistema financiero a Gobernaciones y Municipios | `ME`, `MN`, `PRO MEMORIA MN`, `Total` | 4 |
+| Depósitos | `ME`, `MN`, `PRO MEMORIA MN`, `Total` | 4 |
+| Otros | `ME`, `MN`, `PRO MEMORIA MN`, `Total` | 4 |
+| Plazo | `ME`, `MN`, `PRO MEMORIA MN`, `Total` | 4 |
 
 ## Operational Interaction & Example Queries
 

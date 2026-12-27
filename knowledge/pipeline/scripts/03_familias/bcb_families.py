@@ -1,21 +1,85 @@
 from __future__ import annotations
 
 import argparse
+import calendar
 import csv
 import json
-import os
 import re
-import sys
 from collections import Counter
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
 from typing import Any
 
-_UNPIVOTR_SRC = Path(os.environ.get("UNPIVOTR_SRC", "/home/andreschirinos/Proyectos/unpivotr-clone/src"))
-if _UNPIVOTR_SRC.exists():
-    sys.path.insert(0, str(_UNPIVOTR_SRC))
+SPANISH_MONTHS: dict[str, int] = {
+    "ENERO": 1,
+    "ENE": 1,
+    "FEBRERO": 2,
+    "FEB": 2,
+    "MARZO": 3,
+    "MAR": 3,
+    "ABRIL": 4,
+    "ABR": 4,
+    "MAYO": 5,
+    "MAY": 5,
+    "JUNIO": 6,
+    "JUN": 6,
+    "JULIO": 7,
+    "JUL": 7,
+    "AGOSTO": 8,
+    "AGO": 8,
+    "SEPTIEMBRE": 9,
+    "SETIEMBRE": 9,
+    "SEPT": 9,
+    "SEP": 9,
+    "OCTUBRE": 10,
+    "OCT": 10,
+    "NOVIEMBRE": 11,
+    "NOV": 11,
+    "DICIEMBRE": 12,
+    "DIC": 12,
+}
 
-from unpivotr.coercers import SPANISH_MONTHS, parse_date
+CATALOG_FIELDS: list[str] = [
+    "familia",
+    "procesar",
+    "es_formulario",
+    "motivo",
+    "archivo",
+    "relpath",
+    "extension",
+    "size_bytes",
+    "publicacion",
+    "requiere_conversion",
+    "duplicado",
+    "sha256",
+    "status_descarga",
+]
+
+
+def parse_date(value: Any) -> str | None:
+    """Normaliza una fecha o marca ISO/dd-mm-aaaa a formato YYYY-MM-DD."""
+    if value is None:
+        return None
+    if isinstance(value, datetime):
+        return value.date().isoformat()
+    if isinstance(value, date):
+        return value.isoformat()
+    text = str(value).strip()
+    if not text:
+        return None
+    m_iso = re.match(r"^(\d{4})-(\d{2})-(\d{2})", text)
+    if m_iso:
+        try:
+            return date(int(m_iso.group(1)), int(m_iso.group(2)), int(m_iso.group(3))).isoformat()
+        except ValueError:
+            pass
+    for fmt in ("%d/%m/%Y", "%d-%m-%Y", "%Y/%m/%d", "%Y-%m-%d"):
+        try:
+            return datetime.strptime(text[:10], fmt).date().isoformat()
+        except ValueError:
+            continue
+    return None
+
 
 EXTENSIONES_DATOS = {".xlsx", ".xlsm", ".xlsb", ".xls", ".ods", ".csv", ".tsv"}
 PATRON_FORMULARIO = re.compile(
@@ -267,12 +331,18 @@ def build_catalog(
         )
 
     familias = Counter(r["familia"] for r in catalog if r["familia"] and r["procesar"] == "si")
+    calendarios = sum(
+        1
+        for r in catalog
+        if r["familia"] == "calendario_publicaciones" and r["procesar"] == "no"
+    )
     resumen = {
         "total_manifiesto": len(rows),
         "archivos_catalogo": len(catalog),
         "procesables": sum(1 for r in catalog if r["procesar"] == "si"),
         "formularios_excluidos": sum(1 for r in catalog if r["es_formulario"] == "si"),
         "duplicados_excluidos": sum(1 for r in catalog if r["duplicado"] == "si"),
+        "calendarios_excluidos": calendarios,
         "familias": dict(sorted(familias.items())),
     }
     return catalog, resumen
@@ -280,24 +350,55 @@ def build_catalog(
 
 def write_catalog(catalog: list[dict[str, Any]], out_csv: Path) -> None:
     out_csv.parent.mkdir(parents=True, exist_ok=True)
+    fieldnames = list(catalog[0].keys()) if catalog else CATALOG_FIELDS
     with out_csv.open("w", encoding="utf-8", newline="") as fh:
-        writer = csv.DictWriter(fh, fieldnames=list(catalog[0].keys()), lineterminator="\n")
+        writer = csv.DictWriter(fh, fieldnames=fieldnames, lineterminator="\n")
         writer.writeheader()
         writer.writerows(catalog)
 
 
+def write_json_lf(data: dict[str, Any], path: Path) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(
+        json.dumps(data, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+        newline="\n",
+    )
+
+
 def main() -> int:
+    data_root = Path(__file__).resolve().parents[3] / "data"
+    default_out = data_root / "familias" / "catalogo.csv"
+    default_resumen = data_root / "familias" / "resumen_familias.json"
+
     parser = argparse.ArgumentParser(description="Clasifica documentos BCB en familias de datos.")
-    parser.add_argument("--docs", type=Path, default=Path(__file__).resolve().parents[3] / "data" / "documentos")
-    parser.add_argument("--out", type=Path, default=Path(__file__).resolve().parents[3] / "data" / "familias" / "catalogo.csv")
-    parser.add_argument("--resumen", type=Path, default=Path(__file__).resolve().parents[3] / "data" / "familias" / "resumen_familias.json")
+    parser.add_argument("--docs", type=Path, default=data_root / "documentos")
+    parser.add_argument("--out", type=Path, default=default_out)
+    parser.add_argument("--resumen", type=Path, default=default_resumen)
     parser.add_argument("--incluir-duplicados", action="store_true")
+    parser.add_argument(
+        "--sync-bundle",
+        action=argparse.BooleanOptionalAction,
+        default=None,
+        help="Sincroniza copias canonicas a knowledge/data/familias_catalogo.csv y familias_resumen.json "
+        "(activo por defecto si se usan las rutas estandar).",
+    )
     args = parser.parse_args()
 
     catalog, resumen = build_catalog(args.docs, args.incluir_duplicados)
     write_catalog(catalog, args.out)
-    args.resumen.parent.mkdir(parents=True, exist_ok=True)
-    args.resumen.write_text(json.dumps(resumen, ensure_ascii=False, indent=2), encoding="utf-8")
+    write_json_lf(resumen, args.resumen)
+
+    do_sync = args.sync_bundle
+    if do_sync is None:
+        do_sync = (
+            args.out.resolve() == default_out.resolve()
+            and args.resumen.resolve() == default_resumen.resolve()
+        )
+    if do_sync:
+        write_catalog(catalog, data_root / "familias_catalogo.csv")
+        write_json_lf(resumen, data_root / "familias_resumen.json")
+
     print(json.dumps(resumen, ensure_ascii=False, indent=2))
     return 0
 

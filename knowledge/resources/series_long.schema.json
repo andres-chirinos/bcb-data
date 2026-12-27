@@ -28,8 +28,7 @@
     {
       "name": "fecha",
       "type": "string",
-      "format": "%d/%m/%Y",
-      "description": "Fecha original del API en formato dd/mm/aaaa.",
+      "description": "Fecha original del API en formato textual d/m/aaaa (sin ceros a la izquierda, p. ej. 18/12/2026 o 31/1/1989).",
       "constraints": {
         "required": true
       }

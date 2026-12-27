@@ -1,11 +1,14 @@
 ---
 import EditorialLayout from '../../layouts/EditorialLayout.astro';
+import { getExplorerSummary } from '../../lib/summary';
+
+const summary = getExplorerSummary();
 ---
 
 <EditorialLayout
   title="Sectores"
   section="sectores"
-  subtitle="Exploración interactiva de los 10 sectores, 86 variables y 144 series mensuales publicadas entre 1987 y 2026."
+  subtitle={`Exploración interactiva de los ${summary.totales.sectores} sectores, ${summary.totales.variables} variables y ${summary.totales.series} series mensuales publicadas entre ${summary.desde.slice(0, 4)} y ${summary.hasta.slice(0, 4)}.`}
 >
   <form class="filter-bar" aria-label="Filtros de serie" onsubmit="return false;">
     <div class="filter-field">

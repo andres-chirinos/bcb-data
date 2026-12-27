@@ -347,13 +347,62 @@ fs.copyFileSync(path.join(DATA_DIR, 'series_long.csv'), seriesDownloadPath);
 fs.copyFileSync(path.join(DATA_DIR, 'kpis_long.csv'), kpisDownloadPath);
 fs.copyFileSync(path.join(DATA_DIR, 'familias_catalogo.csv'), catalogoDownloadPath);
 
+const MONTHS_SHORT = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+const MONTHS_LONG = [
+  'enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio',
+  'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre',
+];
+
+function parseDmyOrIso(raw) {
+  if (!raw || typeof raw !== 'string') return null;
+  const isoMatch = raw.trim().match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if (isoMatch) {
+    return { y: Number(isoMatch[1]), m: Number(isoMatch[2]), d: Number(isoMatch[3]) };
+  }
+  const dmyMatch = raw.trim().match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+  if (dmyMatch) {
+    return { y: Number(dmyMatch[3]), m: Number(dmyMatch[2]), d: Number(dmyMatch[1]) };
+  }
+  return null;
+}
+
+function formatDateShort(parts) {
+  if (!parts) return '—';
+  return `${parts.d} ${MONTHS_SHORT[parts.m - 1] || parts.m} ${parts.y}`;
+}
+
+function formatDateLong(parts) {
+  if (!parts) return '—';
+  return `${parts.d} de ${MONTHS_LONG[parts.m - 1] || parts.m} de ${parts.y}`;
+}
+
+function formatIntEs(n) {
+  return new Intl.NumberFormat('es-BO', { maximumFractionDigits: 0 }).format(n);
+}
+
+const sortedDates = [...allDates].sort();
+const desdeIso = sortedDates[0] || '1987-12-31';
+const hastaIso = sortedDates[sortedDates.length - 1] || '2026-12-18';
+let apiManifest = null;
+const apiManifestPath = path.join(DATA_DIR, 'api', 'manifest.json');
+if (fs.existsSync(apiManifestPath)) {
+  apiManifest = JSON.parse(fs.readFileSync(apiManifestPath, 'utf-8'));
+}
+const updatedParts =
+  parseDmyOrIso(apiManifest?.metadata?.actualizado) || parseDmyOrIso(hastaIso);
+const actualizadoShort = formatDateShort(updatedParts);
+const actualizadoLargo = formatDateLong(updatedParts);
+const kpiMaxIso = kpis.reduce((acc, k) => (k.fecha && k.fecha > acc ? k.fecha : acc), '') || hastaIso;
+const kpiUpdatedShort = formatDateShort(parseDmyOrIso(kpiMaxIso));
+const archivosProcesables = famCatalogRows.filter((r) => r.procesar === 'si').length;
+
 // 5. Build domain datasets catalog (friendly Spanish column headers, zero jargon)
 const datasets = [
   {
     id: 'series-historicas',
     titulo: 'Series históricas del BCB',
-    descripcion: 'Serie mensual normalizada por sector, variable, denominación monetaria y fecha de corte entre 1987 y 2026.',
-    cobertura: '1987–2026 · Mensual',
+    descripcion: `Serie mensual normalizada por sector, variable, denominación monetaria y fecha de corte entre ${desdeIso.slice(0, 4)} y ${hastaIso.slice(0, 4)}.`,
+    cobertura: `${desdeIso.slice(0, 4)}–${hastaIso.slice(0, 4)} · Mensual`,
     filas: seriesRows.length,
     columnas: 6,
     descarga: 'data/downloads/series_historicas.csv',
@@ -376,7 +425,7 @@ const datasets = [
     id: 'indicadores-coyuntura',
     titulo: 'Indicadores de coyuntura',
     descripcion: 'Últimos valores diarios, semanales y mensuales reportados por el BCB con variación acumulada, mensual e interanual.',
-    cobertura: 'Corte al 6 nov 2026',
+    cobertura: `Corte al ${kpiUpdatedShort}`,
     filas: kpis.length,
     columnas: 8,
     descarga: 'data/downloads/indicadores_coyuntura.csv',
@@ -395,9 +444,9 @@ const datasets = [
   {
     id: 'catalogo-documental',
     titulo: 'Catálogo de publicaciones tabulares',
-    descripcion: 'Inventario clasificado de las publicaciones descargadas del portal institucional en 32 familias temáticas.',
-    cobertura: '32 familias · 1.266 archivos útiles',
-    filas: famCatalogRows.filter((r) => r.procesar === 'si').length,
+    descripcion: `Inventario clasificado de las publicaciones descargadas del portal institucional en ${familias.length} familias temáticas.`,
+    cobertura: `${familias.length} familias · ${formatIntEs(archivosProcesables)} archivos útiles`,
+    filas: archivosProcesables,
     columnas: 5,
     descarga: 'data/downloads/catalogo_documental.csv',
     campos: [
@@ -445,11 +494,11 @@ const searchIndex = [
   })),
 ];
 
-const sortedDates = [...allDates].sort();
 const summary = {
-  actualizado: '6 nov 2026',
-  desde: sortedDates[0] || '1987-12-31',
-  hasta: sortedDates[sortedDates.length - 1] || '2026-11-06',
+  actualizado: actualizadoShort,
+  actualizadoLargo,
+  desde: desdeIso,
+  hasta: hastaIso,
   totales: {
     sectores: sectores.length,
     variables: new Set(seriesCatalog.map((s) => s.variable)).size,
@@ -458,7 +507,7 @@ const summary = {
     observacionesPanel: seriesRows.length,
     indicadores: kpis.length,
     familias: familias.length,
-    archivosProcesables: famCatalogRows.filter((r) => r.procesar === 'si').length,
+    archivosProcesables,
     observacionesFamilias: famSummary.total_filas || 0,
     seriesFamilias: famSummary.total_series || 0,
   },

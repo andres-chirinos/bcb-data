@@ -36,7 +36,7 @@ x-odkn:
     format: json
   distributions:
   - path: /classifications/denominaciones_monetarias.csv
-    sha256: 96e777fb59621e28301faab2384301ec416a07067291ebff98d010722de720c7
+    sha256: e34ab286398d4a3979b288d421752bee81cc5673ea6fa86b48fecd043204ed0a
     format: csv
     media_type: text/csv
     byte_size: 1197

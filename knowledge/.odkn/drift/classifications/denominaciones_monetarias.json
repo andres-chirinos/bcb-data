@@ -1,15 +1,15 @@
 {
-  "checked_at": "2026-12-27T02:46:47Z",
+  "checked_at": "2026-12-27T04:12:54Z",
   "concept_id": "classifications/denominaciones_monetarias",
   "distributions": [
     {
       "observed_profile": {
         "byte_size": 1197,
-        "profiled_at": "2026-12-27T02:46:47Z",
+        "profiled_at": "2026-12-27T04:12:54Z",
         "row_count": 10
       },
       "target_ref": "classifications/denominaciones_monetarias.csv",
-      "target_sha256": "96e777fb59621e28301faab2384301ec416a07067291ebff98d010722de720c7"
+      "target_sha256": "e34ab286398d4a3979b288d421752bee81cc5673ea6fa86b48fecd043204ed0a"
     }
   ],
   "evidence_class": "observed_attestation",

@@ -2,7 +2,7 @@
 type: BCB Statistical Sector
 title: Operaciones con Títulos Públicos y financiamiento del BCB
 description: Sector 'Operaciones con Títulos Públicos y financiamiento del BCB' del panel de Estadísticas Semanales del BCB
-  con 6 variables y 14 series.
+  con 7 variables y 23 series.
 resource: /data/sectores/operaciones_con_titulos_publicos_y_financiamiento_del_bcb.csv
 tags:
 - bcb
@@ -22,17 +22,17 @@ sources:
   resource: https://www.bcb.gob.bo/bcb_estadisticas/index.php
   title: Panel de Estadísticas Semanales del BCB
   author: org:bcb-bolivia
-  last_modified: '2026-11-06T00:00:00Z'
+  last_modified: '2026-12-18T00:00:00Z'
 - id: api-bcb
   resource: https://www.bcb.gob.bo/bcb_estadisticas/api.php?v=4.0.5
   title: API JSON de Estadísticas Semanales (v=4.0.5)
   author: org:bcb-bolivia
-  last_modified: '2026-11-06T00:00:00Z'
+  last_modified: '2026-12-18T00:00:00Z'
 x-odkn:
   metadata:
   - standard: datapackage/2.0
     path: /datapackage.json
-    sha256: f53f5389eb60d644e7b2f25f358542703cfa500cd7830ff14d053ed7388295b3
+    sha256: 0c418d4bd6b083a9c2d14f8592c159c0c4e5d69bb65093768ab1c9905d004338
     format: json
     publisher:
       name: Banco Central de Bolivia (BCB)
@@ -40,10 +40,10 @@ x-odkn:
     license: NOASSERTION
   distributions:
   - path: /data/sectores/operaciones_con_titulos_publicos_y_financiamiento_del_bcb.csv
-    sha256: 5c70fa81952ab2cc0e51974e54ff74d7e3f38182ca77c54a4b461caf7d316cb8
+    sha256: 4c487a32ef281ec88bdb736994e082eb2098b11806e0e97642dbfc654eb9a092
     format: csv
     media_type: text/csv
-    byte_size: 56548
+    byte_size: 57935
   lineage:
   - relation: prov:wasDerivedFrom
     path: /resources/series_long.md
@@ -52,26 +52,31 @@ x-odkn:
     path: /datasets/estadisticas_semanales_bcb.md
   - predicate: dct:spatial
     ref: wd:Q750
+  coverage:
+    temporal:
+      start: '1998-09-30'
+      end: '2026-12-18'
 ---
 
 # Operaciones con Títulos Públicos y financiamiento del BCB
 
 ## Description & Domain Context
 
-Sector **Operaciones con Títulos Públicos y financiamiento del BCB** del panel del BCB. Agrupa **6 variables** y
-**14 series** (combinaciones variable × denominación). El CSV ancho del
-sector contiene **351 filas** de fechas.
+Sector **Operaciones con Títulos Públicos y financiamiento del BCB** del panel del BCB. Agrupa **7 variables** y
+**23 series** (combinaciones variable × denominación). El CSV ancho del
+sector contiene **340 filas** de fechas.
 
 ## Variables y denominaciones
 
 | Variable | Denominaciones | Series |
 | :--- | :--- | ---: |
-| Saldos netos de títulos | `Total` | 1 |
-| Tesoro General de la Nación | `MN, UFV`, `ME, MVDOL`, `Total` | 3 |
-| Banco Central de Bolivia | `MN, UFV`, `ME, MVDOL`, `Total` | 3 |
+| Banco Central de Bolivia | `ME`, `MN`, `MVDOL`, `Total`, `UFV` | 5 |
+| Créditos de Liquidez c/garantía del encaje legal en títulos | `ME, MVDOL`, `MN, UFV`, `Total` | 3 |
 | Financiamiento de corto plazo al sistema financiero | `Total` | 1 |
-| Créditos de Liquidez c/garantía del encaje legal en títulos | `MN, UFV`, `ME, MVDOL`, `Total` | 3 |
-| Reportos | `MN, UFV`, `ME, MVDOL`, `Total` | 3 |
+| Reportos | `ME, MVDOL`, `MN, UFV`, `Total` | 3 |
+| Saldos netos de títulos | `Total` | 1 |
+| Tesoro General de la Nación | `ME`, `MN`, `MVDOL`, `Total`, `UFV` | 5 |
+| Venta directa de títulos del BCB | `ME`, `MN`, `MVDOL`, `Total`, `UFV` | 5 |
 
 ## Operational Interaction & Example Queries
 

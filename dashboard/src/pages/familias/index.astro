@@ -1,12 +1,15 @@
 ---
 import EditorialLayout from '../../layouts/EditorialLayout.astro';
+import { getExplorerSummary } from '../../lib/summary';
+
+const summary = getExplorerSummary();
 ---
 
 <EditorialLayout
   title="Familias"
   section="familias"
-  subtitle="Catálogo y volumen de las 32 familias de publicaciones tabulares extraídas del portal del Banco Central de Bolivia."
-  sourceLabel="Fuente: Portal Institucional BCB · 32 familias"
+  subtitle={`Catálogo y volumen de las ${summary.totales.familias} familias de publicaciones tabulares extraídas del portal del Banco Central de Bolivia.`}
+  sourceLabel={`Fuente: Portal Institucional BCB · ${summary.totales.familias} familias`}
 >
   <form class="filter-bar" aria-label="Filtros de familias" onsubmit="return false;">
     <div class="filter-field">

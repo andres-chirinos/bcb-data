@@ -22,17 +22,17 @@ sources:
   resource: https://www.bcb.gob.bo/bcb_estadisticas/index.php
   title: Panel de Estadísticas Semanales del BCB
   author: org:bcb-bolivia
-  last_modified: '2026-11-06T00:00:00Z'
+  last_modified: '2026-12-18T00:00:00Z'
 - id: api-bcb
   resource: https://www.bcb.gob.bo/bcb_estadisticas/api.php?v=4.0.5
   title: API JSON de Estadísticas Semanales (v=4.0.5)
   author: org:bcb-bolivia
-  last_modified: '2026-11-06T00:00:00Z'
+  last_modified: '2026-12-18T00:00:00Z'
 x-odkn:
   metadata:
   - standard: datapackage/2.0
     path: /datapackage.json
-    sha256: f53f5389eb60d644e7b2f25f358542703cfa500cd7830ff14d053ed7388295b3
+    sha256: 0c418d4bd6b083a9c2d14f8592c159c0c4e5d69bb65093768ab1c9905d004338
     format: json
     publisher:
       name: Banco Central de Bolivia (BCB)
@@ -52,6 +52,10 @@ x-odkn:
     path: /datasets/estadisticas_semanales_bcb.md
   - predicate: dct:spatial
     ref: wd:Q750
+  coverage:
+    temporal:
+      start: '1987-12-31'
+      end: '2026-05-31'
 ---
 
 # Tipos de cambio y valor referencial del dólar estadounidense
@@ -62,14 +66,22 @@ Sector **Tipos de cambio y valor referencial del dólar estadounidense** del pan
 **4 series** (combinaciones variable × denominación). El CSV ancho del
 sector contiene **451 filas** de fechas.
 
+> **Serie histórica discontinuada (mayo 2026):** Este sector concluye el
+> `2026-05-31` (las dos series de *Valor referencial* cubren únicamente
+> `2025-12-31` a `2026-05-31`). A partir del `2026-06-30` el BCB publica el
+> nuevo sector [Tipo de Cambio Oficial](tipo_de_cambio_oficial.md). En
+> `kpis_long.csv`, las filas de este sector permanecen congeladas en mayo de
+> 2026 y sus variaciones `interanual` carecen de base para las series de valor
+> referencial.
+
 ## Variables y denominaciones
 
 | Variable | Denominaciones | Series |
 | :--- | :--- | ---: |
+| Tipo de Cambio Oficial compra BCB | `Total` | 1 |
+| Tipo de cambio de venta en el Bolsín | `Total` | 1 |
 | Valor referencial de compra del dólar estadounidense | `Total` | 1 |
 | Valor referencial de venta del dólar estadounidense | `Total` | 1 |
-| Tipo de cambio de venta en el Bolsín | `Total` | 1 |
-| Tipo de Cambio Oficial compra BCB | `Total` | 1 |
 
 ## Operational Interaction & Example Queries
 

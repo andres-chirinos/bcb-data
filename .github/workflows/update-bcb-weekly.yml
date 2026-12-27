@@ -16,6 +16,11 @@ on:
         required: false
         type: string
         default: '4'
+      force_profile:
+        description: 'Regenerar .odkn/drift/ incluso si no cambiaron los CSV canónicos'
+        required: false
+        type: boolean
+        default: false
 
 permissions: {}
 
@@ -34,39 +39,117 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          ref: main
 
       - name: Set up Python 3.12
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
 
-      - name: Install pipeline and ODKN validation dependencies
+      - name: Install pipeline and ODKN validation toolchain
         run: |
           python3 -m pip install --upgrade pip
           python3 -m pip install -r requirements.txt pyyaml
-          python3 -m pip install "git+https://github.com/andres-chirinos/odkn.git#subdirectory=usecases/odkn/python"
+          git clone --depth=1 https://github.com/andres-chirinos/odkn.git /tmp/odkn
+          python3 -m pip install /tmp/odkn/usecases/odkn/python
 
-      - name: Run BCB API scraper (polite sequential mode)
+      - name: Run BCB API scraper into isolated staging directory (atomic & fail-closed)
         env:
           INPUT_DELAY: ${{ inputs.delay || '0.4' }}
           INPUT_RETRIES: ${{ inputs.retries || '4' }}
         run: |
+          rm -rf /tmp/bcb_api_staging
           python3 knowledge/pipeline/scripts/01_api/bcb_scraper.py \
-            --outdir knowledge/data/api \
+            --outdir /tmp/bcb_api_staging \
             --delay "$INPUT_DELAY" \
             --retries "$INPUT_RETRIES" \
+            --fail-on-error \
             --quiet
 
-      - name: Sync API CSVs and refresh SHA-256 digests in bundle
-        run: python3 knowledge/pipeline/scripts/01_api/sync_api_to_bundle.py
+      - name: Promote staged API artifacts and sync ODKN bundle
+        run: |
+          mkdir -p knowledge/data/api/csv
+          cp /tmp/bcb_api_staging/series_long.csv knowledge/data/api/series_long.csv
+          cp /tmp/bcb_api_staging/series_wide.csv knowledge/data/api/series_wide.csv
+          cp /tmp/bcb_api_staging/kpis_long.csv knowledge/data/api/kpis_long.csv
+          cp /tmp/bcb_api_staging/manifest.json knowledge/data/api/manifest.json
+          rm -f knowledge/data/api/csv/*.csv
+          cp /tmp/bcb_api_staging/csv/*.csv knowledge/data/api/csv/
+          python3 knowledge/pipeline/scripts/01_api/sync_api_to_bundle.py
+
+      - name: Detect canonical data changes before profiling
+        id: changes
+        env:
+          FORCE_PROFILE: ${{ inputs.force_profile || false }}
+        run: |
+          if git diff --quiet -- \
+            knowledge/data/series_long.csv \
+            knowledge/data/series_wide.csv \
+            knowledge/data/kpis_long.csv \
+            knowledge/data/sectores/ \
+            knowledge/datapackage.json; then
+            if [ "$FORCE_PROFILE" = "true" ]; then
+              echo "changed=true" >> "$GITHUB_OUTPUT"
+              echo "No CSV delta, but force_profile=true requested."
+            else
+              echo "changed=false" >> "$GITHUB_OUTPUT"
+              echo "No changes in canonical BCB CSVs; skipping drift profile and commit."
+            fi
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            echo "Canonical BCB CSV changes detected."
+          fi
 
       - name: Refresh offline .odkn/drift/ profiles
+        if: steps.changes.outputs.changed == 'true'
         run: odkn profile knowledge --json
 
-      - name: Validate ODKN bundle strictly before committing
+      - name: Update knowledge/log.md with new snapshot metrics
+        if: steps.changes.outputs.changed == 'true'
         run: |
-          odkn validate --check-crosswalk --strict --json knowledge
+          TODAY=$(date -u +%Y-%m-%d)
+          python3 - "$TODAY" <<'PY'
+          import json, sys
+          from pathlib import Path
+
+          today = sys.argv[1]
+          man = json.loads(Path("knowledge/data/api/manifest.json").read_text(encoding="utf-8"))
+          meta = man.get("metadata", {})
+          actualizado = meta.get("actualizado", today)
+          series_n = meta.get("conteos", {}).get("series", "?")
+          periodos_n = meta.get("periodos", "?")
+          kpis_n = man.get("csv_rows", {}).get("kpis_long", "?")
+
+          log_path = Path("knowledge/log.md")
+          text = log_path.read_text(encoding="utf-8")
+          header = f"## {today}"
+          entry = (
+              f"* **Actualización semanal automatizada (API BCB, corte {actualizado})**: "
+              f"refresco de {series_n} series ({periodos_n} períodos) y {kpis_n} KPIs, "
+              f"hashes SHA-256 sincronizados y perfiles `.odkn/drift/` regenerados."
+          )
+          if header in text:
+              if entry not in text:
+                  text = text.replace(header + "\n", f"{header}\n{entry}\n", 1)
+          else:
+              text = text.replace(
+                  "# Historial de Actualizaciones\n\n",
+                  f"# Historial de Actualizaciones\n\n{header}\n{entry}\n\n",
+                  1,
+              )
+          log_path.write_text(text, encoding="utf-8", newline="\n")
+          PY
+
+      - name: Validate OKF v0.3 & ODKN v0.4 strictly before committing
+        if: steps.changes.outputs.changed == 'true'
+        run: |
+          python3 /tmp/odkn/skills/okf-generate/scripts/validate.py --strict knowledge
+          OUT=$(odkn validate --check-crosswalk --strict --json knowledge)
+          echo "$OUT"
+          test "$OUT" = "[]"
           odkn schema-index --check knowledge
+          odkn verify knowledge --all --min-trust discovery > /dev/null
           python3 - <<'PY'
           import hashlib, json, pathlib
           for p in pathlib.Path("knowledge").rglob("*.csv"):
@@ -83,29 +166,10 @@ jobs:
           print(f"Verified {len(dp['resources'])} datapackage hashes and UTF-8 LF CSV hygiene.")
           PY
 
-      - name: Commit and push if data changed
+      - name: Commit and push updated bundle to main
+        if: steps.changes.outputs.changed == 'true'
         run: |
-          git status --short
-          if git diff --quiet -- knowledge/data/ knowledge/datapackage.json knowledge/.odkn/drift/; then
-            echo "No changes in BCB data; skipping commit."
-            exit 0
-          fi
           TODAY=$(date -u +%Y-%m-%d)
-          python3 - "$TODAY" <<'PY'
-          import sys
-          from pathlib import Path
-          today = sys.argv[1]
-          log_path = Path("knowledge/log.md")
-          text = log_path.read_text(encoding="utf-8")
-          header = f"## {today}"
-          entry = "* **Actualización semanal automatizada (API BCB)**: refresco de series, KPIs, hashes SHA-256 y perfiles `.odkn/drift/`."
-          if header in text:
-              if entry not in text:
-                  text = text.replace(header + "\n", f"{header}\n{entry}\n", 1)
-          else:
-              text = text.replace("# Historial de Actualizaciones\n\n", f"# Historial de Actualizaciones\n\n{header}\n{entry}\n\n", 1)
-          log_path.write_text(text, encoding="utf-8", newline="\n")
-          PY
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add knowledge/

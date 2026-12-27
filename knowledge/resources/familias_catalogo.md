@@ -22,7 +22,7 @@ sources:
   resource: https://www.bcb.gob.bo/
   title: Portal del Banco Central de Bolivia
   author: org:bcb-bolivia
-  last_modified: '2026-11-16T00:00:00Z'
+  last_modified: '2026-11-17T00:00:00Z'
 x-odkn:
   labels:
     pref_label:
@@ -31,7 +31,7 @@ x-odkn:
   metadata:
   - standard: datapackage/2.0
     path: /datapackage.json
-    sha256: f53f5389eb60d644e7b2f25f358542703cfa500cd7830ff14d053ed7388295b3
+    sha256: 0c418d4bd6b083a9c2d14f8592c159c0c4e5d69bb65093768ab1c9905d004338
     format: json
     publisher:
       name: Banco Central de Bolivia (BCB)
@@ -44,7 +44,7 @@ x-odkn:
     format: json
   distributions:
   - path: /data/familias_catalogo.csv
-    sha256: cab341b6d09499cb825a87849d3a7693e9d94e538d305de9e0dcb40bea987b19
+    sha256: a21ee6922f0d8d9ddce69c96d48eb9b18a94770e9102f6a466516ec5fb0860bc
     format: csv
     media_type: text/csv
     byte_size: 289038
@@ -74,7 +74,7 @@ decidir qué archivos procesa [bcb_tidy_families.py](../pipeline/bcb_tidy_famili
 * Filas: **1.345**
 * Columnas: **13**
 * Tamaño: **289.038 bytes**
-* SHA-256: `sha256:cab341b6d09499cb825a87849d3a7693e9d94e538d305de9e0dcb40bea987b19`
+* SHA-256: `sha256:a21ee6922f0d8d9ddce69c96d48eb9b18a94770e9102f6a466516ec5fb0860bc`
 
 ## Data Dictionary & Semantic Anchors
 

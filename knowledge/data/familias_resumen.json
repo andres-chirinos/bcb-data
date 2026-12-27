@@ -4,6 +4,7 @@
   "procesables": 1266,
   "formularios_excluidos": 7,
   "duplicados_excluidos": 71,
+  "calendarios_excluidos": 1,
   "familias": {
     "balanza_pagos": 15,
     "boletin_estadistico": 226,

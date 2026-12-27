@@ -1,19 +1,28 @@
 {
-  "checked_at": "2026-12-27T02:46:47Z",
+  "checked_at": "2026-12-27T04:12:54Z",
   "concept_id": "datasets/familias_documentos_bcb",
   "distributions": [
     {
       "observed_profile": {
         "byte_size": 289038,
         "observed_temporal": {
-          "end": "2026-11-11",
+          "end": "2026-11-17",
           "start": "2002-01-01"
         },
-        "profiled_at": "2026-12-27T02:46:47Z",
+        "profiled_at": "2026-12-27T04:12:54Z",
         "row_count": 1345
       },
       "target_ref": "data/familias_catalogo.csv",
-      "target_sha256": "cab341b6d09499cb825a87849d3a7693e9d94e538d305de9e0dcb40bea987b19"
+      "target_sha256": "a21ee6922f0d8d9ddce69c96d48eb9b18a94770e9102f6a466516ec5fb0860bc"
+    },
+    {
+      "observed_profile": {
+        "byte_size": 5022642,
+        "profiled_at": "2026-12-27T04:12:54Z",
+        "row_count": 26639
+      },
+      "target_ref": "data/familias/catalogo_series.csv",
+      "target_sha256": "c4a42ade025a5575a3ae688b0b60994da334db13f089bb2feea0bef06eae6d8d"
     }
   ],
   "evidence_class": "observed_attestation",

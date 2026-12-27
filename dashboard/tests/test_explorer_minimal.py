@@ -58,10 +58,13 @@ def _assert_single_word(label: str, context: str) -> None:
 
 
 def run_suite() -> None:
+    import json
+
     assert (DIST_DIR / "index.html").is_file(), f"Missing built site at {DIST_DIR}"
     assert not (DIST_DIR / "conocimiento").exists(), (
         "Non-domain /conocimiento/ route must not exist"
     )
+    summary = json.loads((DIST_DIR / "data" / "summary.json").read_text(encoding="utf-8"))
 
     server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), _QuietHandler)
     port = server.server_address[1]
@@ -77,11 +80,20 @@ def run_suite() -> None:
             page = context.new_page()
 
             external_requests: list[str] = []
+            failed_responses: list[str] = []
             page.on(
                 "request",
                 lambda req: (
                     external_requests.append(req.url)
                     if not req.url.startswith((f"http://127.0.0.1:{port}", "data:", "blob:"))
+                    else None
+                ),
+            )
+            page.on(
+                "response",
+                lambda res: (
+                    failed_responses.append(f"{res.status} {res.url}")
+                    if res.status >= 400
                     else None
                 ),
             )
@@ -124,8 +136,16 @@ def run_suite() -> None:
                     _assert_single_word(tab, f"tab on {route}")
 
                 assert page.locator("main svg").count() >= 1, f"Expected rendered SVG on {route}"
+                svg_text = " ".join((el.text_content() or "") for el in page.locator("main svg").all())
+                assert "⚠" not in svg_text, f"Observable Plot warning badge detected on {route}"
+
                 overflow = page.evaluate("document.documentElement.scrollWidth > window.innerWidth")
                 assert not overflow, f"Horizontal overflow on desktop {route}"
+
+                footer_text = page.locator("footer").inner_text()
+                assert summary["actualizadoLargo"] in footer_text, (
+                    f"Footer missing live update date {summary['actualizadoLargo']!r} on {route}: {footer_text!r}"
+                )
 
                 body_text = page.locator("body").inner_text()
                 for pattern in FORBIDDEN_JARGON:
@@ -137,9 +157,18 @@ def run_suite() -> None:
                 page.remove_listener("console", on_console)
                 page.remove_listener("pageerror", on_pageerror)
 
-            # Interactive checks: global modal search + sortable table + dataset switch
+            # Verify Resumen KPI counts match live summary.json
             page.goto(f"http://127.0.0.1:{port}/", wait_until="networkidle")
             page.wait_for_timeout(400)
+            kpi_text = page.locator("#resumen-kpi-strip").inner_text()
+            assert str(summary["totales"]["series"]) in kpi_text, (
+                f"Expected live series count {summary['totales']['series']} in KPI strip"
+            )
+            assert str(summary["totales"]["indicadores"]) in kpi_text, (
+                f"Expected live KPI count {summary['totales']['indicadores']} in KPI strip"
+            )
+
+            # Interactive checks: global modal search + sortable table + dataset switch
             page.click("#open-search-btn")
             assert page.locator("#bcb-search-dialog[open]").count() == 1, "Search dialog did not open"
             page.fill("#bcb-search-input", "Banca")
@@ -168,6 +197,7 @@ def run_suite() -> None:
             assert "Indicadores de coyuntura" in page.locator("#datos-vista-note").inner_text()
 
             assert not external_requests, f"External network requests detected: {external_requests}"
+            assert not failed_responses, f"Failed HTTP responses detected: {failed_responses}"
             context.close()
 
             # Mobile pass (390x844)
