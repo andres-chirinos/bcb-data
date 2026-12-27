@@ -21,17 +21,17 @@ sources:
   resource: https://www.bcb.gob.bo/bcb_estadisticas/index.php
   title: Panel de Estadísticas Semanales del BCB
   author: org:bcb-bolivia
-  last_modified: '2026-11-06T00:00:00Z'
+  last_modified: '2026-12-18T00:00:00Z'
 - id: api-bcb
   resource: https://www.bcb.gob.bo/bcb_estadisticas/api.php?v=4.0.5
   title: API JSON de Estadísticas Semanales (v=4.0.5)
   author: org:bcb-bolivia
-  last_modified: '2026-11-06T00:00:00Z'
+  last_modified: '2026-12-18T00:00:00Z'
 x-odkn:
   metadata:
   - standard: datapackage/2.0
     path: /datapackage.json
-    sha256: f53f5389eb60d644e7b2f25f358542703cfa500cd7830ff14d053ed7388295b3
+    sha256: fd4abf69e09d29f5653b619229339bf7b6f63bf5c1a14bc27f14500ce7059706
     format: json
     publisher:
       name: Banco Central de Bolivia (BCB)
@@ -39,10 +39,10 @@ x-odkn:
     license: NOASSERTION
   distributions:
   - path: /data/sectores/sector_externo.csv
-    sha256: a3f0ce84dede1958d37076730d99879faddc383012d73e037da20f96f0b449d6
+    sha256: 67da292a1fc278b038326f955a6edd638c3786f77c311d96259be374308df9c6
     format: csv
     media_type: text/csv
-    byte_size: 107248
+    byte_size: 103860
   lineage:
   - relation: prov:wasDerivedFrom
     path: /resources/series_long.md
@@ -51,6 +51,10 @@ x-odkn:
     path: /datasets/estadisticas_semanales_bcb.md
   - predicate: dct:spatial
     ref: wd:Q750
+  coverage:
+    temporal:
+      start: '1987-12-31'
+      end: '2026-12-18'
 ---
 
 # Sector Externo
@@ -59,36 +63,43 @@ x-odkn:
 
 Sector **Sector Externo** del panel del BCB. Agrupa **24 variables** y
 **24 series** (combinaciones variable × denominación). El CSV ancho del
-sector contiene **469 filas** de fechas.
+sector contiene **458 filas** de fechas.
+
+> **Notas de nombres y reservas:** `Reservas Internacionales Brutas` (RIB),
+> `Reservas Internacionales Netas` (RIN) y `RIN (Incluyendo obligaciones relativas al oro)`
+> son variables distintas y no intercambiables. En el corte `18/12/2026`, el BCB
+> normalizó espacios dobles/finales que existían previamente en las dos variables
+> de transferencias y corrigió la tilde de `Recursos de Alta Liquidez`; conserve
+> los nombres exactos de la tabla siguiente al filtrar en SQL o pandas.
 
 ## Variables y denominaciones
 
 | Variable | Denominaciones | Series |
 | :--- | :--- | ---: |
-| Reservas Internacionales Brutas | `Total` | 1 |
-| Oro en toneladas | `Total` | 1 |
-| Reservas de Oro neto de Pasivos en toneladas | `Total` | 1 |
-| Oro | `Total` | 1 |
-| Reservas de Oro neto de Pasivos | `Total` | 1 |
-| Pasivos relacionados con operaciones con oro | `Total` | 1 |
-| Divisas | `Total` | 1 |
-| DEG | `Total` | 1 |
-| Posición con el FMI | `Total` | 1 |
-| Obligaciones de reservas | `Total` | 1 |
-| Reservas Internacionales Netas | `Total` | 1 |
-| RIN (Incluyendo obligaciones relativas al oro) | `Total` | 1 |
 | Activos externos netos de entidades financieras de intermediación | `Total` | 1 |
-| Adjudicación de dólares en el Bolsín (Sistema Financiero) | `Total` | 1 |
-| Adjudicación de dólares en el Bolsín (Sector Privado) | `Total` | 1 |
-| Adjudicación de dólares en Ventas Directas (Sistema Financiero) | `Total` | 1 |
 | Adjudicación de dólares en Ventas Directas (Sector Privado) | `Total` | 1 |
+| Adjudicación de dólares en Ventas Directas (Sistema Financiero) | `Total` | 1 |
+| Adjudicación de dólares en el Bolsín (Sector Privado) | `Total` | 1 |
+| Adjudicación de dólares en el Bolsín (Sistema Financiero) | `Total` | 1 |
 | Compras de dólares al Sistema Financiero | `Total` | 1 |
-| Transferencias del exterior al  Sistema Financiero a través del BCB | `Total` | 1 |
-| Transferencias del Sistema Financiero al exterior a través del BCB  | `Total` | 1 |
+| DEG | `Total` | 1 |
+| Divisas | `Total` | 1 |
+| Obligaciones de reservas | `Total` | 1 |
+| Oro | `Total` | 1 |
+| Oro en toneladas | `Total` | 1 |
+| Pasivos relacionados con operaciones con oro | `Total` | 1 |
+| Posición con el FMI | `Total` | 1 |
+| RIN (Incluyendo obligaciones relativas al oro) | `Total` | 1 |
+| Recursos de Alta Liquidez | `Total` | 1 |
+| Reservas Internacionales Brutas | `Total` | 1 |
+| Reservas Internacionales Netas | `Total` | 1 |
+| Reservas de Oro neto de Pasivos | `Total` | 1 |
+| Reservas de Oro neto de Pasivos en toneladas | `Total` | 1 |
 | Transferencias al Exterior | `Total` | 1 |
 | Transferencias del Exterior | `Total` | 1 |
+| Transferencias del Sistema Financiero al exterior a través del BCB | `Total` | 1 |
+| Transferencias del exterior al Sistema Financiero a través del BCB | `Total` | 1 |
 | Índice de tipo de cambio real (base diciembre 2022=100) | `Total` | 1 |
-| Recursos de Alta Líquidez | `Total` | 1 |
 
 ## Operational Interaction & Example Queries
 

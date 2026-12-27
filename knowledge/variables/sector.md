@@ -1,7 +1,7 @@
 ---
 type: Variable
 title: "Sector Temático (`sector`)"
-description: "Definición semántica Contract-First del campo sector en series_long.csv que agrupa las 86 variables del panel del BCB en 10 sectores."
+description: "Definición semántica Contract-First del campo sector en series_long.csv que agrupa las variables del panel del BCB en 10 sectores."
 resource: "/datapackage.json#series_long/sector"
 tags:
   - variable
@@ -37,7 +37,7 @@ El tipo físico reside exclusivamente en los contratos de Plano 0 (`/datapackage
 
 ## Advertencias de uso
 
-* Conserve la ortografía exacta publicada por el API del BCB al filtrar por texto (por ejemplo, `'Precios y tasas de intéres'`).[^dataset-bcb]
+* Conserve la ortografía exacta publicada por el API del BCB al filtrar por texto (por ejemplo, `'Precios y tasas de interés'`; en fotografías previas a diciembre de 2026 el API publicaba la errata `'Precios y tasas de intéres'`).[^dataset-bcb]
 
 [^contrato-dp]: Esquema físico del recurso `series_long` en `datapackage.json`.
 [^dataset-bcb]: Cobertura de 10 sectores documentada en [datasets/estadisticas_semanales_bcb.md](../datasets/estadisticas_semanales_bcb.md).

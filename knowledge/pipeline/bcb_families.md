@@ -53,7 +53,7 @@ tabular** y escribe un catálogo que sirve de entrada al normalizador
 [bcb_tidy_families.py](bcb_tidy_families.md).
 
 * Script: [scripts/03_familias/bcb_families.py](scripts/03_familias/bcb_families.py)
-* SHA-256: `sha256:ba785c286eb66a4554397f287d078a2e673fc189de29176499924c81a894418b`
+* SHA-256: `sha256:6c5256726d2149701bfea9162a81dd5378f6ffd7c2f369adf644d7372e930429`
 * Catálogo: [familias_catalogo.csv](../data/familias_catalogo.csv)
 * Resumen: [familias_resumen.json](../data/familias_resumen.json)
 
@@ -76,6 +76,10 @@ python3 knowledge/pipeline/scripts/03_familias/bcb_families.py \
 | `--out` | Ruta del catálogo CSV de salida. |
 | `--resumen` | Ruta del resumen JSON de conteos. |
 | `--incluir-duplicados` | No excluye los ODS que duplican un XLSX. |
+| `--sync-bundle` / `--no-sync-bundle` | Sincroniza copias canónicas hacia `knowledge/data/familias_catalogo.csv` y `familias_resumen.json` en LF (activo por defecto con las rutas estándar). |
+
+> El script usa exclusivamente biblioteca estándar de Python (sin dependencia
+> externa de `unpivotr`), por lo que puede ejecutarse directamente en CI.
 
 ## Reglas de clasificación
 
@@ -110,8 +114,10 @@ python3 knowledge/pipeline/scripts/03_familias/bcb_families.py \
 | Deuda externa, memoria, programa monetario y resumen | 11 |
 | **Total** | **1.266** |
 
-El manifiesto contiene 1.345 archivos. El catálogo marca además **7
-formularios** y **71 ODS duplicados** como no procesables.
+El manifiesto contiene **1.345 archivos**: **1.266** procesables, **7
+formularios**, **71 ODS duplicados** y **1 calendario editorial sin datos**
+(`calendario_publicaciones`, contabilizado en `calendarios_excluidos` dentro de
+`familias_resumen.json`; `1.266 + 7 + 71 + 1 = 1.345`).
 
 ## Data Dictionary & Semantic Anchors
 

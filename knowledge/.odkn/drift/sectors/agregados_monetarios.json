@@ -1,19 +1,19 @@
 {
-  "checked_at": "2026-12-27T02:46:47Z",
+  "checked_at": "2026-12-27T03:49:16Z",
   "concept_id": "sectors/agregados_monetarios",
   "distributions": [
     {
       "observed_profile": {
-        "byte_size": 127333,
+        "byte_size": 124147,
         "observed_temporal": {
-          "end": "2026-11-06",
+          "end": "2026-12-18",
           "start": "1987-12-31"
         },
-        "profiled_at": "2026-12-27T02:46:47Z",
-        "row_count": 469
+        "profiled_at": "2026-12-27T03:49:16Z",
+        "row_count": 458
       },
       "target_ref": "data/sectores/agregados_monetarios.csv",
-      "target_sha256": "fabc355715c5e743ebdb2eae8ae75b6d104c98579fb755c22990e9a2e32186e1"
+      "target_sha256": "3b88bfbe9791475a41c840184aecdd3d4433a7be5789a255e06e480d76314ce7"
     }
   ],
   "evidence_class": "observed_attestation",

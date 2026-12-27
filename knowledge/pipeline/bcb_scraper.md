@@ -22,12 +22,12 @@ sources:
   resource: https://www.bcb.gob.bo/bcb_estadisticas/index.php
   title: Panel de Estadísticas Semanales del BCB
   author: org:bcb-bolivia
-  last_modified: '2026-11-06T00:00:00Z'
+  last_modified: '2026-12-18T00:00:00Z'
 - id: api-bcb
   resource: https://www.bcb.gob.bo/bcb_estadisticas/api.php?v=4.0.5
   title: API JSON de Estadísticas Semanales (v=4.0.5)
   author: org:bcb-bolivia
-  last_modified: '2026-11-06T00:00:00Z'
+  last_modified: '2026-12-18T00:00:00Z'
 executor:
   resource: /pipeline/scripts/01_api/bcb_scraper.py
 attester:
@@ -58,7 +58,7 @@ Script autocontenido (más `requests` y `beautifulsoup4`) que:
 
 * Script: [scripts/01_api/bcb_scraper.py](scripts/01_api/bcb_scraper.py)
 * Dependencias: [scripts/01_api/requirements.txt](scripts/01_api/requirements.txt)
-* SHA-256: `sha256:55e88520af8311404fb6acb9463e062a2083d9ee69df8092740456b666a424ba`
+* SHA-256: `sha256:add947c6cb725bd7fbc6e6e7412fa9c10d41d4c9f6450abd08a3b6008320a893`
 
 ## Operational Interaction & Example Queries
 
@@ -66,8 +66,11 @@ Script autocontenido (más `requests` y `beautifulsoup4`) que:
 python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
 
-# Descarga completa en knowledge/data/api
-python3 knowledge/pipeline/scripts/01_api/bcb_scraper.py
+# 1. Descarga completa en knowledge/data/api (staging atomico + fail-on-error)
+python3 knowledge/pipeline/scripts/01_api/bcb_scraper.py --delay 0.4 --retries 4
+
+# 2. Sincronizacion idempotente hacia el bundle ODKN (CSVs, datapackage.json, conceptos .md)
+python3 knowledge/pipeline/scripts/01_api/sync_api_to_bundle.py
 
 # Ver el plan sin descargar
 python3 knowledge/pipeline/scripts/01_api/bcb_scraper.py --dry-run
@@ -76,38 +79,53 @@ python3 knowledge/pipeline/scripts/01_api/bcb_scraper.py --dry-run
 python3 knowledge/pipeline/scripts/01_api/bcb_scraper.py --sector "Sector Externo" --resume
 ```
 
-| Opción | Efecto |
+| Opción (`bcb_scraper.py`) | Efecto |
 | :--- | :--- |
 | `--outdir` | Directorio de salida (por defecto `knowledge/data/api`). |
 | `--dry-run` | Imprime el plan y termina. |
-| `--resume` | Reutiliza respuestas crudas existentes. |
+| `--resume` | Reutiliza respuestas crudas existentes en `raw/`. |
 | `--sector` | Limita a uno o más sectores (repetible). |
-| `--desde` / `--hasta` | Sobrescribe el rango `dd/mm/aaaa`. |
+| `--desde` / `--hasta` | Sobrescribe el rango `d/m/aaaa`. |
 | `--delay` | Pausa entre peticiones (por defecto 0.35 s). |
-| `--timeout` / `--retries` | Timeout HTTP y reintentos. |
+| `--timeout` / `--retries` | Timeout HTTP y reintentos (backoff extendido en HTTP 429). |
 | `--token` | Token explícito; si se omite usa `BCB_API_TOKEN` o `index.php`. |
+| `--fail-on-error` | Aborta con código distinto de cero sin sobrescribir los CSV previos si hay errores (activo por defecto). |
+| `--allow-partial` | Permite publicar CSV parciales pese a errores (desactiva `--fail-on-error`). |
 | `--quiet` | Reduce la salida por consola. |
+
+### Sincronización al bundle (`sync_api_to_bundle.py`)
+
+* Script: [scripts/01_api/sync_api_to_bundle.py](scripts/01_api/sync_api_to_bundle.py)
+* Opciones: `--api-dir` (por defecto `knowledge/data/api`) y `--bundle` (por defecto `knowledge/`).
+* Función: copia `series_long.csv`, `series_wide.csv`, `kpis_long.csv` y `csv/*.csv` hacia `knowledge/data/` y `knowledge/data/sectores/` en UTF-8 sin BOM + LF (podando CSV de sectores obsoletos), actualiza `bytes`, `hash`, `rows`, `columns`, `temporal.end` y hashes de scripts en `datapackage.json`, y refresca de forma idempotente `knowledge/index.md`, `datasets/estadisticas_semanales_bcb.md`, `resources/*.md`, `sectors/*.md`, `sectors/index.md`, `sources[].last_modified` y los SHA-256 de `pipeline/*.md` sin mutar `verified[]`.
 
 ## Salidas
 
 | Ruta | Contenido |
 | :--- | :--- |
-| `series_long.csv` | Formato largo canónico. |
+| `series_long.csv` | Formato largo canónico (UTF-8 sin BOM, LF). |
 | `series_wide.csv` | Matriz fecha × serie. |
 | `kpis_long.csv` | Indicadores de coyuntura. |
-| `csv/<sector>.csv` | Matriz ancha por sector. |
-| `raw/metadata/*.json` | Respuesta de metadata. |
-| `raw/series/*.json` | Envoltorio `{request, response}` por serie. |
-| `raw/kpis/*.json` | Envoltorio por consulta de KPI. |
-| `manifest.json` | Conteos, hashes de archivos, errores y procedencia. |
+| `csv/<sector>.csv` | Matriz ancha por sector (los sectores retirados se podan en corridas completas). |
+| `raw/{metadata,series,kpis}/*.json` | Caché local efímera (excluida de Git por `.gitignore`). |
+| `manifest.json` | Conteos, avisos WAF, errores, cantidad de crudos locales y tamaños exactos de los archivos publicados. |
 
 ## Methodology, Scope & Biases
 
 * **Una variable por petición:** obligatorio por las restricciones del API.
+* **Publicación atómica y guardia contra truncamiento:** los CSV se escriben
+  en un directorio temporal y solo se promueven si la extracción concluye sin
+  errores (`--fail-on-error` activo por defecto), evitando sobrescribir datos
+  válidos con corridas truncadas.
+* **Respaldo oficial ante WAF (HTTP 403):** si el WAF del BCB bloquea una serie
+  (p. ej. nombres con `(2016=100)`), `bcb_scraper.py` recupera los puntos
+  oficiales combinando `datos-banco-central-anual.js` y `action=resumen` y
+  registra el aviso en `manifest.json["warnings"]`.
 * **Idempotencia:** los nombres de archivo crudos derivan de un hash del
-  payload; `--resume` los reutiliza.
+  payload (`--resume` los reutiliza) y `sync_api_to_bundle.py` produce cero
+  cambios en ejecuciones consecutivas sin datos nuevos.
 * **Tolerancia a fallos:** backoff exponencial para HTTP 429/5xx y renovación
   automática de token ante `invalid_token`.
-* **Sin HAR:** el pipeline ya no requiere capturas de red; todo se descubre
-  desde `metadata`.
-* **Fotografía, no incremental:** cada ejecución sobrescribe los CSV.
+* **Fotografía semanal completa:** cada ejecución semanal en
+  `.github/workflows/update-bcb-weekly.yml` sobrescribe la fotografía completa
+  para reflejar revisiones históricas del BCB.

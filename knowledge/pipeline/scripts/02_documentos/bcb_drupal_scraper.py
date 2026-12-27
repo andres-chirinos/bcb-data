@@ -150,6 +150,7 @@ class Config:
     allow_external_docs: bool
     verbose: bool
     from_candidates: Path | None
+    manifest_only_skip: bool = False
 
 
 def utc_now() -> str:
@@ -443,10 +444,21 @@ class Crawler:
         ):
             if not path.exists():
                 with path.open("w", newline="", encoding="utf-8") as handle:
-                    csv.DictWriter(handle, fieldnames=fields).writeheader()
+                    csv.DictWriter(handle, fieldnames=fields, lineterminator="\n").writeheader()
         if not self.errors_path.exists():
             with self.errors_path.open("w", newline="", encoding="utf-8") as handle:
-                csv.DictWriter(handle, fieldnames=ERROR_FIELDS).writeheader()
+                csv.DictWriter(handle, fieldnames=ERROR_FIELDS, lineterminator="\n").writeheader()
+        if self.manifest_path.exists():
+            with self.manifest_path.open("r", newline="", encoding="utf-8") as handle:
+                for record in csv.DictReader(handle):
+                    url = record.get("url", "")
+                    if url:
+                        self.existing[url] = record
+                        norm = normalize_url(url)
+                        self.existing.setdefault(norm, record)
+                    relpath = record.get("relpath", "")
+                    if relpath:
+                        self.used_paths[relpath] = url
         if self.manifest_jsonl.exists():
             with self.manifest_jsonl.open("r", encoding="utf-8") as handle:
                 for line in handle:
@@ -454,10 +466,13 @@ class Crawler:
                         record = json.loads(line)
                     except json.JSONDecodeError:
                         continue
-                    self.existing[record.get("url", "")] = record
+                    url = record.get("url", "")
+                    if url:
+                        self.existing[url] = record
+                        self.existing.setdefault(normalize_url(url), record)
                     relpath = record.get("relpath", "")
                     if relpath:
-                        self.used_paths[relpath] = record.get("url", "")
+                        self.used_paths[relpath] = url
 
     def _log_site_profile(self) -> None:
         try:
@@ -542,6 +557,10 @@ class Crawler:
                 self.record_error(candidate.url, candidate.source_page,
                                   f"HTTP {response.status_code}")
                 self.stats.pages_error += 1
+                if response.status_code == 403:
+                    LOGGER.warning("Acceso denegado (HTTP 403) en %s; se omite", candidate.url)
+                else:
+                    LOGGER.warning("HTTP %d en %s; se omite", response.status_code, candidate.url)
                 return
             if "xml" in content_type or candidate.url.endswith("rss.xml"):
                 links = parse_rss(response.content)
@@ -589,8 +608,12 @@ class Crawler:
 
     def handle_file(self, candidate: Candidate) -> None:
         url = candidate.url
-        if url in self.existing and not self.cfg.force:
-            relpath = self.existing[url].get("relpath", "")
+        existing_rec = self.existing.get(url) or self.existing.get(normalize_url(url))
+        if existing_rec is not None and not self.cfg.force:
+            if self.cfg.manifest_only_skip:
+                self.stats.skipped += 1
+                return
+            relpath = existing_rec.get("relpath", "")
             if relpath and (self.outdir / relpath).exists():
                 self.stats.skipped += 1
                 return
@@ -678,22 +701,23 @@ class Crawler:
 
     def write_page(self, record: dict) -> None:
         with self.pages_path.open("a", newline="", encoding="utf-8") as handle:
-            csv.DictWriter(handle, fieldnames=PAGE_FIELDS).writerow(record)
+            csv.DictWriter(handle, fieldnames=PAGE_FIELDS, lineterminator="\n").writerow(record)
 
     def write_candidate(self, record: dict) -> None:
         with self.candidates_path.open("a", newline="", encoding="utf-8") as handle:
-            csv.DictWriter(handle, fieldnames=MANIFEST_FIELDS).writerow(record)
+            csv.DictWriter(handle, fieldnames=MANIFEST_FIELDS, lineterminator="\n").writerow(record)
 
     def append_manifest(self, record: dict) -> None:
         with self.manifest_path.open("a", newline="", encoding="utf-8") as handle:
-            csv.DictWriter(handle, fieldnames=MANIFEST_FIELDS).writerow(record)
-        with self.manifest_jsonl.open("a", encoding="utf-8") as handle:
+            csv.DictWriter(handle, fieldnames=MANIFEST_FIELDS, lineterminator="\n").writerow(record)
+        with self.manifest_jsonl.open("a", encoding="utf-8", newline="\n") as handle:
             handle.write(json.dumps(record, ensure_ascii=False) + "\n")
         self.existing[record["url"]] = record
+        self.existing[normalize_url(record["url"])] = record
 
     def record_error(self, url: str, source_page: str, error: str) -> None:
         with self.errors_path.open("a", newline="", encoding="utf-8") as handle:
-            csv.DictWriter(handle, fieldnames=ERROR_FIELDS).writerow({
+            csv.DictWriter(handle, fieldnames=ERROR_FIELDS, lineterminator="\n").writerow({
                 "url": url, "source_page": source_page, "error": error, "at": utc_now(),
             })
 
@@ -762,6 +786,8 @@ def parse_args(argv: Iterable[str] | None = None) -> Config:
                         help="Descubre hojas sin descargarlas")
     parser.add_argument("--force", action="store_true",
                         help="Vuelve a descargar archivos ya registrados")
+    parser.add_argument("--manifest-only-skip", action="store_true",
+                        help="Omite URLs ya presentes en manifiesto.csv sin exigir el archivo crudo local (modo CI)")
     parser.add_argument("--ignore-robots", action="store_true",
                         help="No respeta robots.txt (usar con precaución)")
     parser.add_argument("--allow-external-docs", action="store_true",
@@ -802,6 +828,7 @@ def parse_args(argv: Iterable[str] | None = None) -> Config:
         allow_external_docs=args.allow_external_docs,
         verbose=args.verbose,
         from_candidates=args.from_candidates,
+        manifest_only_skip=args.manifest_only_skip,
     )
 
 

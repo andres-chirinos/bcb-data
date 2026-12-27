@@ -31,6 +31,7 @@ import json
 import os
 import re
 import sys
+import tempfile
 import time
 import unicodedata
 from dataclasses import dataclass, field
@@ -68,6 +69,10 @@ KPI_COLUMNS = (
 
 class ApiError(RuntimeError):
     """Error devuelto por la API del BCB o fallo de red persistente."""
+
+
+class WafBlockedError(ApiError):
+    """Bloqueo HTTP 403 HTML del WAF del BCB (p. ej. nombres con patrones tipo 2016=100)."""
 
 
 # ---------------------------------------------------------------------------
@@ -114,7 +119,7 @@ def fecha_iso(value: Any) -> str:
 def write_json(path: Path, data: Any) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_suffix(path.suffix + ".tmp")
-    with tmp.open("w", encoding="utf-8") as fh:
+    with tmp.open("w", encoding="utf-8", newline="\n") as fh:
         json.dump(data, fh, ensure_ascii=False, indent=2)
         fh.write("\n")
     tmp.replace(path)
@@ -159,6 +164,9 @@ class BcbClient:
         self.verbose = verbose
         self.token = token or None
         self.token_source = "argumento/env" if self.token else "index.php"
+        self._annual_js_src: str | None = None
+        self._annual_data: dict[str, Any] | None = None
+        self._resumen_cache: dict[str, dict[str, Any]] = {}
         self.session = requests.Session()
         self.session.headers.update(
             {
@@ -190,10 +198,45 @@ class BcbClient:
         token = (meta.get("content") if meta else None) or None
         if not token:
             raise ApiError(f"No se encontro el meta '{TOKEN_META_NAME}' en index.php")
+        for sc in soup.find_all("script"):
+            src = sc.get("src") or ""
+            if "datos-banco-central-anual" in src:
+                self._annual_js_src = src
+                break
         self.token = token
         self.token_source = "index.php"
         self._log(f"Sesion iniciada (token {token[:12]}...)")
         return token
+
+    def fetch_annual_data(self) -> dict[str, Any]:
+        """Carga el respaldo anual oficial (datos-banco-central-anual.js) publicado en index.php."""
+        if self._annual_data is not None:
+            return self._annual_data
+        src = self._annual_js_src or "datos-banco-central-anual.js"
+        url = src if src.startswith("http") else f"{BASE_URL}/bcb_estadisticas/{src.lstrip('/')}"
+        try:
+            resp = self.session.get(url, timeout=self.timeout)
+            if resp.status_code == 200:
+                text = resp.text
+                obj = text[text.index("{") : text.rindex("}") + 1]
+                parsed = json.loads(obj)
+                if isinstance(parsed, dict):
+                    self._annual_data = parsed
+                    return parsed
+        except (requests.RequestException, ValueError, KeyError) as exc:
+            self._log(f"Aviso: no se pudo cargar respaldo anual ({exc})")
+        self._annual_data = {}
+        return self._annual_data
+
+    def fetch_resumen(self, sector: str) -> dict[str, Any]:
+        """Consulta action='resumen' (usado por el panel oficial v5) como respaldo ante bloqueos WAF."""
+        if sector not in self._resumen_cache:
+            try:
+                self._resumen_cache[sector] = self.api({"action": "resumen", "sector": sector})
+            except ApiError as exc:
+                self._log(f"Aviso: fallo action='resumen' para {sector}: {exc}")
+                self._resumen_cache[sector] = {}
+        return self._resumen_cache[sector]
 
     def api(self, payload: dict[str, Any]) -> dict[str, Any]:
         last_error = "error desconocido"
@@ -238,12 +281,23 @@ class BcbClient:
                 time.sleep(min(2**attempt, 8))
                 continue
 
+            if response.status_code == 403 and data is None:
+                raise WafBlockedError(
+                    f"HTTP 403 WAF HTML | payload={canonical(payload)}"
+                )
+
             last_error = (
                 (data or {}).get("message") if isinstance(data, dict) else None
             ) or f"HTTP {response.status_code}: {response.text[:160]!r}"
 
             if response.status_code >= 500 or response.status_code == 429:
-                wait = min(2**attempt, 20)
+                retry_after = response.headers.get("Retry-After", "").strip()
+                if retry_after.isdigit():
+                    wait = min(max(int(retry_after), 2), 45)
+                elif response.status_code == 429:
+                    wait = min(4 * (2 ** (attempt - 1)), 30)
+                else:
+                    wait = min(2**attempt, 20)
                 self._log(
                     f"HTTP {response.status_code}; reintentando en {wait}s "
                     f"({attempt}/{self.retries})"
@@ -367,10 +421,66 @@ class Collection:
     series: list[tuple[dict[str, Any], dict[str, Any]]] = field(default_factory=list)
     kpis: list[tuple[dict[str, Any], dict[str, Any]]] = field(default_factory=list)
     errors: list[str] = field(default_factory=list)
+    warnings: list[str] = field(default_factory=list)
     counters: dict[str, int] = field(default_factory=dict)
 
     def count(self, key: str, amount: int = 1) -> None:
         self.counters[key] = self.counters.get(key, 0) + amount
+
+
+def _waf_series_fallback(
+    client: BcbClient,
+    payload: dict[str, Any],
+    metadata: dict[str, Any] | None,
+) -> dict[str, Any] | None:
+    """Recupera series bloqueadas por el WAF (p. ej. '(2016=100)') desde endpoints oficiales del panel."""
+    sector = payload.get("sector") or ""
+    variables = payload.get("variables") or []
+    moneda = payload.get("moneda") or "Total"
+    if not sector or not variables:
+        return None
+    variable = variables[0]
+    merged: dict[str, Any] = {}
+
+    annual = client.fetch_annual_data()
+    if annual:
+        ann_meses = annual.get("meses") or []
+        ann_vals = (
+            (annual.get("series") or {})
+            .get(sector, {})
+            .get(variable, {})
+            .get(moneda)
+        )
+        if isinstance(ann_vals, list):
+            for fecha, valor in zip(ann_meses, ann_vals):
+                if valor is not None and valor != "":
+                    merged[fecha] = valor
+
+    if moneda == "Total":
+        resumen_resp = client.fetch_resumen(sector)
+        res_pts = (resumen_resp.get("resumen") or {}).get(variable)
+        meta_meses = (metadata or {}).get("meses") or []
+        if isinstance(res_pts, list) and meta_meses:
+            for pair in res_pts:
+                if (
+                    isinstance(pair, list)
+                    and len(pair) == 2
+                    and isinstance(pair[0], int)
+                    and 0 <= pair[0] < len(meta_meses)
+                    and pair[1] is not None
+                ):
+                    merged[meta_meses[pair[0]]] = pair[1]
+
+    if not merged:
+        return None
+
+    ordered_dates = sorted(merged.keys(), key=lambda f: fecha_iso(f) or f)
+    return {
+        "ok": True,
+        "meses": ordered_dates,
+        "series": {variable: {moneda: [merged[f] for f in ordered_dates]}},
+        "source_note": "waf_fallback:datos-banco-central-anual.js+resumen",
+    }
 
 
 def collect_live(
@@ -402,6 +512,27 @@ def collect_live(
 
         try:
             response = client.api(payload)
+        except WafBlockedError as exc:
+            if action == "series":
+                recovered = _waf_series_fallback(client, payload, collection.metadata)
+                if recovered is not None:
+                    var_name = (payload.get("variables") or [""])[0]
+                    save_envelope(path, payload, recovered, "waf_fallback")
+                    collection.series.append((payload, recovered))
+                    collection.count("series_waf_fallback")
+                    msg = (
+                        f"WAF HTTP 403 en '{var_name}' ({payload['moneda']}); "
+                        f"recuperados {len(recovered['meses'])} puntos via datos-banco-central-anual.js + action=resumen."
+                    )
+                    collection.warnings.append(msg)
+                    log(f"  AVISO: {msg}")
+                    if args.delay:
+                        time.sleep(args.delay)
+                    continue
+            collection.errors.append(f"{label}: {exc}")
+            collection.count(f"{action}_error")
+            log(f"  ERROR: {exc}")
+            continue
         except ApiError as exc:
             collection.errors.append(f"{label}: {exc}")
             collection.count(f"{action}_error")
@@ -555,25 +686,46 @@ def write_wide(path: Path, rows: list[dict[str, Any]]) -> int:
 
 
 def export_csvs(
-    collection: Collection,
+    series: list[dict[str, Any]],
+    kpis: list[dict[str, Any]],
     outdir: Path,
-    errors: list[str],
+    *,
+    prune_sectors: bool = False,
 ) -> dict[str, int]:
-    csv_dir = outdir / "csv"
+    """Escribe todos los CSV en un directorio temporal y los publica atomicamente."""
     counts: dict[str, int] = {}
+    csv_dir = outdir / "csv"
 
-    series = series_rows(collection.series, errors)
-    counts["series_long"] = write_csv(outdir / "series_long.csv", SERIES_COLUMNS, series)
-    counts["series_wide"] = write_wide(outdir / "series_wide.csv", series)
+    with tempfile.TemporaryDirectory(dir=outdir, prefix=".staging_") as tmp_name:
+        stage = Path(tmp_name)
+        stage_csv = stage / "csv"
+        stage_csv.mkdir(parents=True, exist_ok=True)
 
-    for sector in sorted({r["sector"] for r in series}):
-        subset = [r for r in series if r["sector"] == sector]
-        counts[f"series_{slugify(sector, 40)}"] = write_wide(
-            csv_dir / f"{slugify(sector, 60)}.csv", subset
-        )
+        counts["series_long"] = write_csv(stage / "series_long.csv", SERIES_COLUMNS, series)
+        counts["series_wide"] = write_wide(stage / "series_wide.csv", series)
 
-    kpis = kpi_rows(collection.kpis, errors)
-    counts["kpis_long"] = write_csv(outdir / "kpis_long.csv", KPI_COLUMNS, kpis)
+        written_sectors: set[str] = set()
+        for sector in sorted({r["sector"] for r in series}):
+            subset = [r for r in series if r["sector"] == sector]
+            fname = f"{slugify(sector, 60)}.csv"
+            written_sectors.add(fname)
+            counts[f"series_{slugify(sector, 40)}"] = write_wide(
+                stage_csv / fname, subset
+            )
+
+        counts["kpis_long"] = write_csv(stage / "kpis_long.csv", KPI_COLUMNS, kpis)
+
+        # Publicacion atomica solo despues de generar todos los CSV sin error
+        csv_dir.mkdir(parents=True, exist_ok=True)
+        for name in ("series_long.csv", "series_wide.csv", "kpis_long.csv"):
+            (stage / name).replace(outdir / name)
+        for src in sorted(stage_csv.glob("*.csv")):
+            src.replace(csv_dir / src.name)
+
+        if prune_sectors:
+            for existing in sorted(csv_dir.glob("*.csv")):
+                if existing.name not in written_sectors:
+                    existing.unlink()
 
     return counts
 
@@ -583,12 +735,23 @@ def export_csvs(
 # ---------------------------------------------------------------------------
 
 
-def collect_files(outdir: Path) -> dict[str, int]:
+def collect_files(outdir: Path) -> tuple[dict[str, int], int]:
+    """Lista los archivos publicables (excluyendo raw/ efimero, temporales y manifest.json)."""
     files: dict[str, int] = {}
+    local_raw = 0
     for path in sorted(outdir.rglob("*")):
-        if path.is_file() and path.suffix != ".tmp":
-            files[str(path.relative_to(outdir))] = path.stat().st_size
-    return files
+        if not path.is_file() or path.suffix == ".tmp":
+            continue
+        rel = path.relative_to(outdir)
+        if any(part.startswith(".") for part in rel.parts):
+            continue
+        if rel.parts[0] == "raw":
+            local_raw += 1
+            continue
+        if rel.as_posix() == "manifest.json":
+            continue
+        files[rel.as_posix()] = path.stat().st_size
+    return files, local_raw
 
 
 def write_manifest(
@@ -602,6 +765,7 @@ def write_manifest(
 ) -> Path:
     metadata = collection.metadata or {}
     meses = metadata.get("meses") or []
+    published_files, local_raw_count = collect_files(outdir)
     manifest = {
         "generated_at": now_iso(),
         "started_at": started_at,
@@ -618,15 +782,17 @@ def write_manifest(
         "csv_rows": counts,
         "series_responses": len(collection.series),
         "kpi_responses": len(collection.kpis),
+        "warnings": collection.warnings,
         "errors": errors,
-        "files": collect_files(outdir),
+        "local_raw_files": local_raw_count,
+        "files": published_files,
     }
     path = outdir / "manifest.json"
     write_json(path, manifest)
     return path
 
 
-def print_summary(collection: Collection, counts: dict[str, int], manifest: Path) -> None:
+def print_summary(collection: Collection, counts: dict[str, int], manifest: Path | None) -> None:
     print()
     print("=" * 68)
     print("Resumen de la descarga")
@@ -638,9 +804,12 @@ def print_summary(collection: Collection, counts: dict[str, int], manifest: Path
     print()
     for key in sorted(counts):
         print(f"  {key:<22} {counts[key]} filas")
+    if collection.warnings:
+        print(f"\n  Avisos WAF/respaldo: {len(collection.warnings)}")
     if collection.errors:
-        print(f"\n  Errores/avisos: {len(collection.errors)} (ver manifest.json)")
-    print(f"\n  Manifiesto: {manifest}")
+        print(f"\n  Errores: {len(collection.errors)}")
+    if manifest is not None:
+        print(f"\n  Manifiesto: {manifest}")
     print("=" * 68)
 
 
@@ -710,6 +879,17 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         help="Token explicito (por defecto: variable BCB_API_TOKEN o index.php).",
     )
     parser.add_argument(
+        "--fail-on-error",
+        action="store_true",
+        default=True,
+        help="Aborta con codigo de salida distinto de cero y sin sobrescribir CSV si hay errores (activo por defecto).",
+    )
+    parser.add_argument(
+        "--allow-partial",
+        action="store_true",
+        help="Permite publicar CSV parciales aunque haya errores de API (desactiva --fail-on-error).",
+    )
+    parser.add_argument(
         "--quiet",
         action="store_true",
         help="Reduce la salida por consola.",
@@ -759,6 +939,7 @@ def print_plan(plan: list[dict[str, Any]]) -> None:
 
 def main(argv: list[str] | None = None) -> int:
     args = parse_args(argv)
+    fail_on_error = args.fail_on_error and not args.allow_partial
     started_at = now_iso()
     outdir = args.outdir.expanduser()
     outdir.mkdir(parents=True, exist_ok=True)
@@ -801,12 +982,39 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     log(f"Peticiones planificadas: {len(plan)}")
+    interrupted = False
     try:
         collect_live(client, plan, outdir, args, collection)
     except KeyboardInterrupt:
-        log("Interrumpido por el usuario; exportando lo descargado...")
+        interrupted = True
+        collection.errors.append("Ejecucion interrumpida por el usuario (KeyboardInterrupt).")
+        log("Interrumpido por el usuario.")
 
-    counts = export_csvs(collection, outdir, collection.errors)
+    series = series_rows(collection.series, collection.errors)
+    kpis = kpi_rows(collection.kpis, collection.errors)
+
+    planned_series = sum(1 for p in plan if p.get("action") == "series")
+    if planned_series > 0 and len(collection.series) == 0:
+        collection.errors.append("No se obtuvo ninguna respuesta de series del API.")
+    if planned_series > 0 and len(series) == 0:
+        collection.errors.append("El conjunto de filas de series resulto vacio.")
+
+    if fail_on_error and collection.errors:
+        log(
+            f"ERROR: {len(collection.errors)} error(es) durante la extraccion; "
+            "no se sobrescriben los CSV existentes (use --allow-partial para forzar)."
+        )
+        for err in collection.errors[:10]:
+            log(f"  - {err}")
+        print_summary(collection, {}, None)
+        return 130 if interrupted else 1
+
+    counts = export_csvs(
+        series,
+        kpis,
+        outdir,
+        prune_sectors=(sectores is None),
+    )
     manifest = write_manifest(
         outdir,
         client.api_url,

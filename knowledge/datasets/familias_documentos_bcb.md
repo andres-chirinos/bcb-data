@@ -34,10 +34,15 @@ x-odkn:
       es:
       - Catálogo documental BCB
       - Familias BCB
+  coverage:
+    temporal:
+      start: '2002-01-01'
+      end: '2026-11-17'
+      accrual_periodicity: P1M
   metadata:
   - standard: datapackage/2.0
     path: /datapackage.json
-    sha256: f53f5389eb60d644e7b2f25f358542703cfa500cd7830ff14d053ed7388295b3
+    sha256: fd4abf69e09d29f5653b619229339bf7b6f63bf5c1a14bc27f14500ce7059706
     format: json
     publisher:
       name: Banco Central de Bolivia (BCB)
@@ -50,15 +55,25 @@ x-odkn:
     format: json
   distributions:
   - path: /data/familias_catalogo.csv
-    sha256: cab341b6d09499cb825a87849d3a7693e9d94e538d305de9e0dcb40bea987b19
+    sha256: a21ee6922f0d8d9ddce69c96d48eb9b18a94770e9102f6a466516ec5fb0860bc
     format: csv
     media_type: text/csv
     byte_size: 289038
   - path: /data/familias_resumen.json
-    sha256: d5995f25665ce58f61e0f5cd7d8df84ce1fdd9653848705568374f42b1af8ca5
+    sha256: 4b6c41e2f630f1be6c89a700f327e5e644ca608a463c84902b67bd3355acb0dd
     format: json
     media_type: application/json
-    byte_size: 1353
+    byte_size: 1384
+  - path: /data/familias/catalogo_series.csv
+    sha256: c4a42ade025a5575a3ae688b0b60994da334db13f089bb2feea0bef06eae6d8d
+    format: csv
+    media_type: text/csv
+    byte_size: 5022642
+  - path: /data/familias/resumen_familias_datos.json
+    sha256: 20ea9dd3affe0f5eed3ea370a339b5907202fdfd42655bf74d290c0916c55340
+    format: json
+    media_type: application/json
+    byte_size: 5613
   lineage:
   - relation: prov:wasGeneratedBy
     path: /pipeline/bcb_families.md
@@ -100,7 +115,8 @@ El catálogo es la entrada de dos pipelines:
 * [bcb_families.py](../pipeline/bcb_families.md) asigna familia y decide qué
   archivos son procesables.
 * [bcb_tidy_families.py](../pipeline/bcb_tidy_families.md) extrae las hojas a
-  un panel tidy por familia.
+  un panel tidy por familia (`datos.csv` en 29 familias y `datos.parquet` en las
+  3 de mayor volumen).
 
 ## Cobertura
 
@@ -111,7 +127,10 @@ El catálogo es la entrada de dos pipelines:
 | Procesables | 1.266 |
 | Formularios o plantillas excluidos | 7 |
 | ODS duplicados de XLSX | 71 |
+| Calendario editorial sin datos (`calendario_publicaciones`) | 1 |
 | Familias tabulares | 32 |
+
+*(Verificación: `1.266 + 7 + 71 + 1 = 1.345` archivos del manifiesto.)*
 
 | Grupo | Procesables |
 | :--- | ---: |
@@ -127,14 +146,20 @@ El catálogo es la entrada de dos pipelines:
 
 ## Data Dictionary & Semantic Anchors
 
-`familias_catalogo.csv` contiene una fila por archivo del manifiesto. Las
-columnas principales son `familia`, `procesar`, `es_formulario`, `motivo`,
-`archivo`, `relpath`, `extension`, `publicacion`, `requiere_conversion`,
-`duplicado`, `sha256` y `status_descarga`.
+* `familias_catalogo.csv` contiene una fila por archivo del manifiesto (`familia`,
+  `procesar`, `es_formulario`, `motivo`, `archivo`, `relpath`, `extension`,
+  `size_bytes`, `publicacion`, `requiere_conversion`, `duplicado`, `sha256` y
+  `status_descarga`).
+* `familias_resumen.json` resume los totales (incluyendo `calendarios_excluidos`)
+  y el conteo por familia.
+* `data/familias/catalogo_series.csv` consolida el índice de las **26.639 series**
+  extraídas (cobertura `primera_fecha`/`ultima_fecha`, `n_observaciones`,
+  `unidad`).
+* `data/familias/resumen_familias_datos.json` agrega por familia los conteos de
+  archivos, hojas extraídas (`hojas_ok`), filas (`1.564.523`) y series.
 
-`familias_resumen.json` resume los totales y el conteo por familia. Consulte el
-[dataset de Estadísticas Semanales](estadisticas_semanales_bcb.md) para las
-series del panel principal.
+Consulte el [dataset de Estadísticas Semanales](estadisticas_semanales_bcb.md)
+para las series del panel principal.
 
 ## Operational Interaction & Example Queries
 
@@ -155,14 +180,32 @@ ORDER BY publicacion;
 
 ## Method, Scope & Biases
 
+* **Cadencia de actualización:** el descubrimiento incremental y la
+  reclasificación del catálogo (`02_documentos` + `03_familias`) se programan de
+  forma **mensual** (día 5 de cada mes, `07:00 UTC` / `03:00 BOT`, vía
+  `.github/workflows/update-bcb-documents-monthly.yml`). La normalización tidy de
+  hojas Excel/ODS (`04_tidy/bcb_tidy_families.py`), que requiere `unpivotr` y
+  LibreOffice (`soffice`), permanece como corrida manual por lote; la fotografía
+  extraída actual corresponde al corte de noviembre de 2026 (`2026-11-16`/`17`).
 * **Clasificación por ruta y nombre:** no inspecciona el contenido de cada
   archivo; un nombre atípico puede terminar en `otros_webdocs`.
 * **Una familia por archivo:** un libro con varias tablas heterogéneas se
   asigna a la familia dominante de su ruta.
 * **Duplicados por nombre base:** un ODS se excluye cuando existe un XLSX
   equivalente en el mismo directorio.
-* **Calendario editorial:** se cataloga pero no se procesa por no contener
-  datos.
+* **Calendario editorial:** se cataloga (`calendario_publicaciones`) pero no se
+  procesa por no contener datos.
+* **Artefactos de fechas fuera de rango (`709` series):** en el snapshot tidy
+  actual, **709 de las 26.639 series** (`1.209` celdas de `primera_fecha`/
+  `ultima_fecha`) registran fechas fuera de `[1950-01-01, 2026-12-31]`
+  (`1900-01-01` hasta `2096-01-01`). Mientras que 7 series en
+  `sector_externo_deuda_externa` (`2026-07-01..2028-07-01`) corresponden a
+  proyecciones legítimas de vencimientos de deuda externa, el resto —concentrado
+  en `sector_monetario_creditos_depositos_osd` (355), `boletin_estadistico`
+  (172), `memoria_anual` (93) y `sector_monetario_balances_consolidados` (63)—
+  proviene de números seriales de Excel o encabezados numéricos interpretados
+  como fechas. Filtre explícitamente el rango de fechas al consumir estas
+  familias (ver [regla de extracción documental](../rules/extraccion_documental_familias.md)).
 * **Extracción posterior:** la calidad final depende de la detección de layout
   de cada hoja; revise `archivos.csv` y `series.csv` de la familia antes de
   usar los datos.

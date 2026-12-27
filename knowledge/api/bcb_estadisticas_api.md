@@ -22,12 +22,12 @@ sources:
   resource: https://www.bcb.gob.bo/bcb_estadisticas/index.php
   title: Panel de Estadísticas Semanales del BCB
   author: org:bcb-bolivia
-  last_modified: '2026-11-06T00:00:00Z'
+  last_modified: '2026-12-18T00:00:00Z'
 - id: api-bcb
   resource: https://www.bcb.gob.bo/bcb_estadisticas/api.php?v=4.0.5
   title: API JSON de Estadísticas Semanales (v=4.0.5)
   author: org:bcb-bolivia
-  last_modified: '2026-11-06T00:00:00Z'
+  last_modified: '2026-12-18T00:00:00Z'
 x-odkn:
   labels:
     pref_label:
@@ -36,7 +36,7 @@ x-odkn:
   contracts:
   - standard: openapi/3.1.0
     path: /api/bcb_estadisticas_api.openapi.yaml
-    sha256: 67c978dc0d265d2240bcddddcdf2bd1487dc8f14cc40e9817e006e6cdace59e8
+    sha256: ae1ce3aee6a2a973f4d8197da107c4f18708bb51defc61e98849f79dd029502d
     format: yaml
   relations:
   - predicate: skos:related
@@ -113,14 +113,14 @@ Respuesta (abreviada):
       "Reservas bancarias": ["MN", "ME", "MVDOL", "UFV", "Total"]
     }
   },
-  "actualizado": "6/11/2026",
-  "conteos": {"temas": 10, "series": 144}
+  "actualizado": "18/12/2026",
+  "conteos": {"temas": 10, "series": 164}
 }
 ```
 
 ### `series`
 
-Descarga una o más variables de un sector para una denominación y rango.
+Descarga una o más variables de un sector para una denominación y rango (las fechas se envían en formato `d/m/aaaa`, sin ceros a la izquierda).
 
 ```json
 {
@@ -129,7 +129,7 @@ Descarga una o más variables de un sector para una denominación y rango.
   "variables": ["Base Monetaria"],
   "moneda": "Total",
   "desde": "31/12/1987",
-  "hasta": "6/11/2026"
+  "hasta": "18/12/2026"
 }
 ```
 
@@ -172,9 +172,9 @@ Respuesta (abreviada):
 ```json
 {
   "ok": true,
-  "fecha": "6/11/2026",
+  "fecha": "18/12/2026",
   "items": [
-    {"variable": "Base Monetaria", "valor": 153156.92, "fecha": "6/11/2026", "anterior": 150581.90}
+    {"variable": "Base Monetaria", "valor": 153156.92, "fecha": "18/12/2026", "anterior": 150581.90}
   ]
 }
 ```
@@ -186,7 +186,10 @@ Respuesta (abreviada):
 | `invalid_token` | Token vencido o cookie ausente | Volver a cargar `index.php` y renovar ambos. |
 | `La combinación de variables no está permitida.` | Variables de grupos distintos o más de 5 | Pedir una variable por vez. |
 | `Debe solicitar entre una y cinco variables.` | Lista vacía o demasiado grande | Ajustar el lote. |
-| HTTP 429/5xx | Límite o fallo transitorio | Backoff exponencial y reintentos. |
+| HTTP 403 HTML (WAF) | Falso positivo del WAF del BCB ante cadenas con patrón `(AAAA=100)` como `(2016=100)` | `bcb_scraper.py` recupera automáticamente los puntos oficiales vía `datos-banco-central-anual.js` + `action=resumen` y registra el aviso en `manifest.json`. |
+| HTTP 429/5xx | Límite temporal de consultas o fallo transitorio | Backoff exponencial (con espera extendida en 429) y reintentos. |
 
-El scraper usa `--delay 0.35` por defecto, reintenta con backoff y renueva la
-sesión automáticamente ante `invalid_token`.
+El scraper usa `--delay 0.35` por defecto, reintenta con backoff, falla con
+código de salida distinto de cero ante errores sin sobrescribir los CSV previos
+(`--fail-on-error` activo por defecto) y renueva la sesión automáticamente ante
+`invalid_token`.

@@ -60,13 +60,13 @@ Definiciones semánticas Contract-First DRY enlazadas a las columnas de los cont
 | `kpis_long` | `anterior` | `number` | — | — |
 | `kpis_long` | `corte` | `string` | — | — |
 | `kpis_long` | `delta` | `number` | — | — |
-| `kpis_long` | `fecha` | `string (%d/%m/%Y)` | — | — |
+| `kpis_long` | `fecha` | `string` | — | — |
 | `kpis_long` | `fecha_iso` | `date` | — | — |
 | `kpis_long` | `sector` | `string` | — | — |
 | `kpis_long` | `valor` | `number` | — | — |
 | `kpis_long` | `variable` | `string` | — | — |
 | `kpis_long` | `variacion` | `string` | — | — |
-| `series_long` | `fecha` | `string (%d/%m/%Y)` | — | — |
+| `series_long` | `fecha` | `string` | — | — |
 | `series_long` | `fecha_iso` | `date` | [fecha_iso.md](fecha_iso.md) | — |
 | `series_long` | `moneda` | `string` | [moneda.md](moneda.md) | `dct:conformsTo` -> `/classifications/denominaciones_monetarias.md` |
 | `series_long` | `sector` | `string` | [sector.md](sector.md) | — |

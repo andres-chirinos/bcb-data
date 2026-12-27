@@ -1,3 +1,4 @@
 pandas>=2.0
-# datamesh-sdk: pip install -e /home/andreschirinos/Proyectos/datamesh-sdk/bindings/python
-# (o exporta DATAMESH_SDK con la ruta a bindings/python)
+pyarrow>=15.0
+datamesh>=0.1
+# Opcionalmente, para usar un clon local del SDK exporte DATAMESH_SDK=/ruta/a/datamesh-sdk/bindings/python

@@ -31,9 +31,11 @@ import pandas as pd
 
 KNOWLEDGE = Path(__file__).resolve().parents[3]
 SCRIPTS = Path(__file__).resolve().parents[1]
-_SDK = Path(os.environ.get("DATAMESH_SDK", "/home/andreschirinos/Proyectos/datamesh-sdk/bindings/python"))
-if _SDK.exists():
-    sys.path.insert(0, str(_SDK))
+_SDK_ENV = os.environ.get("DATAMESH_SDK", "").strip()
+if _SDK_ENV:
+    _SDK = Path(_SDK_ENV)
+    if _SDK.exists():
+        sys.path.insert(0, str(_SDK))
 
 PREFIX = "familia_"
 STEPS = [
@@ -57,7 +59,14 @@ def read_csv(path: Path) -> list[dict[str, str]]:
         return list(csv.DictReader(fh))
 
 
-def build_resource(fam_dir: Path, manifest: dict[str, dict], archive: dict[str, str], pkg_root: Path) -> dict:
+def build_resource(
+    fam_dir: Path,
+    manifest: dict[str, dict],
+    archive: dict[str, str],
+    pkg_root: Path,
+    *,
+    allow_original_fallback: bool = False,
+) -> dict:
     parquet = fam_dir / "datos.parquet"
     datos = parquet if parquet.exists() else fam_dir / "datos.csv"
     is_parquet = datos.suffix == ".parquet"
@@ -72,7 +81,17 @@ def build_resource(fam_dir: Path, manifest: dict[str, dict], archive: dict[str, 
         original = row.get("url", "")
         archive_url = archive.get(original, "")
         if not archive_url:
-            raise ValueError(f"Sin puntero en archivo.csv para: {relpath} ({original})")
+            if allow_original_fallback and original:
+                print(
+                    f"[aviso] Sin puntero en archivo.csv para {relpath}; usando URL original: {original}",
+                    file=sys.stderr,
+                )
+                archive_url = original
+            else:
+                raise ValueError(
+                    f"Sin puntero en archivo.csv para: {relpath} ({original}). "
+                    "Use --allow-original-fallback para usar la URL original."
+                )
         sources.append({
             "name": relpath,
             "url": archive_url,
@@ -110,6 +129,11 @@ def main() -> int:
     ap.add_argument("--docs", type=Path, default=KNOWLEDGE / "data" / "documentos")
     ap.add_argument("--familias", type=Path, default=KNOWLEDGE / "data" / "familias")
     ap.add_argument("--mermaid", type=Path, default=None, help="Escribe el grafo en Mermaid")
+    ap.add_argument(
+        "--allow-original-fallback",
+        action="store_true",
+        help="Si falta respaldo en archivo.csv, usa la URL original del BCB con aviso en stderr.",
+    )
     args = ap.parse_args()
 
     manifest = {r["relpath"]: r for r in read_csv(args.docs / "manifiesto.csv")}
@@ -118,9 +142,18 @@ def main() -> int:
     root = args.package.parent
 
     fam_dirs = sorted({p.parent for p in (*args.familias.glob("*/datos.parquet"), *args.familias.glob("*/datos.csv"))})
-    resources = [build_resource(d, manifest, archive, root) for d in fam_dirs]
+    resources = [
+        build_resource(
+            d,
+            manifest,
+            archive,
+            root,
+            allow_original_fallback=args.allow_original_fallback,
+        )
+        for d in fam_dirs
+    ]
     pkg["resources"] = [r for r in pkg["resources"] if not r["name"].startswith(PREFIX)] + resources
-    args.package.write_text(json.dumps(pkg, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    args.package.write_text(json.dumps(pkg, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
 
     archived = sum(
         1
@@ -140,7 +173,7 @@ def main() -> int:
     if missing:
         print("sin origen aguas arriba:", ", ".join(missing))
     if args.mermaid:
-        args.mermaid.write_text(graph.to_mermaid(), encoding="utf-8")
+        args.mermaid.write_text(graph.to_mermaid(), encoding="utf-8", newline="\n")
     return 1 if missing else 0
 
 

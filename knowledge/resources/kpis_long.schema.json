@@ -30,8 +30,7 @@
     {
       "name": "fecha",
       "type": "string",
-      "format": "%d/%m/%Y",
-      "description": "Fecha del último dato reportado en formato dd/mm/aaaa.",
+      "description": "Fecha del último dato reportado en formato textual d/m/aaaa (sin ceros a la izquierda, p. ej. 18/12/2026).",
       "constraints": {
         "required": true
       }

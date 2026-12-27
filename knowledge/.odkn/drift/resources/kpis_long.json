@@ -1,19 +1,19 @@
 {
-  "checked_at": "2026-12-27T02:46:47Z",
+  "checked_at": "2026-12-27T03:49:16Z",
   "concept_id": "resources/kpis_long",
   "distributions": [
     {
       "observed_profile": {
-        "byte_size": 59980,
+        "byte_size": 64955,
         "observed_temporal": {
-          "end": "2026-11-06",
+          "end": "2026-12-18",
           "start": "2026-04-30"
         },
-        "profiled_at": "2026-12-27T02:46:47Z",
-        "row_count": 430
+        "profiled_at": "2026-12-27T03:49:16Z",
+        "row_count": 460
       },
       "target_ref": "data/kpis_long.csv",
-      "target_sha256": "651dd2ab6d20aab5699b77091fb39bfa06c58730943f2db4a6d4210cb2ea1224"
+      "target_sha256": "435491044be8407fcc6ce991dd1ea6ab8378c6ffdfe9f9ad1ee75b8470af3a18"
     }
   ],
   "evidence_class": "observed_attestation",

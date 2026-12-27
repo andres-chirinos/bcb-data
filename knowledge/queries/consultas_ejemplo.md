@@ -21,12 +21,12 @@ sources:
   resource: https://www.bcb.gob.bo/bcb_estadisticas/index.php
   title: Panel de Estadísticas Semanales del BCB
   author: org:bcb-bolivia
-  last_modified: '2026-11-06T00:00:00Z'
+  last_modified: '2026-12-18T00:00:00Z'
 - id: api-bcb
   resource: https://www.bcb.gob.bo/bcb_estadisticas/api.php?v=4.0.5
   title: API JSON de Estadísticas Semanales (v=4.0.5)
   author: org:bcb-bolivia
-  last_modified: '2026-11-06T00:00:00Z'
+  last_modified: '2026-12-18T00:00:00Z'
 x-odkn:
   relations:
   - predicate: skos:related
@@ -57,9 +57,18 @@ QUALIFY row_number() OVER (
 ORDER BY variable, moneda;
 
 -- 3. Evolución anual de la Base Monetaria (Total)
+-- Deduplica a cierre de mes antes de promediar para no sobreponderar
+-- los cortes semanales o diarios de la ventana móvil reciente.
+WITH cierres_mensuales AS (
+  SELECT fecha_iso, valor
+  FROM read_csv_auto('data/series_long.csv')
+  WHERE variable = 'Base Monetaria' AND moneda = 'Total'
+  QUALIFY row_number() OVER (
+    PARTITION BY date_trunc('month', fecha_iso) ORDER BY fecha_iso DESC
+  ) = 1
+)
 SELECT date_trunc('year', fecha_iso) AS anio, avg(valor) AS promedio
-FROM read_csv_auto('data/series_long.csv')
-WHERE variable = 'Base Monetaria' AND moneda = 'Total'
+FROM cierres_mensuales
 GROUP BY 1 ORDER BY 1;
 
 -- 4. KPI diarios más recientes
@@ -68,12 +77,12 @@ FROM read_csv_auto('data/kpis_long.csv')
 WHERE corte = 'diario'
 ORDER BY sector, variable;
 
--- 5. Exportar una serie a CSV
+-- 5. Exportar Reservas Internacionales Netas (RIN) a CSV
 COPY (
   SELECT fecha_iso, valor
   FROM read_csv_auto('data/series_long.csv')
   WHERE sector = 'Sector Externo'
-    AND variable = 'Reservas Internacionales Brutas'
+    AND variable = 'Reservas Internacionales Netas'
     AND moneda = 'Total'
   ORDER BY fecha_iso
 ) TO 'rin.csv' (HEADER, DELIMITER ',');
@@ -89,7 +98,7 @@ ancho = pd.read_csv("data/series_wide.csv", parse_dates=["fecha_iso"])
 
 # Serie mensual de inflación
 inflacion = largo.query(
-    "sector == 'Precios y tasas de intéres' and moneda == 'Total'"
+    "sector == 'Precios y tasas de interés' and moneda == 'Total'"
 )
 print(inflacion.groupby("variable")["valor"].describe())
 

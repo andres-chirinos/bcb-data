@@ -34,14 +34,15 @@ x-odkn:
 
 # Fecha Normalizada ISO (`fecha_iso`)
 
-Representa la fecha de corte de cada observación en [series_long.csv](../resources/series_long.md) normalizada a formato `YYYY-MM-DD` a partir de la cadena original `fecha` (`dd/mm/aaaa`) entregada por el API del BCB.[^contrato-dp]
+Representa la fecha de corte de cada observación en [series_long.csv](../resources/series_long.md) normalizada a formato `YYYY-MM-DD` a partir de la cadena original `fecha` (`d/m/aaaa`, sin ceros a la izquierda) entregada por el API del BCB.[^contrato-dp]
 
 El tipo físico reside exclusivamente en los contratos de Plano 0 (`/datapackage.json` y `/resources/series_long.schema.json`).
 
 ## Advertencias longitudinales
 
-* La cobertura es irregular entre series: de las 144 series del panel, no todas cubren los 469 períodos entre `1987-12-31` y `2026-11-06`, y las filas con valor nulo se omiten.[^limitaciones-bcb]
+* **Grano temporal mixto y ventana móvil:** las fechas combinan cierres **anuales** (`1987–1988`), cierres **mensuales** (`1989` en adelante) y una **ventana móvil semanal/diaria** en el tramo más reciente que el BCB colapsa a cierre de mes al concluir cada mes. Antes de calcular promedios anuales, deduplica a la última observación de cada mes (`date_trunc('month', fecha_iso)`).[^limitaciones-bcb]
+* **Cobertura desigual:** no todas las series cubren todos los cortes temporales disponibles desde `1987-12-31`, y las filas con valor nulo se omiten.[^limitaciones-bcb]
 * Utilice siempre `fecha_iso` (en lugar de `fecha`) para ordenar, unir o calcular ventanas temporales.[^limitaciones-bcb]
 
 [^contrato-dp]: Esquema físico del recurso `series_long` en `datapackage.json`.
-[^limitaciones-bcb]: Cobertura irregular y nulos implícitos en [references/limitaciones.md](../references/limitaciones.md).
+[^limitaciones-bcb]: Cobertura irregular, grano mixto y nulos implícitos en [references/limitaciones.md](../references/limitaciones.md).

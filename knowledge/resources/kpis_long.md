@@ -21,12 +21,12 @@ sources:
   resource: https://www.bcb.gob.bo/bcb_estadisticas/index.php
   title: Panel de Estadísticas Semanales del BCB
   author: org:bcb-bolivia
-  last_modified: '2026-11-06T00:00:00Z'
+  last_modified: '2026-12-18T00:00:00Z'
 - id: api-bcb
   resource: https://www.bcb.gob.bo/bcb_estadisticas/api.php?v=4.0.5
   title: API JSON de Estadísticas Semanales (v=4.0.5)
   author: org:bcb-bolivia
-  last_modified: '2026-11-06T00:00:00Z'
+  last_modified: '2026-12-18T00:00:00Z'
 x-odkn:
   labels:
     pref_label:
@@ -35,7 +35,7 @@ x-odkn:
   metadata:
   - standard: datapackage/2.0
     path: /datapackage.json
-    sha256: f53f5389eb60d644e7b2f25f358542703cfa500cd7830ff14d053ed7388295b3
+    sha256: fd4abf69e09d29f5653b619229339bf7b6f63bf5c1a14bc27f14500ce7059706
     format: json
     publisher:
       name: Banco Central de Bolivia (BCB)
@@ -44,14 +44,14 @@ x-odkn:
   contracts:
   - standard: tableschema/2.0
     path: /resources/kpis_long.schema.json
-    sha256: b9ccdc44de16ebd1cfc4f8739fc14eb5e774990bb8251c63c18ed74bdda47647
+    sha256: 80f976166fa517dce7083f8920797ef96c192340232ff22cf3b56d97968c6036
     format: json
   distributions:
   - path: /data/kpis_long.csv
-    sha256: 651dd2ab6d20aab5699b77091fb39bfa06c58730943f2db4a6d4210cb2ea1224
+    sha256: 435491044be8407fcc6ce991dd1ea6ab8378c6ffdfe9f9ad1ee75b8470af3a18
     format: csv
     media_type: text/csv
-    byte_size: 59980
+    byte_size: 64955
   lineage:
   - relation: prov:wasDerivedFrom
     path: /datasets/estadisticas_semanales_bcb.md
@@ -74,10 +74,10 @@ x-odkn:
 Indicadores de coyuntura calculados por el BCB para cada sector. Una fila por
 combinación de sector, corte, variación, variable y fecha.
 
-* Filas: **430**
+* Filas: **460**
 * Columnas: **9**
-* Tamaño: **59.980 bytes**
-* SHA-256: `sha256:651dd2ab6d20aab5699b77091fb39bfa06c58730943f2db4a6d4210cb2ea1224`
+* Tamaño: **64.955 bytes**
+* SHA-256: `sha256:435491044be8407fcc6ce991dd1ea6ab8378c6ffdfe9f9ad1ee75b8470af3a18`
 
 ## Data Dictionary & Semantic Anchors
 
@@ -86,15 +86,20 @@ combinación de sector, corte, variación, variable y fecha.
 | `sector` | string | Sector del KPI. |
 | `corte` | string | `mensual`, `semanal` o `diario`. |
 | `variacion` | string | `mensual`, `interanual` o `acumulada`. |
-| `fecha` | string | Fecha del indicador (`dd/mm/aaaa`). |
-| `fecha_iso` | string | Fecha ISO 8601. |
+| `fecha` | string | Fecha del indicador en formato `d/m/aaaa` (sin ceros a la izquierda). |
+| `fecha_iso` | date | Fecha normalizada ISO 8601 (`aaaa-mm-dd`). |
 | `variable` | string | Variable del indicador. |
 | `valor` | number | Valor actual. |
-| `anterior` | number | Valor de referencia informado por el API. |
-| `delta` | number | `valor - anterior` calculado por el scraper. |
+| `anterior` | number | Valor de referencia informado por el API (puede quedar vacío si no existe base comparable). |
+| `delta` | number | `valor - anterior` calculado por el scraper (vacío si falta `anterior`). |
 
 > `anterior` depende del corte y de la variación; no lo interprete como una
-> fecha fija. Para series históricas use `series_long.csv`.
+> fecha fija. Además, la columna `fecha` varía entre sectores (por ejemplo, el
+> sector histórico discontinuado *Tipos de cambio y valor referencial del dólar
+> estadounidense* permanece congelado en mayo de 2026) y las variaciones
+> `interanual` presentan `anterior` y `delta` vacíos para series con menos de
+> 12 meses de historia (como *Tipo de Cambio Oficial*, iniciada el `2026-06-30`).
+> Para series históricas use `series_long.csv`.
 
 ## Operational Interaction & Example Queries
 

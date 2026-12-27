@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-27T02:46:47Z",
+  "checked_at": "2026-12-27T03:49:16Z",
   "concept_id": "sectors/tipos_de_cambio_y_valor_referencial_del_dolar_estadounidense",
   "distributions": [
     {
@@ -9,7 +9,7 @@
           "end": "2026-05-31",
           "start": "1987-12-31"
         },
-        "profiled_at": "2026-12-27T02:46:47Z",
+        "profiled_at": "2026-12-27T03:49:16Z",
         "row_count": 451
       },
       "target_ref": "data/sectores/tipos_de_cambio_y_valor_referencial_del_dolar_estadounidense.csv",

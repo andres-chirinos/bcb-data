@@ -1,45 +1,45 @@
 {
-  "checked_at": "2026-12-27T02:46:47Z",
+  "checked_at": "2026-12-27T03:49:16Z",
   "concept_id": "datasets/estadisticas_semanales_bcb",
   "distributions": [
     {
       "observed_profile": {
-        "byte_size": 4812742,
+        "byte_size": 4928675,
         "observed_temporal": {
-          "end": "2026-11-06",
+          "end": "2026-12-18",
           "start": "1987-12-31"
         },
-        "profiled_at": "2026-12-27T02:46:47Z",
-        "row_count": 53938
+        "profiled_at": "2026-12-27T03:49:16Z",
+        "row_count": 54660
       },
       "target_ref": "data/series_long.csv",
-      "target_sha256": "7c2118a222cc8979ace9c566608303c84ea80593d739f2779c1213bba630c39d"
+      "target_sha256": "19e5fb845a288f648f48c62a39f30ac1421d8bf681ed509819f7e2f75bace201"
     },
     {
       "observed_profile": {
-        "byte_size": 881721,
+        "byte_size": 881233,
         "observed_temporal": {
-          "end": "2026-11-06",
+          "end": "2026-12-18",
           "start": "1987-12-31"
         },
-        "profiled_at": "2026-12-27T02:46:47Z",
-        "row_count": 469
+        "profiled_at": "2026-12-27T03:49:16Z",
+        "row_count": 458
       },
       "target_ref": "data/series_wide.csv",
-      "target_sha256": "e5a81a234436784f432c6a0c58ec15d3b0bf6f7e7310620e7120b7b770988888"
+      "target_sha256": "d33684f68966e8a30d2ae00dd887f0900b754e5c19b07af42e995ef6cd41c30f"
     },
     {
       "observed_profile": {
-        "byte_size": 59980,
+        "byte_size": 64955,
         "observed_temporal": {
-          "end": "2026-11-06",
+          "end": "2026-12-18",
           "start": "2026-04-30"
         },
-        "profiled_at": "2026-12-27T02:46:47Z",
-        "row_count": 430
+        "profiled_at": "2026-12-27T03:49:16Z",
+        "row_count": 460
       },
       "target_ref": "data/kpis_long.csv",
-      "target_sha256": "651dd2ab6d20aab5699b77091fb39bfa06c58730943f2db4a6d4210cb2ea1224"
+      "target_sha256": "435491044be8407fcc6ce991dd1ea6ab8378c6ffdfe9f9ad1ee75b8470af3a18"
     }
   ],
   "evidence_class": "observed_attestation",

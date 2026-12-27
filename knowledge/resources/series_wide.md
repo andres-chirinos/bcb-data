@@ -21,12 +21,12 @@ sources:
   resource: https://www.bcb.gob.bo/bcb_estadisticas/index.php
   title: Panel de Estadísticas Semanales del BCB
   author: org:bcb-bolivia
-  last_modified: '2026-11-06T00:00:00Z'
+  last_modified: '2026-12-18T00:00:00Z'
 - id: api-bcb
   resource: https://www.bcb.gob.bo/bcb_estadisticas/api.php?v=4.0.5
   title: API JSON de Estadísticas Semanales (v=4.0.5)
   author: org:bcb-bolivia
-  last_modified: '2026-11-06T00:00:00Z'
+  last_modified: '2026-12-18T00:00:00Z'
 x-odkn:
   labels:
     pref_label:
@@ -35,7 +35,7 @@ x-odkn:
   metadata:
   - standard: datapackage/2.0
     path: /datapackage.json
-    sha256: f53f5389eb60d644e7b2f25f358542703cfa500cd7830ff14d053ed7388295b3
+    sha256: fd4abf69e09d29f5653b619229339bf7b6f63bf5c1a14bc27f14500ce7059706
     format: json
     publisher:
       name: Banco Central de Bolivia (BCB)
@@ -43,10 +43,10 @@ x-odkn:
     license: NOASSERTION
   distributions:
   - path: /data/series_wide.csv
-    sha256: e5a81a234436784f432c6a0c58ec15d3b0bf6f7e7310620e7120b7b770988888
+    sha256: d33684f68966e8a30d2ae00dd887f0900b754e5c19b07af42e995ef6cd41c30f
     format: csv
     media_type: text/csv
-    byte_size: 881721
+    byte_size: 881233
   lineage:
   - relation: prov:wasDerivedFrom
     path: /resources/series_long.md
@@ -69,17 +69,17 @@ x-odkn:
 Matriz ancha con una fila por fecha y una columna por serie. Los nombres de
 columna siguen el patrón `Sector | Variable [Moneda]`.
 
-* Filas: **469**
-* Columnas: **146** (2 de fecha + 144 series)
-* Tamaño: **881.721 bytes**
-* SHA-256: `sha256:e5a81a234436784f432c6a0c58ec15d3b0bf6f7e7310620e7120b7b770988888`
+* Filas: **458**
+* Columnas: **166** (2 de fecha + 164 series)
+* Tamaño: **881.233 bytes**
+* SHA-256: `sha256:d33684f68966e8a30d2ae00dd887f0900b754e5c19b07af42e995ef6cd41c30f`
 
 ## Data Dictionary & Semantic Anchors
 
 | Columna | Tipo | Descripción |
 | :--- | :--- | :--- |
-| `fecha` | string | Fecha original `dd/mm/aaaa`. |
-| `fecha_iso` | string | Fecha ISO 8601. |
+| `fecha` | string | Fecha original en formato `d/m/aaaa` (sin ceros a la izquierda). |
+| `fecha_iso` | date | Fecha normalizada ISO 8601 (`aaaa-mm-dd`). |
 | `Sector \| Variable [Moneda]` | number | Valor de la serie; celda vacía si no hay dato. |
 
 ## Operational Interaction & Example Queries
