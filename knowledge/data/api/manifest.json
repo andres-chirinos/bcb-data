@@ -37,17 +37,17 @@
   "kpi_responses": 50,
   "errors": [],
   "files": {
-    "csv/agregados_monetarios.csv": 127806,
-    "csv/banca_central.csv": 178384,
-    "csv/encaje_legal.csv": 73573,
-    "csv/operaciones_con_titulos_publicos_y_financiamiento_del_bcb.csv": 56903,
-    "csv/precios_y_tasas_de_interes.csv": 85800,
-    "csv/sector_externo.csv": 107721,
-    "csv/sector_financiero.csv": 290077,
-    "csv/tipo_de_cambio_oficial.csv": 558,
-    "csv/tipos_de_cambio_y_valor_referencial_del_dolar_estadounidense.csv": 16697,
-    "csv/unidad_de_fomento_de_vivienda.csv": 11910,
-    "kpis_long.csv": 60414,
+    "csv/agregados_monetarios.csv": 127333,
+    "csv/banca_central.csv": 177911,
+    "csv/encaje_legal.csv": 73228,
+    "csv/operaciones_con_titulos_publicos_y_financiamiento_del_bcb.csv": 56548,
+    "csv/precios_y_tasas_de_interes.csv": 85327,
+    "csv/sector_externo.csv": 107248,
+    "csv/sector_financiero.csv": 289604,
+    "csv/tipo_de_cambio_oficial.csv": 536,
+    "csv/tipos_de_cambio_y_valor_referencial_del_dolar_estadounidense.csv": 16242,
+    "csv/unidad_de_fomento_de_vivienda.csv": 11594,
+    "kpis_long.csv": 59980,
     "manifest.json": 18830,
     "raw/kpis/kpis_agregados_monetarios_diario_acumulada_753ff46871.json": 1175,
     "raw/kpis/kpis_agregados_monetarios_mensual_acumulada_fce0797a61.json": 1183,
@@ -245,7 +245,7 @@
     "raw/series/series_tipos_de_cambio_y_valor_referencial_del_dolar_total_ecec2a8e84.json": 16994,
     "raw/series/series_unidad_de_fomento_de_vivienda_total_9fe1384047.json": 17885,
     "raw/series/series_unidad_de_fomento_de_vivienda_total_cfd79ebdd0.json": 17883,
-    "series_long.csv": 4866684,
-    "series_wide.csv": 882194
+    "series_long.csv": 4812742,
+    "series_wide.csv": 881721
   }
 }
