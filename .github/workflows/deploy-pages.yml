@@ -9,7 +9,9 @@ on:
       - 'knowledge/**'
       - '.github/workflows/deploy-pages.yml'
   workflow_run:
-    workflows: ['Update BCB Weekly']
+    workflows:
+      - 'Update BCB Weekly'
+      - 'Update BCB Documents Monthly'
     types: [completed]
     branches:
       - main
@@ -31,6 +33,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          ref: main
 
       - name: Setup Node.js 22
         uses: actions/setup-node@v4
@@ -47,12 +51,13 @@ jobs:
         id: pages
         uses: actions/configure-pages@v5
 
-      - name: Build Astro + Observable JS explorer
+      - name: Build Astro + Observable JS explorer (HTTPS canonical origin)
         working-directory: dashboard
         env:
-          SITE_URL: ${{ steps.pages.outputs.origin }}
+          RAW_ORIGIN: ${{ steps.pages.outputs.origin }}
           BASE_PATH: /${{ github.event.repository.name }}/
-        run: npm run build
+        run: |
+          SITE_URL="${RAW_ORIGIN/http:\/\//https:\/\/}" npm run build
 
       - name: Publish ODKN bundle alongside site
         run: cp -R knowledge dashboard/dist/knowledge
