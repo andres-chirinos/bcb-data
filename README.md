@@ -1,44 +1,87 @@
-# bcb-data — Banco Central de Bolivia (Bundle ODKN v0.4 / OKF v0.3)
+# bcb-data — Banco Central de Bolivia (Paquete ODKN v0.4 + Explorador Editorial)
 
-Repositorio de datos estadísticos y familias documentales del **Banco Central de Bolivia (BCB)** empaquetado como un bundle conforme al perfil **Open Data Knowledge Network (ODKN v0.3/v0.4)** sobre **Open Knowledge Format (OKF v0.3)** ([`andres-chirinos/odkn`](https://github.com/andres-chirinos/odkn)).
+Repositorio abierto de series estadísticas y familias documentales del **Banco Central de Bolivia (BCB)** empaquetado como un bundle conforme al perfil **Open Data Knowledge Network (ODKN v0.3/v0.4)** sobre **Open Knowledge Format (OKF v0.3)** ([`andres-chirinos/odkn`](https://github.com/andres-chirinos/odkn)), acompañado por un explorador web editorial offline-first en Astro 5 + Observable JS.
 
 ## Estructura del bundle (`knowledge/`)
 
 | Ruta | Plano / Capa ODKN | Contenido |
 | :--- | :--- | :--- |
-| [`knowledge/index.md`](knowledge/index.md) | Capa 1 (Raíz OKF v0.3 + `x-odkn`) | Configuración del bundle (`okf_version: "0.3"`, `base_uri`, `tlp_ceiling: TLP:CLEAR`, `prefixes`, `type_map`) e índice de navegación. |
-| [`knowledge/datasets/`](knowledge/datasets/index.md) | Capa 1 (`Dataset`) | Narrativa, cobertura temporal, contratos, distribuciones, linaje y relaciones SKOS/DCAT de los datasets del BCB. |
+| [`knowledge/index.md`](knowledge/index.md) | Capa 1 (Raíz OKF v0.3 + `x-odkn`) | Configuración federada (`okf_version: "0.3"`, `did: "did:web:datos.bo:bcb-data"`, `base_uri: "https://datos.bo/bundles/bcb-data/"`, `tlp_ceiling: TLP:CLEAR`, `prefixes`, `type_map`). |
+| [`knowledge/datasets/`](knowledge/datasets/index.md) | Capa 1 (`Dataset`) | Narrativa, cobertura temporal, contratos, distribuciones (UTF-8 sin BOM + LF), linaje y relaciones SKOS/DCAT hacia `ine-data`, `bo-comex` y Wikidata. |
 | [`knowledge/resources/`](knowledge/resources/index.md) | Plano 0 + Capa 1 (`Tabular Resource`) | Recursos tabulares principales y contratos Frictionless Table Schema (`*.schema.json`). |
 | [`knowledge/classifications/`](knowledge/classifications/index.md) | Plano 0 + Capa 1 (`Classification`) | Lista controlada de denominaciones monetarias observadas en el BCB (`CSV` + Table Schema). |
 | [`knowledge/variables/`](knowledge/variables/index.md) | Capa 1 (`Variable`) | Variables Contract-First DRY enlazadas a `/datapackage.json#...` e índice generado por `odkn schema-index`. |
+| [`knowledge/rules/`](knowledge/rules/index.md) | Capa 1 (`Rule`) | Reglas analíticas sobre denominaciones no sumables, unidades ausentes/rupturas estructurales y heurística de familias documentales. |
 | [`knowledge/sectors/`](knowledge/sectors/index.md) | Capa 1 (`BCB Statistical Sector`) | Los 10 sectores del panel de Estadísticas Semanales con distribución CSV por sector. |
 | [`knowledge/api/`](knowledge/api/index.md) | Plano 0 + Capa 1 (`API Endpoint`) | Documentación y contrato OpenAPI 3.1.0 ([`bcb_estadisticas_api.openapi.yaml`](knowledge/api/bcb_estadisticas_api.openapi.yaml)) del API JSON del BCB. |
-| [`knowledge/pipeline/`](knowledge/pipeline/index.md) | Capa 1 (`Software Pipeline`) | Scripts reproducibles por etapa (`01_api` … `06_linaje`) y su linaje declarativo. |
+| [`knowledge/pipeline/`](knowledge/pipeline/index.md) | Capa 1 (`Software Pipeline`) | Scripts reproducibles por etapa (`01_api` … `06_linaje`) con salida CSV UTF-8 sin BOM y LF. |
 | [`knowledge/queries/`](knowledge/queries/index.md) | Capa 1 (`Playbook`) | Recetas SQL (DuckDB) y pandas sobre los CSV del bundle. |
 | [`knowledge/references/`](knowledge/references/index.md) | Capa 1 (`Reference`) | Glosario monetario, fuentes/procedencia y limitaciones analíticas. |
-| [`knowledge/datapackage.json`](knowledge/datapackage.json) | Plano 0 (`datapackage/2.0`) | Manifiesto Frictionless con los 47 recursos tabulares y el linaje RAW → limpio (`datamesh-sdk`). |
-| [`knowledge/.odkn/access/`](knowledge/.odkn/access/) | Capa 2 (Acceso) | Descriptores de acceso (`tabular-descriptor`, `api-stream`) con límites de bytes y conectores. |
-| [`knowledge/.odkn/policy/`](knowledge/.odkn/policy/) | Capa 3 (Gobernanza) | Hints declarativos no autoritativos (`authoritative: false`, `access_tier_hint: L0`, guardrails LLM/TLP). |
-| [`knowledge/.gitattributes`](knowledge/.gitattributes) | Higiene ODKN v0.3 §4 | Fija finales de línea LF en `*.md`, `*.yaml`, `*.yml` y `*.json` preservando hashes SHA-256. |
+| [`knowledge/datapackage.json`](knowledge/datapackage.json) | Plano 0 (`datapackage/2.0`) | Manifiesto Frictionless con los 47 recursos tabulares y linaje RAW → limpio (`datamesh-sdk`). |
+| [`knowledge/.odkn/`](knowledge/.odkn/) | Capa 2, Capa 3 y Deriva | Descriptores `.odkn/access/` (`0.4`), hints no autoritativos `.odkn/policy/` (`0.3`) y perfiles `.odkn/drift/` generados por `odkn profile`. |
+| [`knowledge/.gitattributes`](knowledge/.gitattributes) | Higiene ODKN v0.3 §4 | Fija finales de línea LF (`* text=auto eol=lf`) preservando hashes SHA-256 entre sistemas operativos. |
 | [`knowledge/log.md`](knowledge/log.md) | OKF §9 | Historial cronológico de actualizaciones (fecha más reciente primero, sin frontmatter). |
 
-## Validación del bundle
-
-Con las herramientas de [`andres-chirinos/odkn`](https://github.com/andres-chirinos/odkn):
+## Validación del bundle ODKN
 
 ```bash
 # 1. Validación estricta OKF v0.3
 python3 /ruta/a/odkn/skills/okf-generate/scripts/validate.py --strict knowledge
 
-# 2. Validación estricta ODKN v0.3/v0.4 (esquemas, SHA-256, TLP, capas 2/3 y bindings Variable)
-odkn validate knowledge --strict --check-crosswalk --json
+# 2. Validación estricta ODKN v0.3/v0.4 (esquemas, SHA-256, TLP, capas 2/3, drift y bindings Variable)
+odkn validate --check-crosswalk --strict --json knowledge
 
 # 3. Verificación del índice Contract-First de variables
-odkn schema-index knowledge --check
+odkn schema-index --check knowledge
 
-# 4. Verificación offline fail-closed (modo discovery)
+# 4. Perfilado local de distribuciones (.odkn/drift/)
+odkn profile knowledge --json
+
+# 5. Verificación offline fail-closed y servidor MCP local
 odkn verify knowledge --all --min-trust discovery
+odkn mcp serve --bundle knowledge --min-trust discovery
 ```
+
+## Registro en `datos-bo/bundles.yaml`
+
+Entrada lista para activar el bundle en [`andres-chirinos/datos-bo`](https://github.com/andres-chirinos/datos-bo) (una vez mergeado este PR, reemplazar `sha` con el commit resultante en `main`):
+
+```yaml
+  - id: bcb-data
+    title: Datos del Banco Central de Bolivia (BCB)
+    repo: https://github.com/andres-chirinos/bcb-data.git
+    sha: "<commit-sha-en-main>"
+    subpath: knowledge
+    status: active
+    max_size_mb: 300
+    attributions:
+      - name: Banco Central de Bolivia (BCB)
+        role: publisher
+        uri: https://www.bcb.gob.bo/
+      - name: Andres Chirinos
+        role: curator
+        uri: https://github.com/andres-chirinos/bcb-data
+    notes: Series históricas (1987–2026, 10 sectores, 144 series), 430 KPIs y 32 familias documentales (1,56M filas, 26.639 series) del BCB en formato ODKN v0.4 / OKF v0.3 (CSV UTF-8 sin BOM + LF, reglas analíticas y perfiles .odkn/drift/).
+```
+
+## Explorador web editorial (`dashboard/`)
+
+El directorio [`dashboard/`](dashboard/) implementa un explorador web estático y minimalista (**Astro 5 + Observable Plot**, 100 % offline-first) organizado en cinco secciones (`Resumen`, `Sectores`, `Indicadores`, `Familias` y `Datos`). Lee `knowledge/data/` en modo estrictamente solo lectura mediante `dashboard/scripts/sync-data.mjs` sin modificar el paquete ODKN.
+
+```bash
+cd dashboard
+npm install
+npm run dev       # vista previa local en http://localhost:4321
+npm run build     # genera dashboard/dist/
+```
+
+Verificación automatizada con Playwright (desktop `1440×900` y móvil `390×844`):
+
+```bash
+python3 dashboard/tests/test_explorer_minimal.py
+```
+
+El workflow [`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml) compila el explorador y publica `knowledge/` junto al sitio estático en GitHub Pages (`dashboard/dist/knowledge`).
 
 ## Licencia y procedencia
 
