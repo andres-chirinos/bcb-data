@@ -39,7 +39,7 @@ export async function mountResumen() {
       <div class="kpi-cell">
         <div class="kpi-label">Períodos</div>
         <div class="kpi-value">${fmtInt(t.periodos)}</div>
-        <div class="kpi-detail">${summary.desde.slice(0, 4)}–${summary.hasta.slice(0, 4)} (mensual)</div>
+        <div class="kpi-detail">${summary.desde.slice(0, 4)}–${summary.hasta.slice(0, 4)} (anual, mensual y semanal)</div>
       </div>
       <div class="kpi-cell">
         <div class="kpi-label">Observaciones</div>

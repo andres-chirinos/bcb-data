@@ -134,6 +134,21 @@ jobs:
           test "$OUT" = "[]"
           odkn schema-index --check knowledge
           odkn verify knowledge --all --min-trust discovery > /dev/null
+          python3 - <<'PY'
+          import hashlib, json, pathlib
+          for p in pathlib.Path("knowledge").rglob("*.csv"):
+              b = p.read_bytes()
+              assert not b.startswith(b"\xef\xbb\xbf"), f"BOM found in {p}"
+              assert b"\r\n" not in b, f"CRLF found in {p}"
+          dp = json.load(open("knowledge/datapackage.json"))
+          bad = [
+              r["name"]
+              for r in dp["resources"]
+              if "sha256:" + hashlib.sha256((pathlib.Path("knowledge") / r["path"]).read_bytes()).hexdigest() != r.get("hash")
+          ]
+          assert not bad, f"datapackage hash mismatches: {bad}"
+          print(f"Verified {len(dp['resources'])} datapackage hashes and UTF-8 LF CSV hygiene.")
+          PY
 
       - name: Commit and push updated documentary catalog to main
         if: steps.changes.outputs.changed == 'true'
