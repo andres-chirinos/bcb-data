@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-27T13:58:43Z",
+  "checked_at": "2026-12-27T14:01:18Z",
   "concept_id": "sectors/precios_y_tasas_de_interes",
   "distributions": [
     {
@@ -9,7 +9,7 @@
           "end": "2026-12-18",
           "start": "1987-12-31"
         },
-        "profiled_at": "2026-12-27T13:58:43Z",
+        "profiled_at": "2026-12-27T14:01:18Z",
         "row_count": 458
       },
       "target_ref": "data/sectores/precios_y_tasas_de_interes.csv",

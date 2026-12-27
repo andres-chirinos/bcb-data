@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-27T13:58:43Z",
+  "checked_at": "2026-12-27T14:01:18Z",
   "concept_id": "resources/familias_catalogo",
   "distributions": [
     {
@@ -9,7 +9,7 @@
           "end": "2026-12-27",
           "start": "2002-01-01"
         },
-        "profiled_at": "2026-12-27T13:58:43Z",
+        "profiled_at": "2026-12-27T14:01:18Z",
         "row_count": 1381
       },
       "target_ref": "data/familias_catalogo.csv",
