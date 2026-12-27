@@ -36,8 +36,8 @@
       "path": "data/series_long.csv",
       "format": "csv",
       "mediatype": "text/csv",
-      "bytes": 4866684,
-      "hash": "sha256:82d3dcedc1ece1930a88a025fd5e7184326f85e824f57abba9a9d36595ff45ad",
+      "bytes": 4812742,
+      "hash": "sha256:7c2118a222cc8979ace9c566608303c84ea80593d739f2779c1213bba630c39d",
       "rows": 53938,
       "columns": 6,
       "schema": {
@@ -75,8 +75,8 @@
       "path": "data/series_wide.csv",
       "format": "csv",
       "mediatype": "text/csv",
-      "bytes": 882194,
-      "hash": "sha256:f4a2e29520afee5fff375033f9380b9dd25b0a08fa79dc6d9a72dc4bcb27fa08",
+      "bytes": 881721,
+      "hash": "sha256:e5a81a234436784f432c6a0c58ec15d3b0bf6f7e7310620e7120b7b770988888",
       "rows": 469,
       "columns": 146
     },
@@ -85,8 +85,8 @@
       "path": "data/kpis_long.csv",
       "format": "csv",
       "mediatype": "text/csv",
-      "bytes": 60414,
-      "hash": "sha256:b305802290664d63a4e7c0f4b7e9b1f829536ff21495bc23fcfffb88514d13ce",
+      "bytes": 59980,
+      "hash": "sha256:651dd2ab6d20aab5699b77091fb39bfa06c58730943f2db4a6d4210cb2ea1224",
       "rows": 430,
       "columns": 9,
       "schema": {
@@ -136,8 +136,8 @@
       "path": "data/sectores/banca_central.csv",
       "format": "csv",
       "mediatype": "text/csv",
-      "bytes": 178384,
-      "hash": "sha256:548a614493f2eb03c35e4cbacefea07c109a49731dc9b2a6dd956439a055a1fc",
+      "bytes": 177911,
+      "hash": "sha256:a8e00b29f9e4a6ab1be97b848540a40fdc33e9bb5d9bbfe545d247fa9c98142b",
       "rows": 469,
       "columns": 29
     },
@@ -146,8 +146,8 @@
       "path": "data/sectores/agregados_monetarios.csv",
       "format": "csv",
       "mediatype": "text/csv",
-      "bytes": 127806,
-      "hash": "sha256:d944b731337daba2ed3ee49f366e49016427cf0a80f8c704365ee72f70c66afd",
+      "bytes": 127333,
+      "hash": "sha256:fabc355715c5e743ebdb2eae8ae75b6d104c98579fb755c22990e9a2e32186e1",
       "rows": 469,
       "columns": 17
     },
@@ -156,8 +156,8 @@
       "path": "data/sectores/operaciones_con_titulos_publicos_y_financiamiento_del_bcb.csv",
       "format": "csv",
       "mediatype": "text/csv",
-      "bytes": 56903,
-      "hash": "sha256:b90ecf8bd1822c3aa274715a00cc96dfe7f1f6e87dd43cdf1a5f73841cb70827",
+      "bytes": 56548,
+      "hash": "sha256:5c70fa81952ab2cc0e51974e54ff74d7e3f38182ca77c54a4b461caf7d316cb8",
       "rows": 351,
       "columns": 16
     },
@@ -166,8 +166,8 @@
       "path": "data/sectores/precios_y_tasas_de_interes.csv",
       "format": "csv",
       "mediatype": "text/csv",
-      "bytes": 85800,
-      "hash": "sha256:2f4c7e3047caa6fe2479ca4210ee06790e22c396c20613709fe716f0d913b4ac",
+      "bytes": 85327,
+      "hash": "sha256:0304f50c633487c6b01f3fb76277ef1a5a4032da71e7cd3942ca39a2ae35d2a6",
       "rows": 469,
       "columns": 13
     },
@@ -176,8 +176,8 @@
       "path": "data/sectores/sector_financiero.csv",
       "format": "csv",
       "mediatype": "text/csv",
-      "bytes": 290077,
-      "hash": "sha256:919ba3dbdeffe01061f6e02a0903b79910a00ec270abb0218c61324bd8679f33",
+      "bytes": 289604,
+      "hash": "sha256:be2054175e0e2c5022d1ab40e402a342021f58d0666a7a665208dd830c72b9bf",
       "rows": 469,
       "columns": 37
     },
@@ -186,8 +186,8 @@
       "path": "data/sectores/encaje_legal.csv",
       "format": "csv",
       "mediatype": "text/csv",
-      "bytes": 73573,
-      "hash": "sha256:8e607592790c974f1b0f800fb6cda2e9f4b49aa0303b3fd67a53faa2d2902b1c",
+      "bytes": 73228,
+      "hash": "sha256:a52cf9856ccdf67867945bd27245e02b1d80e471410d90c7ca7db2379e181e34",
       "rows": 341,
       "columns": 13
     },
@@ -196,8 +196,8 @@
       "path": "data/sectores/sector_externo.csv",
       "format": "csv",
       "mediatype": "text/csv",
-      "bytes": 107721,
-      "hash": "sha256:fe9f15fd1bc67be4e21b527813b7b8eddab07dd5876fc83d20b540fb314430e5",
+      "bytes": 107248,
+      "hash": "sha256:a3f0ce84dede1958d37076730d99879faddc383012d73e037da20f96f0b449d6",
       "rows": 469,
       "columns": 26
     },
@@ -206,8 +206,8 @@
       "path": "data/sectores/tipo_de_cambio_oficial.csv",
       "format": "csv",
       "mediatype": "text/csv",
-      "bytes": 558,
-      "hash": "sha256:bd0096bb2907ec08a6bb268887c4de804f8f057b2923de69afc175270802d280",
+      "bytes": 536,
+      "hash": "sha256:de9b3bbdb66ec1b07b22fc8a9c51b92a3b4fe4562aaace23465b045255fa24aa",
       "rows": 18,
       "columns": 3
     },
@@ -216,8 +216,8 @@
       "path": "data/sectores/tipos_de_cambio_y_valor_referencial_del_dolar_estadounidense.csv",
       "format": "csv",
       "mediatype": "text/csv",
-      "bytes": 16697,
-      "hash": "sha256:0993f11d5e58fffa17ceae70ef5b885a6defd6bcfdf6d09a5ddf8765b533f8df",
+      "bytes": 16242,
+      "hash": "sha256:55521ba983408671204c1a55924e04a517902c72da7f770c01d1bd44e8c327ac",
       "rows": 451,
       "columns": 6
     },
@@ -226,8 +226,8 @@
       "path": "data/sectores/unidad_de_fomento_de_vivienda.csv",
       "format": "csv",
       "mediatype": "text/csv",
-      "bytes": 11910,
-      "hash": "sha256:c91d8d1dbc64fa4185d6d798260c1d8c22ac9e84e56d369333ef77a15e19c49d",
+      "bytes": 11594,
+      "hash": "sha256:37c0f50a525b9eb980a3c30cb480a2e7223ca4dd94bbfce6e0ab72382ca24c7a",
       "rows": 312,
       "columns": 4
     },
@@ -236,8 +236,8 @@
       "path": "data/familias_catalogo.csv",
       "format": "csv",
       "mediatype": "text/csv",
-      "bytes": 290384,
-      "hash": "sha256:77bffb705fb532d2a00e4b3af9072ff631026035f9aa56f70bae0adfc214a9f1",
+      "bytes": 289038,
+      "hash": "sha256:cab341b6d09499cb825a87849d3a7693e9d94e538d305de9e0dcb40bea987b19",
       "rows": 1345,
       "columns": 13,
       "schema": {
@@ -391,7 +391,7 @@
           {
             "tool": "bcb_families.py",
             "type": "python",
-            "hash": "sha256:b97a4c9690f89cad60eac90cf7af4890e0238a835f85501ca5b601fc270fd4fe",
+            "hash": "sha256:ba785c286eb66a4554397f287d078a2e673fc189de29176499924c81a894418b",
             "description": "Clasifica el corpus en familias tabulares y genera el catálogo.",
             "params": {
               "familia": "balanza_pagos"
@@ -1629,7 +1629,7 @@
           {
             "tool": "bcb_families.py",
             "type": "python",
-            "hash": "sha256:b97a4c9690f89cad60eac90cf7af4890e0238a835f85501ca5b601fc270fd4fe",
+            "hash": "sha256:ba785c286eb66a4554397f287d078a2e673fc189de29176499924c81a894418b",
             "description": "Clasifica el corpus en familias tabulares y genera el catálogo.",
             "params": {
               "familia": "boletin_estadistico"
@@ -1677,7 +1677,7 @@
           {
             "tool": "bcb_families.py",
             "type": "python",
-            "hash": "sha256:b97a4c9690f89cad60eac90cf7af4890e0238a835f85501ca5b601fc270fd4fe",
+            "hash": "sha256:ba785c286eb66a4554397f287d078a2e673fc189de29176499924c81a894418b",
             "description": "Clasifica el corpus en familias tabulares y genera el catálogo.",
             "params": {
               "familia": "deuda_externa_bruta"
@@ -2376,7 +2376,7 @@
           {
             "tool": "bcb_families.py",
             "type": "python",
-            "hash": "sha256:b97a4c9690f89cad60eac90cf7af4890e0238a835f85501ca5b601fc270fd4fe",
+            "hash": "sha256:ba785c286eb66a4554397f287d078a2e673fc189de29176499924c81a894418b",
             "description": "Clasifica el corpus en familias tabulares y genera el catálogo.",
             "params": {
               "familia": "estadisticas_semanales"
@@ -2431,7 +2431,7 @@
           {
             "tool": "bcb_families.py",
             "type": "python",
-            "hash": "sha256:b97a4c9690f89cad60eac90cf7af4890e0238a835f85501ca5b601fc270fd4fe",
+            "hash": "sha256:ba785c286eb66a4554397f287d078a2e673fc189de29176499924c81a894418b",
             "description": "Clasifica el corpus en familias tabulares y genera el catálogo.",
             "params": {
               "familia": "memoria_anual"
@@ -2528,7 +2528,7 @@
           {
             "tool": "bcb_families.py",
             "type": "python",
-            "hash": "sha256:b97a4c9690f89cad60eac90cf7af4890e0238a835f85501ca5b601fc270fd4fe",
+            "hash": "sha256:ba785c286eb66a4554397f287d078a2e673fc189de29176499924c81a894418b",
             "description": "Clasifica el corpus en familias tabulares y genera el catálogo.",
             "params": {
               "familia": "posicion_inversion_internacional"
@@ -2576,7 +2576,7 @@
           {
             "tool": "bcb_families.py",
             "type": "python",
-            "hash": "sha256:b97a4c9690f89cad60eac90cf7af4890e0238a835f85501ca5b601fc270fd4fe",
+            "hash": "sha256:ba785c286eb66a4554397f287d078a2e673fc189de29176499924c81a894418b",
             "description": "Clasifica el corpus en familias tabulares y genera el catálogo.",
             "params": {
               "familia": "programa_monetario"
@@ -2624,7 +2624,7 @@
           {
             "tool": "bcb_families.py",
             "type": "python",
-            "hash": "sha256:b97a4c9690f89cad60eac90cf7af4890e0238a835f85501ca5b601fc270fd4fe",
+            "hash": "sha256:ba785c286eb66a4554397f287d078a2e673fc189de29176499924c81a894418b",
             "description": "Clasifica el corpus en familias tabulares y genera el catálogo.",
             "params": {
               "familia": "resumen_cifras"
@@ -2812,7 +2812,7 @@
           {
             "tool": "bcb_families.py",
             "type": "python",
-            "hash": "sha256:b97a4c9690f89cad60eac90cf7af4890e0238a835f85501ca5b601fc270fd4fe",
+            "hash": "sha256:ba785c286eb66a4554397f287d078a2e673fc189de29176499924c81a894418b",
             "description": "Clasifica el corpus en familias tabulares y genera el catálogo.",
             "params": {
               "familia": "sector_externo_comercio_bienes"
@@ -2888,7 +2888,7 @@
           {
             "tool": "bcb_families.py",
             "type": "python",
-            "hash": "sha256:b97a4c9690f89cad60eac90cf7af4890e0238a835f85501ca5b601fc270fd4fe",
+            "hash": "sha256:ba785c286eb66a4554397f287d078a2e673fc189de29176499924c81a894418b",
             "description": "Clasifica el corpus en familias tabulares y genera el catálogo.",
             "params": {
               "familia": "sector_externo_comercio_servicios"
@@ -3097,7 +3097,7 @@
           {
             "tool": "bcb_families.py",
             "type": "python",
-            "hash": "sha256:b97a4c9690f89cad60eac90cf7af4890e0238a835f85501ca5b601fc270fd4fe",
+            "hash": "sha256:ba785c286eb66a4554397f287d078a2e673fc189de29176499924c81a894418b",
             "description": "Clasifica el corpus en familias tabulares y genera el catálogo.",
             "params": {
               "familia": "sector_externo_deuda_externa"
@@ -3145,7 +3145,7 @@
           {
             "tool": "bcb_families.py",
             "type": "python",
-            "hash": "sha256:b97a4c9690f89cad60eac90cf7af4890e0238a835f85501ca5b601fc270fd4fe",
+            "hash": "sha256:ba785c286eb66a4554397f287d078a2e673fc189de29176499924c81a894418b",
             "description": "Clasifica el corpus en familias tabulares y genera el catálogo.",
             "params": {
               "familia": "sector_externo_inversion_directa"
@@ -3277,7 +3277,7 @@
           {
             "tool": "bcb_families.py",
             "type": "python",
-            "hash": "sha256:b97a4c9690f89cad60eac90cf7af4890e0238a835f85501ca5b601fc270fd4fe",
+            "hash": "sha256:ba785c286eb66a4554397f287d078a2e673fc189de29176499924c81a894418b",
             "description": "Clasifica el corpus en familias tabulares y genera el catálogo.",
             "params": {
               "familia": "sector_externo_otras_variables"
@@ -3325,7 +3325,7 @@
           {
             "tool": "bcb_families.py",
             "type": "python",
-            "hash": "sha256:b97a4c9690f89cad60eac90cf7af4890e0238a835f85501ca5b601fc270fd4fe",
+            "hash": "sha256:ba785c286eb66a4554397f287d078a2e673fc189de29176499924c81a894418b",
             "description": "Clasifica el corpus en familias tabulares y genera el catálogo.",
             "params": {
               "familia": "sector_externo_remesas"
@@ -3380,7 +3380,7 @@
           {
             "tool": "bcb_families.py",
             "type": "python",
-            "hash": "sha256:b97a4c9690f89cad60eac90cf7af4890e0238a835f85501ca5b601fc270fd4fe",
+            "hash": "sha256:ba785c286eb66a4554397f287d078a2e673fc189de29176499924c81a894418b",
             "description": "Clasifica el corpus en familias tabulares y genera el catálogo.",
             "params": {
               "familia": "sector_externo_reservas"
@@ -3533,7 +3533,7 @@
           {
             "tool": "bcb_families.py",
             "type": "python",
-            "hash": "sha256:b97a4c9690f89cad60eac90cf7af4890e0238a835f85501ca5b601fc270fd4fe",
+            "hash": "sha256:ba785c286eb66a4554397f287d078a2e673fc189de29176499924c81a894418b",
             "description": "Clasifica el corpus en familias tabulares y genera el catálogo.",
             "params": {
               "familia": "sector_monetario_balances_consolidados"
@@ -3595,7 +3595,7 @@
           {
             "tool": "bcb_families.py",
             "type": "python",
-            "hash": "sha256:b97a4c9690f89cad60eac90cf7af4890e0238a835f85501ca5b601fc270fd4fe",
+            "hash": "sha256:ba785c286eb66a4554397f287d078a2e673fc189de29176499924c81a894418b",
             "description": "Clasifica el corpus en familias tabulares y genera el catálogo.",
             "params": {
               "familia": "sector_monetario_creditos_depositos_bcb"
@@ -3734,7 +3734,7 @@
           {
             "tool": "bcb_families.py",
             "type": "python",
-            "hash": "sha256:b97a4c9690f89cad60eac90cf7af4890e0238a835f85501ca5b601fc270fd4fe",
+            "hash": "sha256:ba785c286eb66a4554397f287d078a2e673fc189de29176499924c81a894418b",
             "description": "Clasifica el corpus en familias tabulares y genera el catálogo.",
             "params": {
               "familia": "sector_monetario_creditos_depositos_osd"
@@ -3796,7 +3796,7 @@
           {
             "tool": "bcb_families.py",
             "type": "python",
-            "hash": "sha256:b97a4c9690f89cad60eac90cf7af4890e0238a835f85501ca5b601fc270fd4fe",
+            "hash": "sha256:ba785c286eb66a4554397f287d078a2e673fc189de29176499924c81a894418b",
             "description": "Clasifica el corpus en familias tabulares y genera el catálogo.",
             "params": {
               "familia": "sector_monetario_cuentas_monetarias"
@@ -3886,7 +3886,7 @@
           {
             "tool": "bcb_families.py",
             "type": "python",
-            "hash": "sha256:b97a4c9690f89cad60eac90cf7af4890e0238a835f85501ca5b601fc270fd4fe",
+            "hash": "sha256:ba785c286eb66a4554397f287d078a2e673fc189de29176499924c81a894418b",
             "description": "Clasifica el corpus en familias tabulares y genera el catálogo.",
             "params": {
               "familia": "sector_monetario_indicadores"
@@ -3927,7 +3927,7 @@
           {
             "tool": "bcb_families.py",
             "type": "python",
-            "hash": "sha256:b97a4c9690f89cad60eac90cf7af4890e0238a835f85501ca5b601fc270fd4fe",
+            "hash": "sha256:ba785c286eb66a4554397f287d078a2e673fc189de29176499924c81a894418b",
             "description": "Clasifica el corpus en familias tabulares y genera el catálogo.",
             "params": {
               "familia": "sector_monetario_tasas_monetarias"
@@ -3968,7 +3968,7 @@
           {
             "tool": "bcb_families.py",
             "type": "python",
-            "hash": "sha256:b97a4c9690f89cad60eac90cf7af4890e0238a835f85501ca5b601fc270fd4fe",
+            "hash": "sha256:ba785c286eb66a4554397f287d078a2e673fc189de29176499924c81a894418b",
             "description": "Clasifica el corpus en familias tabulares y genera el catálogo.",
             "params": {
               "familia": "sector_precios_inflacion_nucleo"
@@ -4009,7 +4009,7 @@
           {
             "tool": "bcb_families.py",
             "type": "python",
-            "hash": "sha256:b97a4c9690f89cad60eac90cf7af4890e0238a835f85501ca5b601fc270fd4fe",
+            "hash": "sha256:ba785c286eb66a4554397f287d078a2e673fc189de29176499924c81a894418b",
             "description": "Clasifica el corpus en familias tabulares y genera el catálogo.",
             "params": {
               "familia": "sector_precios_inflacion_subyacente"
@@ -4631,7 +4631,7 @@
           {
             "tool": "bcb_families.py",
             "type": "python",
-            "hash": "sha256:b97a4c9690f89cad60eac90cf7af4890e0238a835f85501ca5b601fc270fd4fe",
+            "hash": "sha256:ba785c286eb66a4554397f287d078a2e673fc189de29176499924c81a894418b",
             "description": "Clasifica el corpus en familias tabulares y genera el catálogo.",
             "params": {
               "familia": "sistema_pagos"
@@ -4854,7 +4854,7 @@
           {
             "tool": "bcb_families.py",
             "type": "python",
-            "hash": "sha256:b97a4c9690f89cad60eac90cf7af4890e0238a835f85501ca5b601fc270fd4fe",
+            "hash": "sha256:ba785c286eb66a4554397f287d078a2e673fc189de29176499924c81a894418b",
             "description": "Clasifica el corpus en familias tabulares y genera el catálogo.",
             "params": {
               "familia": "tasas_destino_credito_mensual"
@@ -5070,7 +5070,7 @@
           {
             "tool": "bcb_families.py",
             "type": "python",
-            "hash": "sha256:b97a4c9690f89cad60eac90cf7af4890e0238a835f85501ca5b601fc270fd4fe",
+            "hash": "sha256:ba785c286eb66a4554397f287d078a2e673fc189de29176499924c81a894418b",
             "description": "Clasifica el corpus en familias tabulares y genera el catálogo.",
             "params": {
               "familia": "tasas_destino_credito_semanal"
@@ -8037,7 +8037,7 @@
           {
             "tool": "bcb_families.py",
             "type": "python",
-            "hash": "sha256:b97a4c9690f89cad60eac90cf7af4890e0238a835f85501ca5b601fc270fd4fe",
+            "hash": "sha256:ba785c286eb66a4554397f287d078a2e673fc189de29176499924c81a894418b",
             "description": "Clasifica el corpus en familias tabulares y genera el catálogo.",
             "params": {
               "familia": "tasas_diarias"
@@ -8078,7 +8078,7 @@
           {
             "tool": "bcb_families.py",
             "type": "python",
-            "hash": "sha256:b97a4c9690f89cad60eac90cf7af4890e0238a835f85501ca5b601fc270fd4fe",
+            "hash": "sha256:ba785c286eb66a4554397f287d078a2e673fc189de29176499924c81a894418b",
             "description": "Clasifica el corpus en familias tabulares y genera el catálogo.",
             "params": {
               "familia": "tasas_historicas_anuales"
@@ -8294,7 +8294,7 @@
           {
             "tool": "bcb_families.py",
             "type": "python",
-            "hash": "sha256:b97a4c9690f89cad60eac90cf7af4890e0238a835f85501ca5b601fc270fd4fe",
+            "hash": "sha256:ba785c286eb66a4554397f287d078a2e673fc189de29176499924c81a894418b",
             "description": "Clasifica el corpus en familias tabulares y genera el catálogo.",
             "params": {
               "familia": "tasas_historicas_mensuales"
@@ -8517,7 +8517,7 @@
           {
             "tool": "bcb_families.py",
             "type": "python",
-            "hash": "sha256:b97a4c9690f89cad60eac90cf7af4890e0238a835f85501ca5b601fc270fd4fe",
+            "hash": "sha256:ba785c286eb66a4554397f287d078a2e673fc189de29176499924c81a894418b",
             "description": "Clasifica el corpus en familias tabulares y genera el catálogo.",
             "params": {
               "familia": "tasas_historicas_semanales"
@@ -9202,7 +9202,7 @@
           {
             "tool": "bcb_families.py",
             "type": "python",
-            "hash": "sha256:b97a4c9690f89cad60eac90cf7af4890e0238a835f85501ca5b601fc270fd4fe",
+            "hash": "sha256:ba785c286eb66a4554397f287d078a2e673fc189de29176499924c81a894418b",
             "description": "Clasifica el corpus en familias tabulares y genera el catálogo.",
             "params": {
               "familia": "tasas_publicacion"
@@ -9383,7 +9383,7 @@
           {
             "tool": "bcb_families.py",
             "type": "python",
-            "hash": "sha256:b97a4c9690f89cad60eac90cf7af4890e0238a835f85501ca5b601fc270fd4fe",
+            "hash": "sha256:ba785c286eb66a4554397f287d078a2e673fc189de29176499924c81a894418b",
             "description": "Clasifica el corpus en familias tabulares y genera el catálogo.",
             "params": {
               "familia": "tasas_referencia"

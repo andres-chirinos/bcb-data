@@ -1,0 +1,21 @@
+{
+  "checked_at": "2026-12-27T02:46:47Z",
+  "concept_id": "sectors/encaje_legal",
+  "distributions": [
+    {
+      "observed_profile": {
+        "byte_size": 73228,
+        "observed_temporal": {
+          "end": "2026-11-06",
+          "start": "1999-07-31"
+        },
+        "profiled_at": "2026-12-27T02:46:47Z",
+        "row_count": 341
+      },
+      "target_ref": "data/sectores/encaje_legal.csv",
+      "target_sha256": "a52cf9856ccdf67867945bd27245e02b1d80e471410d90c7ca7db2379e181e34"
+    }
+  ],
+  "evidence_class": "observed_attestation",
+  "status": "ok"
+}

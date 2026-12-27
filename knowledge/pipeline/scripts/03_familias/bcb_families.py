@@ -281,7 +281,7 @@ def build_catalog(
 def write_catalog(catalog: list[dict[str, Any]], out_csv: Path) -> None:
     out_csv.parent.mkdir(parents=True, exist_ok=True)
     with out_csv.open("w", encoding="utf-8", newline="") as fh:
-        writer = csv.DictWriter(fh, fieldnames=list(catalog[0].keys()))
+        writer = csv.DictWriter(fh, fieldnames=list(catalog[0].keys()), lineterminator="\n")
         writer.writeheader()
         writer.writerows(catalog)
 

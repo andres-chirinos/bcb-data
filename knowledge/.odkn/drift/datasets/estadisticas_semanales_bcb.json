@@ -1,0 +1,47 @@
+{
+  "checked_at": "2026-12-27T02:46:47Z",
+  "concept_id": "datasets/estadisticas_semanales_bcb",
+  "distributions": [
+    {
+      "observed_profile": {
+        "byte_size": 4812742,
+        "observed_temporal": {
+          "end": "2026-11-06",
+          "start": "1987-12-31"
+        },
+        "profiled_at": "2026-12-27T02:46:47Z",
+        "row_count": 53938
+      },
+      "target_ref": "data/series_long.csv",
+      "target_sha256": "7c2118a222cc8979ace9c566608303c84ea80593d739f2779c1213bba630c39d"
+    },
+    {
+      "observed_profile": {
+        "byte_size": 881721,
+        "observed_temporal": {
+          "end": "2026-11-06",
+          "start": "1987-12-31"
+        },
+        "profiled_at": "2026-12-27T02:46:47Z",
+        "row_count": 469
+      },
+      "target_ref": "data/series_wide.csv",
+      "target_sha256": "e5a81a234436784f432c6a0c58ec15d3b0bf6f7e7310620e7120b7b770988888"
+    },
+    {
+      "observed_profile": {
+        "byte_size": 59980,
+        "observed_temporal": {
+          "end": "2026-11-06",
+          "start": "2026-04-30"
+        },
+        "profiled_at": "2026-12-27T02:46:47Z",
+        "row_count": 430
+      },
+      "target_ref": "data/kpis_long.csv",
+      "target_sha256": "651dd2ab6d20aab5699b77091fb39bfa06c58730943f2db4a6d4210cb2ea1224"
+    }
+  ],
+  "evidence_class": "observed_attestation",
+  "status": "ok"
+}

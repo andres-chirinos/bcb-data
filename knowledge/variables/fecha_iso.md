@@ -28,6 +28,8 @@ x-odkn:
   relations:
     - predicate: skos:related
       path: /datasets/estadisticas_semanales_bcb.md
+    - predicate: skos:related
+      path: /rules/cobertura_y_unidades_bcb.md
 ---
 
 # Fecha Normalizada ISO (`fecha_iso`)

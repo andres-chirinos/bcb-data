@@ -1,0 +1,21 @@
+{
+  "checked_at": "2026-12-27T02:46:47Z",
+  "concept_id": "sectors/tipos_de_cambio_y_valor_referencial_del_dolar_estadounidense",
+  "distributions": [
+    {
+      "observed_profile": {
+        "byte_size": 16242,
+        "observed_temporal": {
+          "end": "2026-05-31",
+          "start": "1987-12-31"
+        },
+        "profiled_at": "2026-12-27T02:46:47Z",
+        "row_count": 451
+      },
+      "target_ref": "data/sectores/tipos_de_cambio_y_valor_referencial_del_dolar_estadounidense.csv",
+      "target_sha256": "55521ba983408671204c1a55924e04a517902c72da7f770c01d1bd44e8c327ac"
+    }
+  ],
+  "evidence_class": "observed_attestation",
+  "status": "ok"
+}

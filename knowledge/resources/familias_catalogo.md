@@ -31,7 +31,7 @@ x-odkn:
   metadata:
   - standard: datapackage/2.0
     path: /datapackage.json
-    sha256: fc919550c3a6be1f5c53437e6509a6531dc8176258eea89d0c2a02e4e6f8b6a1
+    sha256: f53f5389eb60d644e7b2f25f358542703cfa500cd7830ff14d053ed7388295b3
     format: json
     publisher:
       name: Banco Central de Bolivia (BCB)
@@ -44,10 +44,10 @@ x-odkn:
     format: json
   distributions:
   - path: /data/familias_catalogo.csv
-    sha256: 77bffb705fb532d2a00e4b3af9072ff631026035f9aa56f70bae0adfc214a9f1
+    sha256: cab341b6d09499cb825a87849d3a7693e9d94e538d305de9e0dcb40bea987b19
     format: csv
     media_type: text/csv
-    byte_size: 290384
+    byte_size: 289038
   lineage:
   - relation: prov:wasDerivedFrom
     path: /datasets/familias_documentos_bcb.md
@@ -73,8 +73,8 @@ decidir qué archivos procesa [bcb_tidy_families.py](../pipeline/bcb_tidy_famili
 
 * Filas: **1.345**
 * Columnas: **13**
-* Tamaño: **290.384 bytes**
-* SHA-256: `sha256:77bffb705fb532d2a00e4b3af9072ff631026035f9aa56f70bae0adfc214a9f1`
+* Tamaño: **289.038 bytes**
+* SHA-256: `sha256:cab341b6d09499cb825a87849d3a7693e9d94e538d305de9e0dcb40bea987b19`
 
 ## Data Dictionary & Semantic Anchors
 

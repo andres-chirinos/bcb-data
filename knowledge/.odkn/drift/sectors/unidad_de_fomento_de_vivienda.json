@@ -1,0 +1,21 @@
+{
+  "checked_at": "2026-12-27T02:46:47Z",
+  "concept_id": "sectors/unidad_de_fomento_de_vivienda",
+  "distributions": [
+    {
+      "observed_profile": {
+        "byte_size": 11594,
+        "observed_temporal": {
+          "end": "2026-11-06",
+          "start": "2001-12-31"
+        },
+        "profiled_at": "2026-12-27T02:46:47Z",
+        "row_count": 312
+      },
+      "target_ref": "data/sectores/unidad_de_fomento_de_vivienda.csv",
+      "target_sha256": "37c0f50a525b9eb980a3c30cb480a2e7223ca4dd94bbfce6e0ab72382ca24c7a"
+    }
+  ],
+  "evidence_class": "observed_attestation",
+  "status": "ok"
+}

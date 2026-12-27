@@ -1,0 +1,57 @@
+---
+import EditorialLayout from '../../layouts/EditorialLayout.astro';
+---
+
+<EditorialLayout
+  title="Indicadores"
+  section="indicadores"
+  subtitle="Indicadores de coyuntura diarios, semanales y mensuales reportados por el Banco Central de Bolivia con variación respecto al período previo."
+>
+  <form class="filter-bar" aria-label="Filtros de indicadores" onsubmit="return false;">
+    <div class="filter-field">
+      <label for="kpi-sector">Sector</label>
+      <select id="kpi-sector"></select>
+    </div>
+    <div class="filter-field" style="flex: 0.7 1 150px;">
+      <label for="kpi-corte">Corte</label>
+      <select id="kpi-corte">
+        <option value="">Todos</option>
+        <option value="diario" selected>Diario</option>
+        <option value="semanal">Semanal</option>
+        <option value="mensual">Mensual</option>
+      </select>
+    </div>
+    <div class="filter-field" style="flex: 0.7 1 150px;">
+      <label for="kpi-variacion">Variación</label>
+      <select id="kpi-variacion">
+        <option value="">Todas</option>
+        <option value="acumulada">Acumulada</option>
+        <option value="interanual">Interanual</option>
+        <option value="mensual">Mensual</option>
+      </select>
+    </div>
+  </form>
+
+  <section class="kpi-strip" id="indicadores-kpi-strip" aria-label="Resumen de variaciones"></section>
+
+  <section class="card" style="margin-bottom: 20px;">
+    <div class="card-head">
+      <h2>Variaciones</h2>
+      <p class="card-note" id="indicadores-variaciones-note"></p>
+    </div>
+    <div class="chart-slot" id="indicadores-variaciones-chart"></div>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <h2>Detalle</h2>
+      <p class="card-note">Tabla ordenable por sector, indicador, valor y diferencia</p>
+    </div>
+    <div id="indicadores-tabla"></div>
+  </section>
+
+  <script>
+    import { mountIndicadores } from '../../ojs/indicadores.ojs.js';
+    mountIndicadores();
+  </script>
+</EditorialLayout>

@@ -61,7 +61,7 @@ de archive.org. Así el repositorio solo conserva datos limpios y cada uno remit
 a su crudo mediante `bcb_lineage.py`.
 
 * Script: [scripts/05_archivo/bcb_archive.py](scripts/05_archivo/bcb_archive.py)
-* SHA-256: `sha256:ec128e97f9d4092189be112864d5cdea2acad9e1316f168095a32fb508bec6d0`
+* SHA-256: `sha256:b1141c8430b2bb63f1615d720a147a58568101d17c2374d1df3a1d3b3ee5fcb9`
 * Dependencias: [scripts/05_archivo/requirements.txt](scripts/05_archivo/requirements.txt)
 * Salida: `knowledge/data/documentos/archivo.csv`
 

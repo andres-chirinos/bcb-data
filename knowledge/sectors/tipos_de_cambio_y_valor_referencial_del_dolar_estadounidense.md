@@ -32,7 +32,7 @@ x-odkn:
   metadata:
   - standard: datapackage/2.0
     path: /datapackage.json
-    sha256: fc919550c3a6be1f5c53437e6509a6531dc8176258eea89d0c2a02e4e6f8b6a1
+    sha256: f53f5389eb60d644e7b2f25f358542703cfa500cd7830ff14d053ed7388295b3
     format: json
     publisher:
       name: Banco Central de Bolivia (BCB)
@@ -40,10 +40,10 @@ x-odkn:
     license: NOASSERTION
   distributions:
   - path: /data/sectores/tipos_de_cambio_y_valor_referencial_del_dolar_estadounidense.csv
-    sha256: 0993f11d5e58fffa17ceae70ef5b885a6defd6bcfdf6d09a5ddf8765b533f8df
+    sha256: 55521ba983408671204c1a55924e04a517902c72da7f770c01d1bd44e8c327ac
     format: csv
     media_type: text/csv
-    byte_size: 16697
+    byte_size: 16242
   lineage:
   - relation: prov:wasDerivedFrom
     path: /resources/series_long.md

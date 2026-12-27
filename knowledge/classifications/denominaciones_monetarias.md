@@ -1,53 +1,53 @@
 ---
 type: Classification
-title: "Denominaciones Monetarias del BCB"
-description: "Lista controlada de las 10 denominaciones monetarias y partidas pro memoria observadas en las series del BCB."
-resource: "/classifications/denominaciones_monetarias.csv"
+title: Denominaciones Monetarias del BCB
+description: Lista controlada de las 10 denominaciones monetarias y partidas pro memoria observadas en las series del BCB.
+resource: /classifications/denominaciones_monetarias.csv
 tags:
-  - clasificacion
-  - denominaciones
-  - moneda
-  - bcb
-  - "TLP:CLEAR"
+- clasificacion
+- denominaciones
+- moneda
+- bcb
+- TLP:CLEAR
 status: draft
 generated:
-  by: "antigravity/odkn-v0.4"
-  at: "2026-12-13T04:25:00Z"
+  by: antigravity/odkn-v0.4
+  at: '2026-12-13T04:25:00Z'
 sources:
-  - id: glosario-bcb
-    resource: "/references/glosario.md"
-    title: "Glosario monetario y macroeconómico del BCB"
-  - id: series-long
-    resource: "/data/series_long.csv"
-    title: "Series históricas del BCB en formato largo"
+- id: glosario-bcb
+  resource: /references/glosario.md
+  title: Glosario monetario y macroeconómico del BCB
+- id: series-long
+  resource: /data/series_long.csv
+  title: Series históricas del BCB en formato largo
 x-odkn:
   labels:
     pref_label:
-      es: "Denominaciones monetarias del Banco Central de Bolivia"
-      en: "Central Bank of Bolivia monetary denominations"
+      es: Denominaciones monetarias del Banco Central de Bolivia
+      en: Central Bank of Bolivia monetary denominations
     alt_label:
       es:
-        - "Monedas BCB"
-        - "Denominaciones MN/ME/MVDOL/UFV"
+      - Monedas BCB
+      - Denominaciones MN/ME/MVDOL/UFV
   contracts:
-    - standard: tableschema/2.0
-      path: /classifications/denominaciones_monetarias.schema.json
-      sha256: a20cb108d43534a1637c7e628560f5648213a42f09d7ead49a7e9cf4322b0029
-      format: json
+  - standard: tableschema/2.0
+    path: /classifications/denominaciones_monetarias.schema.json
+    sha256: a20cb108d43534a1637c7e628560f5648213a42f09d7ead49a7e9cf4322b0029
+    format: json
   distributions:
-    - path: /classifications/denominaciones_monetarias.csv
-      sha256: 96e777fb59621e28301faab2384301ec416a07067291ebff98d010722de720c7
-      format: csv
-      media_type: text/csv
-      byte_size: 1197
+  - path: /classifications/denominaciones_monetarias.csv
+    sha256: 96e777fb59621e28301faab2384301ec416a07067291ebff98d010722de720c7
+    format: csv
+    media_type: text/csv
+    byte_size: 1197
   lineage:
-    - relation: prov:wasDerivedFrom
-      path: /resources/series_long.md
+  - relation: prov:wasDerivedFrom
+    path: /resources/series_long.md
   relations:
-    - predicate: dct:spatial
-      ref: wd:Q750
-    - predicate: skos:related
-      path: /references/glosario.md
+  - predicate: dct:spatial
+    ref: wd:Q750
+  - predicate: skos:related
+    path: /references/glosario.md
 ---
 
 # Denominaciones Monetarias del BCB

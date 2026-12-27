@@ -35,7 +35,7 @@ x-odkn:
   metadata:
   - standard: datapackage/2.0
     path: /datapackage.json
-    sha256: fc919550c3a6be1f5c53437e6509a6531dc8176258eea89d0c2a02e4e6f8b6a1
+    sha256: f53f5389eb60d644e7b2f25f358542703cfa500cd7830ff14d053ed7388295b3
     format: json
     publisher:
       name: Banco Central de Bolivia (BCB)
@@ -48,10 +48,10 @@ x-odkn:
     format: json
   distributions:
   - path: /data/kpis_long.csv
-    sha256: b305802290664d63a4e7c0f4b7e9b1f829536ff21495bc23fcfffb88514d13ce
+    sha256: 651dd2ab6d20aab5699b77091fb39bfa06c58730943f2db4a6d4210cb2ea1224
     format: csv
     media_type: text/csv
-    byte_size: 60414
+    byte_size: 59980
   lineage:
   - relation: prov:wasDerivedFrom
     path: /datasets/estadisticas_semanales_bcb.md
@@ -76,8 +76,8 @@ combinación de sector, corte, variación, variable y fecha.
 
 * Filas: **430**
 * Columnas: **9**
-* Tamaño: **60.414 bytes**
-* SHA-256: `sha256:b305802290664d63a4e7c0f4b7e9b1f829536ff21495bc23fcfffb88514d13ce`
+* Tamaño: **59.980 bytes**
+* SHA-256: `sha256:651dd2ab6d20aab5699b77091fb39bfa06c58730943f2db4a6d4210cb2ea1224`
 
 ## Data Dictionary & Semantic Anchors
 

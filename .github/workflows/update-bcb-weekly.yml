@@ -1,0 +1,113 @@
+name: Update BCB Weekly
+
+on:
+  schedule:
+    # Todos los sábados a las 06:00 UTC (02:00 BOT), tras el cierre semanal del BCB
+    - cron: '0 6 * * 6'
+  workflow_dispatch:
+    inputs:
+      delay:
+        description: 'Pausa en segundos entre peticiones al API del BCB'
+        required: false
+        type: string
+        default: '0.4'
+      retries:
+        description: 'Reintentos máximos por petición ante errores HTTP transitorios'
+        required: false
+        type: string
+        default: '4'
+
+permissions: {}
+
+concurrency:
+  group: update-bcb-weekly
+  cancel-in-progress: false
+
+jobs:
+  update-api:
+    name: Refresh BCB Estadísticas Semanales & ODKN bundle
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install pipeline and ODKN validation dependencies
+        run: |
+          python3 -m pip install --upgrade pip
+          python3 -m pip install -r requirements.txt pyyaml
+          python3 -m pip install "git+https://github.com/andres-chirinos/odkn.git#subdirectory=usecases/odkn/python"
+
+      - name: Run BCB API scraper (polite sequential mode)
+        env:
+          INPUT_DELAY: ${{ inputs.delay || '0.4' }}
+          INPUT_RETRIES: ${{ inputs.retries || '4' }}
+        run: |
+          python3 knowledge/pipeline/scripts/01_api/bcb_scraper.py \
+            --outdir knowledge/data/api \
+            --delay "$INPUT_DELAY" \
+            --retries "$INPUT_RETRIES" \
+            --quiet
+
+      - name: Sync API CSVs and refresh SHA-256 digests in bundle
+        run: python3 knowledge/pipeline/scripts/01_api/sync_api_to_bundle.py
+
+      - name: Refresh offline .odkn/drift/ profiles
+        run: odkn profile knowledge --json
+
+      - name: Validate ODKN bundle strictly before committing
+        run: |
+          odkn validate --check-crosswalk --strict --json knowledge
+          odkn schema-index --check knowledge
+          python3 - <<'PY'
+          import hashlib, json, pathlib
+          for p in pathlib.Path("knowledge").rglob("*.csv"):
+              b = p.read_bytes()
+              assert not b.startswith(b"\xef\xbb\xbf"), f"BOM found in {p}"
+              assert b"\r\n" not in b, f"CRLF found in {p}"
+          dp = json.load(open("knowledge/datapackage.json"))
+          bad = [
+              r["name"]
+              for r in dp["resources"]
+              if "sha256:" + hashlib.sha256((pathlib.Path("knowledge") / r["path"]).read_bytes()).hexdigest() != r.get("hash")
+          ]
+          assert not bad, f"datapackage hash mismatches: {bad}"
+          print(f"Verified {len(dp['resources'])} datapackage hashes and UTF-8 LF CSV hygiene.")
+          PY
+
+      - name: Commit and push if data changed
+        run: |
+          git status --short
+          if git diff --quiet -- knowledge/data/ knowledge/datapackage.json knowledge/.odkn/drift/; then
+            echo "No changes in BCB data; skipping commit."
+            exit 0
+          fi
+          TODAY=$(date -u +%Y-%m-%d)
+          python3 - "$TODAY" <<'PY'
+          import sys
+          from pathlib import Path
+          today = sys.argv[1]
+          log_path = Path("knowledge/log.md")
+          text = log_path.read_text(encoding="utf-8")
+          header = f"## {today}"
+          entry = "* **Actualización semanal automatizada (API BCB)**: refresco de series, KPIs, hashes SHA-256 y perfiles `.odkn/drift/`."
+          if header in text:
+              if entry not in text:
+                  text = text.replace(header + "\n", f"{header}\n{entry}\n", 1)
+          else:
+              text = text.replace("# Historial de Actualizaciones\n\n", f"# Historial de Actualizaciones\n\n{header}\n{entry}\n\n", 1)
+          log_path.write_text(text, encoding="utf-8", newline="\n")
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add knowledge/
+          git commit -m "data(bcb): actualización semanal automatizada (${TODAY})"
+          git push origin HEAD:main
