@@ -396,15 +396,19 @@ const kpiMaxIso = kpis.reduce((acc, k) => (k.fecha && k.fecha > acc ? k.fecha : 
 const kpiUpdatedShort = formatDateShort(parseDmyOrIso(kpiMaxIso));
 const archivosProcesables = famCatalogRows.filter((r) => r.procesar === 'si').length;
 
+const seriesColCount = seriesRows[0] ? Object.keys(seriesRows[0]).length : 6;
+const kpiColCount = kpiRows[0] ? Object.keys(kpiRows[0]).length : 9;
+const famCatalogColCount = famCatalogRows[0] ? Object.keys(famCatalogRows[0]).length : 13;
+
 // 5. Build domain datasets catalog (friendly Spanish column headers, zero jargon)
 const datasets = [
   {
     id: 'series-historicas',
     titulo: 'Series históricas del BCB',
-    descripcion: `Serie mensual normalizada por sector, variable, denominación monetaria y fecha de corte entre ${desdeIso.slice(0, 4)} y ${hastaIso.slice(0, 4)}.`,
-    cobertura: `${desdeIso.slice(0, 4)}–${hastaIso.slice(0, 4)} · Mensual`,
+    descripcion: `Serie histórica normalizada por sector, variable, denominación monetaria y fecha de corte (cierres anuales, mensuales y semanales) entre ${desdeIso.slice(0, 4)} y ${hastaIso.slice(0, 4)}.`,
+    cobertura: `${desdeIso.slice(0, 4)}–${hastaIso.slice(0, 4)} · Anual, mensual y semanal`,
     filas: seriesRows.length,
-    columnas: 6,
+    columnas: seriesColCount,
     descarga: 'data/downloads/series_historicas.csv',
     campos: [
       { key: 'sector', label: 'Sector', type: 'text' },
@@ -427,7 +431,7 @@ const datasets = [
     descripcion: 'Últimos valores diarios, semanales y mensuales reportados por el BCB con variación acumulada, mensual e interanual.',
     cobertura: `Corte al ${kpiUpdatedShort}`,
     filas: kpis.length,
-    columnas: 8,
+    columnas: kpiColCount,
     descarga: 'data/downloads/indicadores_coyuntura.csv',
     campos: [
       { key: 'sector', label: 'Sector', type: 'text' },
@@ -446,8 +450,8 @@ const datasets = [
     titulo: 'Catálogo de publicaciones tabulares',
     descripcion: `Inventario clasificado de las publicaciones descargadas del portal institucional en ${familias.length} familias temáticas.`,
     cobertura: `${familias.length} familias · ${formatIntEs(archivosProcesables)} archivos útiles`,
-    filas: archivosProcesables,
-    columnas: 5,
+    filas: famCatalogRows.length,
+    columnas: famCatalogColCount,
     descarga: 'data/downloads/catalogo_documental.csv',
     campos: [
       { key: 'familia', label: 'Familia', type: 'text' },
