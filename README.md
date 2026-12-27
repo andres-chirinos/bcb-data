@@ -81,7 +81,13 @@ Verificación automatizada con Playwright (desktop `1440×900` y móvil `390×84
 python3 dashboard/tests/test_explorer_minimal.py
 ```
 
-El workflow [`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml) compila el explorador y publica `knowledge/` junto al sitio estático en GitHub Pages (`dashboard/dist/knowledge`).
+## Automatización y despliegue (GitHub Actions)
+
+| Workflow | Cadencia / Disparador | Función |
+| :--- | :--- | :--- |
+| [`.github/workflows/update-bcb-weekly.yml`](.github/workflows/update-bcb-weekly.yml) | Semanal (sábados `06:00 UTC` / `02:00 BOT`) + manual | Ejecuta `bcb_scraper.py`, sincroniza CSVs UTF-8 sin BOM/LF vía `sync_api_to_bundle.py`, refresca `.odkn/drift/`, valida estrictamente con `odkn validate` y actualiza `main` solo cuando hay datos nuevos. |
+| [`.github/workflows/validate.yml`](.github/workflows/validate.yml) | Cada `push` a `main` y `pull_request` | Verifica higiene CSV/SHA-256, `odkn validate --check-crosswalk --strict`, `odkn schema-index --check`, compilación Astro y suite Playwright. |
+| [`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml) | `push` a `main` y tras cada corrida exitosa de `Update BCB Weekly` | Compila el explorador y publica `knowledge/` junto al sitio estático en GitHub Pages (`dashboard/dist/knowledge`). |
 
 ## Licencia y procedencia
 

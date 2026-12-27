@@ -1,0 +1,91 @@
+name: Validate ODKN & Explorer
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validate-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate-odkn:
+    name: Validate ODKN v0.4 & CSV hygiene
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install ODKN validator
+        run: |
+          python3 -m pip install --upgrade pip
+          python3 -m pip install pyyaml "git+https://github.com/andres-chirinos/odkn.git#subdirectory=usecases/odkn/python"
+
+      - name: Verify CSV UTF-8 no-BOM LF & datapackage SHA-256 integrity
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, pathlib
+          csvs = list(pathlib.Path("knowledge").rglob("*.csv"))
+          for p in csvs:
+              b = p.read_bytes()
+              assert not b.startswith(b"\xef\xbb\xbf"), f"BOM found in {p}"
+              assert b"\r\n" not in b, f"CRLF found in {p}"
+          dp = json.load(open("knowledge/datapackage.json"))
+          bad = [
+              r["name"]
+              for r in dp["resources"]
+              if "sha256:" + hashlib.sha256((pathlib.Path("knowledge") / r["path"]).read_bytes()).hexdigest() != r.get("hash")
+          ]
+          assert not bad, f"Hash mismatches: {bad}"
+          print(f"OK: {len(csvs)} CSVs clean; {len(dp['resources'])} datapackage hashes verified.")
+          PY
+
+      - name: Run strict ODKN validation, schema-index check, and offline verify
+        run: |
+          OUT=$(odkn validate --check-crosswalk --strict --json knowledge)
+          echo "$OUT"
+          test "$OUT" = "[]"
+          odkn schema-index --check knowledge
+          odkn verify knowledge --all --min-trust discovery > /dev/null
+
+  validate-explorer:
+    name: Build & verify Editorial Explorer (Playwright)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: dashboard/package-lock.json
+
+      - name: Install dashboard dependencies & build
+        working-directory: dashboard
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build
+
+      - name: Set up Python 3.12 & Playwright Chromium
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run Playwright verification suite
+        run: |
+          python3 -m pip install --upgrade pip playwright
+          python3 -m playwright install --with-deps chromium
+          python3 dashboard/tests/test_explorer_minimal.py
