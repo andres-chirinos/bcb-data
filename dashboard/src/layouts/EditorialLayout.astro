@@ -1,5 +1,6 @@
 ---
 import '../styles/editorial.css';
+import { getExplorerSummary } from '../lib/summary';
 
 interface Props {
   title: string;
@@ -9,12 +10,16 @@ interface Props {
   sourceLabel?: string;
 }
 
+const summary = getExplorerSummary();
+const desdeAnio = summary.desde.slice(0, 4);
+const hastaAnio = summary.hasta.slice(0, 4);
+
 const {
   title,
   section,
   eyebrow = 'Banco Central de Bolivia',
   subtitle,
-  sourceLabel = 'Fuente: Estadísticas Semanales BCB · 6 nov 2026',
+  sourceLabel = `Fuente: Estadísticas Semanales BCB · ${summary.actualizado}`,
 } = Astro.props;
 
 const base = import.meta.env.BASE_URL.endsWith('/')
@@ -108,8 +113,8 @@ const secondaryLinks = [
 
     <footer class="site-footer">
       <div class="site-footer-inner">
-        <span>Datos publicados por el Banco Central de Bolivia (1987–2026).</span>
-        <span>Corte de información: 6 de noviembre de 2026.</span>
+        <span>Datos publicados por el Banco Central de Bolivia ({desdeAnio}–{hastaAnio}).</span>
+        <span>Corte de información: {summary.actualizadoLargo}.</span>
       </div>
     </footer>
 
