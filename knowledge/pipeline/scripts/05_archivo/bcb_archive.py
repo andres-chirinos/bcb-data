@@ -122,7 +122,7 @@ def main() -> int:
 
     new = not out.exists()
     with out.open("a", encoding="utf-8", newline="") as fh:
-        writer = csv.DictWriter(fh, fieldnames=FIELDS)
+        writer = csv.DictWriter(fh, fieldnames=FIELDS, lineterminator="\n")
         if new:
             writer.writeheader()
         for i, r in enumerate(pending, 1):
