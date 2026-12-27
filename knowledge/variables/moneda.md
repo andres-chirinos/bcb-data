@@ -32,6 +32,8 @@ x-odkn:
       path: /classifications/denominaciones_monetarias.md
     - predicate: skos:related
       path: /references/glosario.md
+    - predicate: skos:related
+      path: /rules/no_sumar_denominaciones.md
 ---
 
 # Denominación Monetaria (`moneda`)

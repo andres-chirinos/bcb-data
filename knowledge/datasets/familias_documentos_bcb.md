@@ -37,7 +37,7 @@ x-odkn:
   metadata:
   - standard: datapackage/2.0
     path: /datapackage.json
-    sha256: fc919550c3a6be1f5c53437e6509a6531dc8176258eea89d0c2a02e4e6f8b6a1
+    sha256: f53f5389eb60d644e7b2f25f358542703cfa500cd7830ff14d053ed7388295b3
     format: json
     publisher:
       name: Banco Central de Bolivia (BCB)
@@ -50,10 +50,10 @@ x-odkn:
     format: json
   distributions:
   - path: /data/familias_catalogo.csv
-    sha256: 77bffb705fb532d2a00e4b3af9072ff631026035f9aa56f70bae0adfc214a9f1
+    sha256: cab341b6d09499cb825a87849d3a7693e9d94e538d305de9e0dcb40bea987b19
     format: csv
     media_type: text/csv
-    byte_size: 290384
+    byte_size: 289038
   - path: /data/familias_resumen.json
     sha256: d5995f25665ce58f61e0f5cd7d8df84ce1fdd9653848705568374f42b1af8ca5
     format: json
@@ -80,6 +80,10 @@ x-odkn:
     ref: wd:Q750
   - predicate: skos:related
     path: /datasets/estadisticas_semanales_bcb.md
+  - predicate: skos:related
+    path: /rules/extraccion_documental_familias.md
+  - predicate: skos:relatedMatch
+    ref: ine:datasets/familias_documentos_ine
 ---
 
 # Familias de documentos tabulares del BCB

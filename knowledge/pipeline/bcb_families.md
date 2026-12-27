@@ -53,7 +53,7 @@ tabular** y escribe un catálogo que sirve de entrada al normalizador
 [bcb_tidy_families.py](bcb_tidy_families.md).
 
 * Script: [scripts/03_familias/bcb_families.py](scripts/03_familias/bcb_families.py)
-* SHA-256: `sha256:b97a4c9690f89cad60eac90cf7af4890e0238a835f85501ca5b601fc270fd4fe`
+* SHA-256: `sha256:ba785c286eb66a4554397f287d078a2e673fc189de29176499924c81a894418b`
 * Catálogo: [familias_catalogo.csv](../data/familias_catalogo.csv)
 * Resumen: [familias_resumen.json](../data/familias_resumen.json)
 

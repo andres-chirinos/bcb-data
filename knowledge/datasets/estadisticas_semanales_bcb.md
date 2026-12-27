@@ -45,7 +45,7 @@ x-odkn:
   metadata:
   - standard: datapackage/2.0
     path: /datapackage.json
-    sha256: fc919550c3a6be1f5c53437e6509a6531dc8176258eea89d0c2a02e4e6f8b6a1
+    sha256: f53f5389eb60d644e7b2f25f358542703cfa500cd7830ff14d053ed7388295b3
     format: json
     publisher:
       name: Banco Central de Bolivia (BCB)
@@ -62,20 +62,20 @@ x-odkn:
     format: json
   distributions:
   - path: /data/series_long.csv
-    sha256: 82d3dcedc1ece1930a88a025fd5e7184326f85e824f57abba9a9d36595ff45ad
+    sha256: 7c2118a222cc8979ace9c566608303c84ea80593d739f2779c1213bba630c39d
     format: csv
     media_type: text/csv
-    byte_size: 4866684
+    byte_size: 4812742
   - path: /data/series_wide.csv
-    sha256: f4a2e29520afee5fff375033f9380b9dd25b0a08fa79dc6d9a72dc4bcb27fa08
+    sha256: e5a81a234436784f432c6a0c58ec15d3b0bf6f7e7310620e7120b7b770988888
     format: csv
     media_type: text/csv
-    byte_size: 882194
+    byte_size: 881721
   - path: /data/kpis_long.csv
-    sha256: b305802290664d63a4e7c0f4b7e9b1f829536ff21495bc23fcfffb88514d13ce
+    sha256: 651dd2ab6d20aab5699b77091fb39bfa06c58730943f2db4a6d4210cb2ea1224
     format: csv
     media_type: text/csv
-    byte_size: 60414
+    byte_size: 59980
   lineage:
   - relation: prov:wasGeneratedBy
     path: /pipeline/bcb_scraper.md
@@ -91,6 +91,14 @@ x-odkn:
     path: /api/bcb_estadisticas_api.md
   - predicate: skos:related
     path: /references/glosario.md
+  - predicate: skos:related
+    path: /rules/no_sumar_denominaciones.md
+  - predicate: skos:related
+    path: /rules/cobertura_y_unidades_bcb.md
+  - predicate: skos:relatedMatch
+    ref: ine:datasets/familias_documentos_ine
+  - predicate: skos:relatedMatch
+    ref: comex:datasets/comercio_exterior_bolivia
 ---
 
 # Estadísticas Semanales del Banco Central de Bolivia

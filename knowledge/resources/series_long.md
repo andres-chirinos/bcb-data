@@ -35,7 +35,7 @@ x-odkn:
   metadata:
   - standard: datapackage/2.0
     path: /datapackage.json
-    sha256: fc919550c3a6be1f5c53437e6509a6531dc8176258eea89d0c2a02e4e6f8b6a1
+    sha256: f53f5389eb60d644e7b2f25f358542703cfa500cd7830ff14d053ed7388295b3
     format: json
     publisher:
       name: Banco Central de Bolivia (BCB)
@@ -48,10 +48,10 @@ x-odkn:
     format: json
   distributions:
   - path: /data/series_long.csv
-    sha256: 82d3dcedc1ece1930a88a025fd5e7184326f85e824f57abba9a9d36595ff45ad
+    sha256: 7c2118a222cc8979ace9c566608303c84ea80593d739f2779c1213bba630c39d
     format: csv
     media_type: text/csv
-    byte_size: 4866684
+    byte_size: 4812742
   lineage:
   - relation: prov:wasDerivedFrom
     path: /datasets/estadisticas_semanales_bcb.md
@@ -77,8 +77,8 @@ agregaciones y series temporales.
 
 * Filas: **53.938**
 * Columnas: **6**
-* Tamaño: **4.866.684 bytes**
-* SHA-256: `sha256:82d3dcedc1ece1930a88a025fd5e7184326f85e824f57abba9a9d36595ff45ad`
+* Tamaño: **4.812.742 bytes**
+* SHA-256: `sha256:7c2118a222cc8979ace9c566608303c84ea80593d739f2779c1213bba630c39d`
 
 ## Data Dictionary & Semantic Anchors
 

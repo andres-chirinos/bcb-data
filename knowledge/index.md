@@ -4,24 +4,30 @@ title: "Estadísticas Semanales del Banco Central de Bolivia"
 description: "Series monetarias, financieras, externas, de precios y de encaje publicadas por el BCB, normalizadas a CSV tabular, más el catálogo de familias documentales y la documentación del API y de los pipelines."
 license: "NOASSERTION"
 x-odkn:
-  base_uri: https://github.com/andres-chirinos/bcb-data/blob/main/knowledge/
-  tlp_ceiling: TLP:CLEAR
-  trust_policy: gradual
+  did: "did:web:datos.bo:bcb-data"
+  base_uri: "https://datos.bo/bundles/bcb-data/"
+  tlp_ceiling: "TLP:CLEAR"
+  trust_policy: "gradual"
   prefixes:
-    bcb: https://www.bcb.gob.bo/
-    bcbdata: https://github.com/andres-chirinos/bcb-data/blob/main/knowledge/
-    dct: http://purl.org/dc/terms/
-    dcat: http://www.w3.org/ns/dcat#
-    skos: http://www.w3.org/2004/02/skos/core#
-    prov: http://www.w3.org/ns/prov#
-    wd: https://www.wikidata.org/wiki/
-    eurovoc: http://eurovoc.europa.eu/
+    bcb: "https://www.bcb.gob.bo/"
+    bcbdata: "https://datos.bo/bundles/bcb-data/"
+    datosbo: "https://datos.bo/bundles/"
+    ine: "https://datos.bo/bundles/ine-data/"
+    comex: "https://datos.bo/bundles/bo-comex/"
+    dct: "http://purl.org/dc/terms/"
+    dcat: "http://www.w3.org/ns/dcat#"
+    skos: "http://www.w3.org/2004/02/skos/core#"
+    prov: "http://www.w3.org/ns/prov#"
+    wd: "https://www.wikidata.org/wiki/"
+    eurovoc: "http://eurovoc.europa.eu/"
   type_map:
     "Tabular Resource": data
     "BCB Statistical Sector": data
     "Software Pipeline": computation
     Classification: data
     Crosswalk: data
+    Variable: generic
+    Rule: generic
 ---
 
 # Estadísticas Semanales del Banco Central de Bolivia
@@ -39,6 +45,7 @@ más 430 filas de indicadores (KPI) diarios, semanales y mensuales.
 * [Recursos tabulares](resources/index.md) - Esquemas Table Schema y metadatos de `series_long.csv`, `series_wide.csv`, `kpis_long.csv` y `familias_catalogo.csv`.
 * [Clasificaciones](classifications/index.md) - Listas controladas tabulares (denominaciones monetarias del BCB).
 * [Variables](variables/index.md) - Definiciones semánticas Contract-First DRY e índice de columnas generado desde los contratos.
+* [Reglas Analíticas](rules/index.md) - Reglas metodológicas sobre denominaciones, unidades, rupturas estructurales y extracción documental.
 * [Sectores](sectors/index.md) - Variables y denominaciones de cada uno de los 10 sectores.
 * [API del BCB](api/bcb_estadisticas_api.md) - Endpoint, contrato OpenAPI 3.1.0, token, acciones `metadata`/`series`/`kpis` y límites.
 * [Pipeline de extracción](pipeline/bcb_scraper.md) - Script reproducible, opciones CLI y manejo de errores.

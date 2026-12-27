@@ -31,7 +31,7 @@ x-odkn:
   metadata:
   - standard: datapackage/2.0
     path: /datapackage.json
-    sha256: fc919550c3a6be1f5c53437e6509a6531dc8176258eea89d0c2a02e4e6f8b6a1
+    sha256: f53f5389eb60d644e7b2f25f358542703cfa500cd7830ff14d053ed7388295b3
     format: json
     publisher:
       name: Banco Central de Bolivia (BCB)
@@ -39,10 +39,10 @@ x-odkn:
     license: NOASSERTION
   distributions:
   - path: /data/sectores/sector_financiero.csv
-    sha256: 919ba3dbdeffe01061f6e02a0903b79910a00ec270abb0218c61324bd8679f33
+    sha256: be2054175e0e2c5022d1ab40e402a342021f58d0666a7a665208dd830c72b9bf
     format: csv
     media_type: text/csv
-    byte_size: 290077
+    byte_size: 289604
   lineage:
   - relation: prov:wasDerivedFrom
     path: /resources/series_long.md

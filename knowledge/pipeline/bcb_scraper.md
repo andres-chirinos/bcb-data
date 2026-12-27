@@ -58,7 +58,7 @@ Script autocontenido (más `requests` y `beautifulsoup4`) que:
 
 * Script: [scripts/01_api/bcb_scraper.py](scripts/01_api/bcb_scraper.py)
 * Dependencias: [scripts/01_api/requirements.txt](scripts/01_api/requirements.txt)
-* SHA-256: `sha256:cf06e46d90ad8126b71efd2975ed60385454c6835ef08f167610289245d8938d`
+* SHA-256: `sha256:55e88520af8311404fb6acb9463e062a2083d9ee69df8092740456b666a424ba`
 
 ## Operational Interaction & Example Queries
 

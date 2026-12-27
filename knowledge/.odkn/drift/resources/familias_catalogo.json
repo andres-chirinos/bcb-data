@@ -1,0 +1,21 @@
+{
+  "checked_at": "2026-12-27T02:46:47Z",
+  "concept_id": "resources/familias_catalogo",
+  "distributions": [
+    {
+      "observed_profile": {
+        "byte_size": 289038,
+        "observed_temporal": {
+          "end": "2026-11-11",
+          "start": "2002-01-01"
+        },
+        "profiled_at": "2026-12-27T02:46:47Z",
+        "row_count": 1345
+      },
+      "target_ref": "data/familias_catalogo.csv",
+      "target_sha256": "cab341b6d09499cb825a87849d3a7693e9d94e538d305de9e0dcb40bea987b19"
+    }
+  ],
+  "evidence_class": "observed_attestation",
+  "status": "ok"
+}

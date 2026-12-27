@@ -1,5 +1,11 @@
 # Historial de Actualizaciones
 
+## 2026-12-27
+* **Remediación `ODKN-E014` (UTF-8 sin BOM + LF)**: se eliminó el BOM UTF-8 (`U+FEFF`) de los 26 CSV del API y se normalizaron los 61 CSV con CRLF a LF con paridad verificada celda por celda; se actualizaron `bcb_scraper.py`, `bcb_families.py`, `bcb_archive.py`, `.gitattributes` y todos los hashes SHA-256 y tamaños en `datapackage.json`, `manifest.json` y los conceptos `.md`.
+* **Federación `datos.bo` y reglas analíticas**: se fijó `did: "did:web:datos.bo:bcb-data"` y `base_uri: "https://datos.bo/bundles/bcb-data/"` en [index.md](index.md), se añadieron prefijos y enlaces `skos:relatedMatch` hacia `ine-data` y `bo-comex`, y se incorporaron 3 reglas en [rules/index.md](rules/index.md) (`no_sumar_denominaciones`, `cobertura_y_unidades_bcb`, `extraccion_documental_familias`, `status: draft`).
+* **Perfiles de deriva offline**: se generaron 17 perfiles `.odkn/drift/` y `_run.json` mediante `odkn profile` (`0` errores, `0` advertencias).
+* **Explorador editorial web**: se añadió `dashboard/` (Astro 5 + Observable JS, estética editorial offline-first con 5 secciones: `Resumen`, `Sectores`, `Indicadores`, `Familias`, `Datos`) y despliegue automático en `.github/workflows/deploy-pages.yml`.
+
 ## 2026-12-13
 * **Migración a OKF v0.3 y perfil ODKN v0.3/v0.4**: se actualizó [index.md](index.md) a `okf_version: "0.3"` con configuración `x-odkn` (`base_uri`, `tlp_ceiling: TLP:CLEAR`, `trust_policy: gradual`, `prefixes` y `type_map`) y se añadió `.gitattributes` para finales de línea LF.
 * **Normalización de conceptos existentes**: se migraron los 27 conceptos existentes corrigiendo actores `sources[].author` (`org:bcb-bolivia`, `team:bcb-data`, `org:internet-archive`, `org:datosbolivia`), rutas con `/` inicial (OKF §6.2), etiqueta `TLP:CLEAR`, bloques `x-odkn` (`labels`, `coverage`, `metadata`, `contracts`, `distributions`, `lineage`, `relations`) y preservación íntegra de `generated`/`verified`.

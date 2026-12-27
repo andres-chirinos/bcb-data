@@ -31,7 +31,7 @@ x-odkn:
   metadata:
   - standard: datapackage/2.0
     path: /datapackage.json
-    sha256: fc919550c3a6be1f5c53437e6509a6531dc8176258eea89d0c2a02e4e6f8b6a1
+    sha256: f53f5389eb60d644e7b2f25f358542703cfa500cd7830ff14d053ed7388295b3
     format: json
     publisher:
       name: Banco Central de Bolivia (BCB)
@@ -39,10 +39,10 @@ x-odkn:
     license: NOASSERTION
   distributions:
   - path: /data/sectores/unidad_de_fomento_de_vivienda.csv
-    sha256: c91d8d1dbc64fa4185d6d798260c1d8c22ac9e84e56d369333ef77a15e19c49d
+    sha256: 37c0f50a525b9eb980a3c30cb480a2e7223ca4dd94bbfce6e0ab72382ca24c7a
     format: csv
     media_type: text/csv
-    byte_size: 11910
+    byte_size: 11594
   lineage:
   - relation: prov:wasDerivedFrom
     path: /resources/series_long.md
