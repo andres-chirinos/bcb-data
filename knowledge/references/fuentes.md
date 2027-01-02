@@ -20,12 +20,12 @@ sources:
   resource: https://www.bcb.gob.bo/bcb_estadisticas/index.php
   title: Panel de Estadísticas Semanales del BCB
   author: org:bcb-bolivia
-  last_modified: '2026-12-18T00:00:00Z'
+  last_modified: '2026-12-24T00:00:00Z'
 - id: api-bcb
   resource: https://www.bcb.gob.bo/bcb_estadisticas/api.php?v=4.0.5
   title: API JSON de Estadísticas Semanales (v=4.0.5)
   author: org:bcb-bolivia
-  last_modified: '2026-12-18T00:00:00Z'
+  last_modified: '2026-12-24T00:00:00Z'
 x-odkn:
   relations:
   - predicate: skos:related
@@ -41,14 +41,14 @@ x-odkn:
 * **Panel:** [Estadísticas Semanales del BCB](https://www.bcb.gob.bo/bcb_estadisticas/index.php)
 * **API:** [`api.php?v=4.0.5`](https://www.bcb.gob.bo/bcb_estadisticas/api.php?v=4.0.5)
 * **Entidad:** [Banco Central de Bolivia](https://www.bcb.gob.bo/)
-* **Última actualización declarada por el BCB:** 18/12/2026 (refrescada semanalmente vía GitHub Actions)
-* **Última extracción verificada:** 2026-12-27T03:38:09Z
+* **Última actualización declarada por el BCB:** 24/12/2026 (refrescada semanalmente vía GitHub Actions)
+* **Última extracción verificada:** 2027-01-02T12:59:50Z
 
 ## Cadena de procedencia
 
 1. `index.php` entrega el token `bcb-api-token` y la cookie de sesión.
 2. `action=metadata` descubre los sectores, variables, denominaciones y cortes
-   temporales disponibles (en el corte `18/12/2026`: 10 sectores, 92 variables,
+   temporales disponibles (en el corte `24/12/2026`: 10 sectores, 92 variables,
    164 series y 458 cortes temporales).
 3. Una petición `action=series` por serie (una variable y una denominación);
    para series bloqueadas por el WAF del BCB (p. ej. nombres con `(2016=100)`),
@@ -71,5 +71,5 @@ normalización.
 ## Cita sugerida
 
 > Banco Central de Bolivia. *Estadísticas Semanales*. Panel
-> `bcb_estadisticas`, actualizado al 18/12/2026.
+> `bcb_estadisticas`, actualizado al 24/12/2026.
 > Extraído y normalizado en el bundle `bcb_estadisticas_semanales`.

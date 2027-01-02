@@ -21,17 +21,17 @@ sources:
   resource: https://www.bcb.gob.bo/bcb_estadisticas/index.php
   title: Panel de Estadísticas Semanales del BCB
   author: org:bcb-bolivia
-  last_modified: '2026-12-18T00:00:00Z'
+  last_modified: '2026-12-24T00:00:00Z'
 - id: api-bcb
   resource: https://www.bcb.gob.bo/bcb_estadisticas/api.php?v=4.0.5
   title: API JSON de Estadísticas Semanales (v=4.0.5)
   author: org:bcb-bolivia
-  last_modified: '2026-12-18T00:00:00Z'
+  last_modified: '2026-12-24T00:00:00Z'
 x-odkn:
   metadata:
   - standard: datapackage/2.0
     path: /datapackage.json
-    sha256: af201f563e2cf1381b117a96d63952a936d501fd6be80ae98d72e28e92bedb20
+    sha256: 09a0ad9d71ff7cde34899f19d1de8793638bc4366a357fcf4d8a3fb8ec5d4833
     format: json
     publisher:
       name: Banco Central de Bolivia (BCB)
@@ -39,10 +39,10 @@ x-odkn:
     license: NOASSERTION
   distributions:
   - path: /data/sectores/agregados_monetarios.csv
-    sha256: 3b88bfbe9791475a41c840184aecdd3d4433a7be5789a255e06e480d76314ce7
+    sha256: e2679c5688628f4103fd207a866be733b601bda620dd9e9bcd95b6b7a61890c7
     format: csv
     media_type: text/csv
-    byte_size: 124147
+    byte_size: 124148
   lineage:
   - relation: prov:wasDerivedFrom
     path: /resources/series_long.md
@@ -54,7 +54,7 @@ x-odkn:
   coverage:
     temporal:
       start: '1987-12-31'
-      end: '2026-12-18'
+      end: '2026-12-24'
 ---
 
 # Agregados Monetarios

@@ -21,12 +21,12 @@ sources:
   resource: https://www.bcb.gob.bo/bcb_estadisticas/index.php
   title: Panel de Estadísticas Semanales del BCB
   author: org:bcb-bolivia
-  last_modified: '2026-12-18T00:00:00Z'
+  last_modified: '2026-12-24T00:00:00Z'
 - id: api-bcb
   resource: https://www.bcb.gob.bo/bcb_estadisticas/api.php?v=4.0.5
   title: API JSON de Estadísticas Semanales (v=4.0.5)
   author: org:bcb-bolivia
-  last_modified: '2026-12-18T00:00:00Z'
+  last_modified: '2026-12-24T00:00:00Z'
 x-odkn:
   labels:
     pref_label:
@@ -35,7 +35,7 @@ x-odkn:
   metadata:
   - standard: datapackage/2.0
     path: /datapackage.json
-    sha256: af201f563e2cf1381b117a96d63952a936d501fd6be80ae98d72e28e92bedb20
+    sha256: 09a0ad9d71ff7cde34899f19d1de8793638bc4366a357fcf4d8a3fb8ec5d4833
     format: json
     publisher:
       name: Banco Central de Bolivia (BCB)
@@ -48,10 +48,10 @@ x-odkn:
     format: json
   distributions:
   - path: /data/kpis_long.csv
-    sha256: 435491044be8407fcc6ce991dd1ea6ab8378c6ffdfe9f9ad1ee75b8470af3a18
+    sha256: 62a555296dfc5895d6651ba19b63b7e51b24c81c9fe13c2ebca11f325bb678ec
     format: csv
     media_type: text/csv
-    byte_size: 64955
+    byte_size: 64931
   lineage:
   - relation: prov:wasDerivedFrom
     path: /datasets/estadisticas_semanales_bcb.md
@@ -76,8 +76,8 @@ combinación de sector, corte, variación, variable y fecha.
 
 * Filas: **460**
 * Columnas: **9**
-* Tamaño: **64.955 bytes**
-* SHA-256: `sha256:435491044be8407fcc6ce991dd1ea6ab8378c6ffdfe9f9ad1ee75b8470af3a18`
+* Tamaño: **64.931 bytes**
+* SHA-256: `sha256:62a555296dfc5895d6651ba19b63b7e51b24c81c9fe13c2ebca11f325bb678ec`
 
 ## Data Dictionary & Semantic Anchors
 

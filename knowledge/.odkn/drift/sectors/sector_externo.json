@@ -1,19 +1,19 @@
 {
-  "checked_at": "2026-12-27T14:01:18Z",
+  "checked_at": "2027-01-02T12:59:51Z",
   "concept_id": "sectors/sector_externo",
   "distributions": [
     {
       "observed_profile": {
-        "byte_size": 103860,
+        "byte_size": 103850,
         "observed_temporal": {
-          "end": "2026-12-18",
+          "end": "2026-12-24",
           "start": "1987-12-31"
         },
-        "profiled_at": "2026-12-27T14:01:18Z",
+        "profiled_at": "2027-01-02T12:59:51Z",
         "row_count": 458
       },
       "target_ref": "data/sectores/sector_externo.csv",
-      "target_sha256": "67da292a1fc278b038326f955a6edd638c3786f77c311d96259be374308df9c6"
+      "target_sha256": "476f14c31b2a63f22cf8a0963041215abef50fd6cd748c6526ee443333c7ec8a"
     }
   ],
   "evidence_class": "observed_attestation",

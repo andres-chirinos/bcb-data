@@ -17,7 +17,7 @@
   },
   "temporal": {
     "start": "1987-12-31T00:00:00Z",
-    "end": "2026-12-18T00:00:00Z",
+    "end": "2026-12-24T00:00:00Z",
     "frequency": "irregular"
   },
   "sources": [
@@ -36,8 +36,8 @@
       "path": "data/series_long.csv",
       "format": "csv",
       "mediatype": "text/csv",
-      "bytes": 4928675,
-      "hash": "sha256:19e5fb845a288f648f48c62a39f30ac1421d8bf681ed509819f7e2f75bace201",
+      "bytes": 4928652,
+      "hash": "sha256:9ffe4f5dfd0ac9461da929725ff56969a15c0d84de4a16a4fbaf9d158cf13fb6",
       "rows": 54660,
       "columns": 6,
       "schema": {
@@ -74,8 +74,8 @@
       "path": "data/series_wide.csv",
       "format": "csv",
       "mediatype": "text/csv",
-      "bytes": 881233,
-      "hash": "sha256:d33684f68966e8a30d2ae00dd887f0900b754e5c19b07af42e995ef6cd41c30f",
+      "bytes": 881210,
+      "hash": "sha256:438b7ae5f894bf3f9807acebad11ae4aaabb6e11ac942d8b412b75a4f8552866",
       "rows": 458,
       "columns": 166
     },
@@ -84,8 +84,8 @@
       "path": "data/kpis_long.csv",
       "format": "csv",
       "mediatype": "text/csv",
-      "bytes": 64955,
-      "hash": "sha256:435491044be8407fcc6ce991dd1ea6ab8378c6ffdfe9f9ad1ee75b8470af3a18",
+      "bytes": 64931,
+      "hash": "sha256:62a555296dfc5895d6651ba19b63b7e51b24c81c9fe13c2ebca11f325bb678ec",
       "rows": 460,
       "columns": 9,
       "schema": {
@@ -134,8 +134,8 @@
       "path": "data/sectores/banca_central.csv",
       "format": "csv",
       "mediatype": "text/csv",
-      "bytes": 172594,
-      "hash": "sha256:298f5ee6603ee1ef506623c8f7b8b8e19a624514651c2a4a6e64631c7db02055",
+      "bytes": 172598,
+      "hash": "sha256:dfa2692c06ab3a43e5362dd19f9ce4b08a2f24776e0fd002def18cf3311710c6",
       "rows": 458,
       "columns": 29
     },
@@ -144,8 +144,8 @@
       "path": "data/sectores/agregados_monetarios.csv",
       "format": "csv",
       "mediatype": "text/csv",
-      "bytes": 124147,
-      "hash": "sha256:3b88bfbe9791475a41c840184aecdd3d4433a7be5789a255e06e480d76314ce7",
+      "bytes": 124148,
+      "hash": "sha256:e2679c5688628f4103fd207a866be733b601bda620dd9e9bcd95b6b7a61890c7",
       "rows": 458,
       "columns": 17
     },
@@ -155,7 +155,7 @@
       "format": "csv",
       "mediatype": "text/csv",
       "bytes": 57935,
-      "hash": "sha256:4c487a32ef281ec88bdb736994e082eb2098b11806e0e97642dbfc654eb9a092",
+      "hash": "sha256:baad3bd03f254ca2de971b7b4d5df2f5f45d95d88ec5133b6a8236a080842686",
       "rows": 340,
       "columns": 25
     },
@@ -165,7 +165,7 @@
       "format": "csv",
       "mediatype": "text/csv",
       "bytes": 88689,
-      "hash": "sha256:f4145ff03075f2c69fa2f93a1fda94429f730a4f85765eaa6bfaee316efcabd8",
+      "hash": "sha256:40fe046a7a08c7c5b87023ee8ddb008f2ab6b7f3c8a3c3f47321c9f2acd1747f",
       "rows": 458,
       "columns": 16
     },
@@ -174,8 +174,8 @@
       "path": "data/sectores/sector_financiero.csv",
       "format": "csv",
       "mediatype": "text/csv",
-      "bytes": 295578,
-      "hash": "sha256:b213b8410defae19573bcb3377da1c4a206807663ef7788feb5345d72b963a5e",
+      "bytes": 295568,
+      "hash": "sha256:89f483b1935ad28c1791dfb59a10bf116c045673c0945be5f88bc58ca7c1f846",
       "rows": 458,
       "columns": 45
     },
@@ -184,8 +184,8 @@
       "path": "data/sectores/encaje_legal.csv",
       "format": "csv",
       "mediatype": "text/csv",
-      "bytes": 70821,
-      "hash": "sha256:aac876b5669555956232b06587a60a44b4c666c2b563916a4b0f71cf83ad49f0",
+      "bytes": 70813,
+      "hash": "sha256:efa82b7b6beea8ad65f94d8a67e6a280a2320c2030ff44e1216faf17db79d221",
       "rows": 330,
       "columns": 13
     },
@@ -194,8 +194,8 @@
       "path": "data/sectores/sector_externo.csv",
       "format": "csv",
       "mediatype": "text/csv",
-      "bytes": 103860,
-      "hash": "sha256:67da292a1fc278b038326f955a6edd638c3786f77c311d96259be374308df9c6",
+      "bytes": 103850,
+      "hash": "sha256:476f14c31b2a63f22cf8a0963041215abef50fd6cd748c6526ee443333c7ec8a",
       "rows": 458,
       "columns": 26
     },
@@ -205,7 +205,7 @@
       "format": "csv",
       "mediatype": "text/csv",
       "bytes": 237,
-      "hash": "sha256:cc2daabf673722d135d8b02fdfca2327c44ebbfd88481c32d79a6264b38f4323",
+      "hash": "sha256:1b193930a2383122bb54b1c847d3ccddc4845669d05daea5b6226ad164afdc3f",
       "rows": 7,
       "columns": 3
     },
@@ -225,7 +225,7 @@
       "format": "csv",
       "mediatype": "text/csv",
       "bytes": 11266,
-      "hash": "sha256:1f65442129c6af9079cdfd22b292b867285fbf514e436795f781d376e40563f6",
+      "hash": "sha256:84086f88aec4478df06d73fded49262435ce61d95416ff4e3cf2e7f52564a11c",
       "rows": 301,
       "columns": 4
     },

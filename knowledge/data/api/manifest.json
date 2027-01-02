@@ -1,23 +1,22 @@
 {
-  "generated_at": "2026-12-27T03:38:09+00:00",
-  "started_at": "2026-12-27T03:38:03+00:00",
+  "generated_at": "2027-01-02T12:59:50+00:00",
+  "started_at": "2027-01-02T12:56:09+00:00",
   "api_url": "https://www.bcb.gob.bo/bcb_estadisticas/api.php?v=4.0.5",
   "token_source": "index.php",
   "metadata": {
-    "actualizado": "18/12/2026",
+    "actualizado": "24/12/2026",
     "conteos": {
       "temas": 10,
       "series": 164
     },
     "periodos": 458,
     "desde": "31/12/1987",
-    "hasta": "18/12/2026"
+    "hasta": "24/12/2026"
   },
   "counters": {
     "metadata_ok": 1,
-    "series_cached": 160,
-    "kpis_cached": 50,
-    "series_ok": 1,
+    "series_ok": 161,
+    "kpis_ok": 50,
     "series_waf_fallback": 3
   },
   "csv_rows": {
@@ -45,18 +44,18 @@
   "errors": [],
   "local_raw_files": 215,
   "files": {
-    "csv/agregados_monetarios.csv": 124147,
-    "csv/banca_central.csv": 172594,
-    "csv/encaje_legal.csv": 70821,
+    "csv/agregados_monetarios.csv": 124148,
+    "csv/banca_central.csv": 172598,
+    "csv/encaje_legal.csv": 70813,
     "csv/operaciones_con_titulos_publicos_y_financiamiento_del_bcb.csv": 57935,
     "csv/precios_y_tasas_de_interes.csv": 88689,
-    "csv/sector_externo.csv": 103860,
-    "csv/sector_financiero.csv": 295578,
+    "csv/sector_externo.csv": 103850,
+    "csv/sector_financiero.csv": 295568,
     "csv/tipo_de_cambio_oficial.csv": 237,
     "csv/tipos_de_cambio_y_valor_referencial_del_dolar_estadounidense.csv": 16242,
     "csv/unidad_de_fomento_de_vivienda.csv": 11266,
-    "kpis_long.csv": 64955,
-    "series_long.csv": 4928675,
-    "series_wide.csv": 881233
+    "kpis_long.csv": 64931,
+    "series_long.csv": 4928652,
+    "series_wide.csv": 881210
   }
 }

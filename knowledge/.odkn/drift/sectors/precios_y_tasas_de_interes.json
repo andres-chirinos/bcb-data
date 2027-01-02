@@ -1,19 +1,19 @@
 {
-  "checked_at": "2026-12-27T14:01:18Z",
+  "checked_at": "2027-01-02T12:59:51Z",
   "concept_id": "sectors/precios_y_tasas_de_interes",
   "distributions": [
     {
       "observed_profile": {
         "byte_size": 88689,
         "observed_temporal": {
-          "end": "2026-12-18",
+          "end": "2026-12-24",
           "start": "1987-12-31"
         },
-        "profiled_at": "2026-12-27T14:01:18Z",
+        "profiled_at": "2027-01-02T12:59:51Z",
         "row_count": 458
       },
       "target_ref": "data/sectores/precios_y_tasas_de_interes.csv",
-      "target_sha256": "f4145ff03075f2c69fa2f93a1fda94429f730a4f85765eaa6bfaee316efcabd8"
+      "target_sha256": "40fe046a7a08c7c5b87023ee8ddb008f2ab6b7f3c8a3c3f47321c9f2acd1747f"
     }
   ],
   "evidence_class": "observed_attestation",

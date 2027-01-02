@@ -456,7 +456,7 @@ Agregados Monetarios,M1',ME,31/8/2026,2026-08-31,7559.942880140006
 Agregados Monetarios,M1',ME,30/9/2026,2026-09-30,7823.862246229983
 Agregados Monetarios,M1',ME,31/10/2026,2026-10-31,8123.459698560007
 Agregados Monetarios,M1',ME,30/11/2026,2026-11-30,7601.076552140003
-Agregados Monetarios,M1',ME,18/12/2026,2026-12-18,7445.242898609984
+Agregados Monetarios,M1',ME,24/12/2026,2026-12-24,7490.850963600009
 Agregados Monetarios,M1',MN,31/12/1987,1987-12-31,506.193
 Agregados Monetarios,M1',MN,31/12/1988,1988-12-31,662.825
 Agregados Monetarios,M1',MN,31/1/1989,1989-01-31,560.682
@@ -914,7 +914,7 @@ Agregados Monetarios,M1',MN,31/8/2026,2026-08-31,131515.31813333003
 Agregados Monetarios,M1',MN,30/9/2026,2026-09-30,132742.71464622996
 Agregados Monetarios,M1',MN,31/10/2026,2026-10-31,134820.9853036
 Agregados Monetarios,M1',MN,30/11/2026,2026-11-30,136030.74219558004
-Agregados Monetarios,M1',MN,18/12/2026,2026-12-18,141084.51644513
+Agregados Monetarios,M1',MN,24/12/2026,2026-12-24,143396.69121485998
 Agregados Monetarios,M1',PRO MEMORIA ME,31/12/1987,1987-12-31,1.0153846153846282
 Agregados Monetarios,M1',PRO MEMORIA ME,31/12/1988,1988-12-31,8.884210526315773
 Agregados Monetarios,M1',PRO MEMORIA ME,31/1/1989,1989-01-31,10.45140562248996
@@ -1372,7 +1372,7 @@ Agregados Monetarios,M1',PRO MEMORIA ME,31/8/2026,2026-08-31,634.2233959848999
 Agregados Monetarios,M1',PRO MEMORIA ME,30/9/2026,2026-09-30,650.9036810507473
 Agregados Monetarios,M1',PRO MEMORIA ME,31/10/2026,2026-10-31,671.9156078213406
 Agregados Monetarios,M1',PRO MEMORIA ME,30/11/2026,2026-11-30,638.7459287512607
-Agregados Monetarios,M1',PRO MEMORIA ME,18/12/2026,2026-12-18,633.637693498722
+Agregados Monetarios,M1',PRO MEMORIA ME,24/12/2026,2026-12-24,641.3399797602748
 Agregados Monetarios,M1',Total,31/12/1987,1987-12-31,508.437
 Agregados Monetarios,M1',Total,31/12/1988,1988-12-31,684.769
 Agregados Monetarios,M1',Total,31/1/1989,1989-01-31,586.706
@@ -1830,7 +1830,7 @@ Agregados Monetarios,M1',Total,31/8/2026,2026-08-31,139075.26101347004
 Agregados Monetarios,M1',Total,30/9/2026,2026-09-30,140566.57689245994
 Agregados Monetarios,M1',Total,31/10/2026,2026-10-31,142944.44500216
 Agregados Monetarios,M1',Total,30/11/2026,2026-11-30,143631.81874772004
-Agregados Monetarios,M1',Total,18/12/2026,2026-12-18,148529.75934373998
+Agregados Monetarios,M1',Total,24/12/2026,2026-12-24,150887.54217846
 Agregados Monetarios,M1/M1',Total,31/12/1987,1987-12-31,99.55864738404168
 Agregados Monetarios,M1/M1',Total,31/12/1988,1988-12-31,96.79541568032431
 Agregados Monetarios,M1/M1',Total,31/1/1989,1989-01-31,95.56438829669375
@@ -2288,7 +2288,7 @@ Agregados Monetarios,M1/M1',Total,31/8/2026,2026-08-31,94.56413540046653
 Agregados Monetarios,M1/M1',Total,30/9/2026,2026-09-30,94.43405223404167
 Agregados Monetarios,M1/M1',Total,31/10/2026,2026-10-31,94.3170511463826
 Agregados Monetarios,M1/M1',Total,30/11/2026,2026-11-30,94.70794381188558
-Agregados Monetarios,M1/M1',Total,18/12/2026,2026-12-18,94.9873729470068
+Agregados Monetarios,M1/M1',Total,24/12/2026,2026-12-24,95.03547419790276
 Agregados Monetarios,M2',ME,31/12/1987,1987-12-31,3.466000000000008
 Agregados Monetarios,M2',ME,31/12/1988,1988-12-31,42.12199999999996
 Agregados Monetarios,M2',ME,31/1/1989,1989-01-31,50.173
@@ -2746,7 +2746,7 @@ Agregados Monetarios,M2',ME,31/8/2026,2026-08-31,16957.606715310016
 Agregados Monetarios,M2',ME,30/9/2026,2026-09-30,17138.06957239998
 Agregados Monetarios,M2',ME,31/10/2026,2026-10-31,17365.99344532998
 Agregados Monetarios,M2',ME,30/11/2026,2026-11-30,16416.01073105997
-Agregados Monetarios,M2',ME,18/12/2026,2026-12-18,16155.177500889986
+Agregados Monetarios,M2',ME,24/12/2026,2026-12-24,16142.249629390019
 Agregados Monetarios,M2',MN,31/12/1987,1987-12-31,615.939
 Agregados Monetarios,M2',MN,31/12/1988,1988-12-31,784.195
 Agregados Monetarios,M2',MN,31/1/1989,1989-01-31,689.239
@@ -3204,7 +3204,7 @@ Agregados Monetarios,M2',MN,31/8/2026,2026-08-31,212997.86479979006
 Agregados Monetarios,M2',MN,30/9/2026,2026-09-30,215420.75408356995
 Agregados Monetarios,M2',MN,31/10/2026,2026-10-31,217654.63558034002
 Agregados Monetarios,M2',MN,30/11/2026,2026-11-30,219604.18981167008
-Agregados Monetarios,M2',MN,18/12/2026,2026-12-18,224788.79508783
+Agregados Monetarios,M2',MN,24/12/2026,2026-12-24,225538.71429150997
 Agregados Monetarios,M2',PRO MEMORIA ME,31/12/1987,1987-12-31,1.5683257918552074
 Agregados Monetarios,M2',PRO MEMORIA ME,31/12/1988,1988-12-31,17.05344129554654
 Agregados Monetarios,M2',PRO MEMORIA ME,31/1/1989,1989-01-31,20.149799196787146
@@ -3662,7 +3662,7 @@ Agregados Monetarios,M2',PRO MEMORIA ME,31/8/2026,2026-08-31,1422.6180130293637
 Agregados Monetarios,M2',PRO MEMORIA ME,30/9/2026,2026-09-30,1425.7961374708805
 Agregados Monetarios,M2',PRO MEMORIA ME,31/10/2026,2026-10-31,1436.3931716567395
 Agregados Monetarios,M2',PRO MEMORIA ME,30/11/2026,2026-11-30,1379.496700089073
-Agregados Monetarios,M2',PRO MEMORIA ME,18/12/2026,2026-12-18,1374.9087234799988
+Agregados Monetarios,M2',PRO MEMORIA ME,24/12/2026,2026-12-24,1382.0419203244878
 Agregados Monetarios,M2',Total,31/12/1987,1987-12-31,619.405
 Agregados Monetarios,M2',Total,31/12/1988,1988-12-31,826.317
 Agregados Monetarios,M2',Total,31/1/1989,1989-01-31,739.412
@@ -4120,7 +4120,7 @@ Agregados Monetarios,M2',Total,31/8/2026,2026-08-31,229955.47151510007
 Agregados Monetarios,M2',Total,30/9/2026,2026-09-30,232558.82365596993
 Agregados Monetarios,M2',Total,31/10/2026,2026-10-31,235020.62902567
 Agregados Monetarios,M2',Total,30/11/2026,2026-11-30,236020.20054273005
-Agregados Monetarios,M2',Total,18/12/2026,2026-12-18,240943.97258871997
+Agregados Monetarios,M2',Total,24/12/2026,2026-12-24,241680.9639209
 Agregados Monetarios,M2/M2',Total,31/12/1987,1987-12-31,99.4404307359482
 Agregados Monetarios,M2/M2',Total,31/12/1988,1988-12-31,94.9024405887813
 Agregados Monetarios,M2/M2',Total,31/1/1989,1989-01-31,93.21447312188604
@@ -4578,7 +4578,7 @@ Agregados Monetarios,M2/M2',Total,31/8/2026,2026-08-31,92.62569983502371
 Agregados Monetarios,M2/M2',Total,30/9/2026,2026-09-30,92.63065176243205
 Agregados Monetarios,M2/M2',Total,31/10/2026,2026-10-31,92.61086419633692
 Agregados Monetarios,M2/M2',Total,30/11/2026,2026-11-30,93.04465859561543
-Agregados Monetarios,M2/M2',Total,18/12/2026,2026-12-18,93.29504808635902
+Agregados Monetarios,M2/M2',Total,24/12/2026,2026-12-24,93.3208435751385
 Agregados Monetarios,M3',ME,31/12/1987,1987-12-31,535.4050000000001
 Agregados Monetarios,M3',ME,31/12/1988,1988-12-31,882.2620000000001
 Agregados Monetarios,M3',ME,31/1/1989,1989-01-31,941.3600000000001
@@ -5036,7 +5036,7 @@ Agregados Monetarios,M3',ME,31/8/2026,2026-08-31,31547.016581679985
 Agregados Monetarios,M3',ME,30/9/2026,2026-09-30,31444.783400519984
 Agregados Monetarios,M3',ME,31/10/2026,2026-10-31,31164.770418159955
 Agregados Monetarios,M3',ME,30/11/2026,2026-11-30,30092.65478343994
-Agregados Monetarios,M3',ME,18/12/2026,2026-12-18,29711.0476307699
+Agregados Monetarios,M3',ME,24/12/2026,2026-12-24,29503.027991819952
 Agregados Monetarios,M3',MN,31/12/1987,1987-12-31,639.101
 Agregados Monetarios,M3',MN,31/12/1988,1988-12-31,800.43
 Agregados Monetarios,M3',MN,31/1/1989,1989-01-31,710.454
@@ -5494,7 +5494,7 @@ Agregados Monetarios,M3',MN,31/8/2026,2026-08-31,325368.7065065701
 Agregados Monetarios,M3',MN,30/9/2026,2026-09-30,328172.44563778
 Agregados Monetarios,M3',MN,31/10/2026,2026-10-31,330641.23734076007
 Agregados Monetarios,M3',MN,30/11/2026,2026-11-30,332907.2271017201
-Agregados Monetarios,M3',MN,18/12/2026,2026-12-18,339014.10677451
+Agregados Monetarios,M3',MN,24/12/2026,2026-12-24,339880.93600445
 Agregados Monetarios,M3',PRO MEMORIA ME,31/12/1987,1987-12-31,242.26470588235298
 Agregados Monetarios,M3',PRO MEMORIA ME,31/12/1988,1988-12-31,357.1910931174089
 Agregados Monetarios,M3',PRO MEMORIA ME,31/1/1989,1989-01-31,378.0562248995984
@@ -5952,7 +5952,7 @@ Agregados Monetarios,M3',PRO MEMORIA ME,31/8/2026,2026-08-31,2646.5617937650995
 Agregados Monetarios,M3',PRO MEMORIA ME,30/9/2026,2026-09-30,2616.0385524559056
 Agregados Monetarios,M3',PRO MEMORIA ME,31/10/2026,2026-10-31,2577.7312173829573
 Agregados Monetarios,M3',PRO MEMORIA ME,30/11/2026,2026-11-30,2528.7945196168016
-Agregados Monetarios,M3',PRO MEMORIA ME,18/12/2026,2026-12-18,2528.5997983633956
+Agregados Monetarios,M3',PRO MEMORIA ME,24/12/2026,2026-12-24,2525.9441773818453
 Agregados Monetarios,M3',Total,31/12/1987,1987-12-31,1174.506
 Agregados Monetarios,M3',Total,31/12/1988,1988-12-31,1682.692
 Agregados Monetarios,M3',Total,31/1/1989,1989-01-31,1651.814
@@ -6410,7 +6410,7 @@ Agregados Monetarios,M3',Total,31/8/2026,2026-08-31,356915.7230882501
 Agregados Monetarios,M3',Total,30/9/2026,2026-09-30,359617.2290383
 Agregados Monetarios,M3',Total,31/10/2026,2026-10-31,361806.00775892
 Agregados Monetarios,M3',Total,30/11/2026,2026-11-30,362999.88188516005
-Agregados Monetarios,M3',Total,18/12/2026,2026-12-18,368725.1544052799
+Agregados Monetarios,M3',Total,24/12/2026,2026-12-24,369383.96399627
 Agregados Monetarios,M3/M3',Total,31/12/1987,1987-12-31,54.41445169288195
 Agregados Monetarios,M3/M3',Total,31/12/1988,1988-12-31,47.56842012679682
 Agregados Monetarios,M3/M3',Total,31/1/1989,1989-01-31,43.01053266287851
@@ -6868,7 +6868,7 @@ Agregados Monetarios,M3/M3',Total,31/8/2026,2026-08-31,91.1612141071522
 Agregados Monetarios,M3/M3',Total,30/9/2026,2026-09-30,91.25604090643526
 Agregados Monetarios,M3/M3',Total,31/10/2026,2026-10-31,91.38633141798856
 Agregados Monetarios,M3/M3',Total,30/11/2026,2026-11-30,91.71000975891221
-Agregados Monetarios,M3/M3',Total,18/12/2026,2026-12-18,91.9422238282899
+Agregados Monetarios,M3/M3',Total,24/12/2026,2026-12-24,92.01291044889055
 Banca Central,Base Monetaria,Total,31/12/1987,1987-12-31,584.827413
 Banca Central,Base Monetaria,Total,31/12/1988,1988-12-31,930.793738
 Banca Central,Base Monetaria,Total,31/1/1989,1989-01-31,831.202
@@ -7326,7 +7326,7 @@ Banca Central,Base Monetaria,Total,31/8/2026,2026-08-31,153256.4137643052
 Banca Central,Base Monetaria,Total,30/9/2026,2026-09-30,153164.6732634768
 Banca Central,Base Monetaria,Total,31/10/2026,2026-10-31,153054.7943278649
 Banca Central,Base Monetaria,Total,30/11/2026,2026-11-30,151621.0033103534
-Banca Central,Base Monetaria,Total,18/12/2026,2026-12-18,158830.5535217782
+Banca Central,Base Monetaria,Total,24/12/2026,2026-12-24,157923.9281837421
 Banca Central,Base monetaria en moneda nacional (MN + UFV),Total,31/12/1994,1994-12-31,1636.79
 Banca Central,Base monetaria en moneda nacional (MN + UFV),Total,31/12/1995,1995-12-31,1807.6
 Banca Central,Base monetaria en moneda nacional (MN + UFV),Total,31/12/1996,1996-12-31,1969.190977
@@ -7678,7 +7678,7 @@ Banca Central,Base monetaria en moneda nacional (MN + UFV),Total,31/8/2026,2026-
 Banca Central,Base monetaria en moneda nacional (MN + UFV),Total,30/9/2026,2026-09-30,126422.7369518213
 Banca Central,Base monetaria en moneda nacional (MN + UFV),Total,31/10/2026,2026-10-31,126472.2048975056
 Banca Central,Base monetaria en moneda nacional (MN + UFV),Total,30/11/2026,2026-11-30,126112.1359309524
-Banca Central,Base monetaria en moneda nacional (MN + UFV),Total,18/12/2026,2026-12-18,133789.0494313881
+Banca Central,Base monetaria en moneda nacional (MN + UFV),Total,24/12/2026,2026-12-24,132994.5122437676
 Banca Central,Billetes y Monedas,Total,31/12/1987,1987-12-31,396.874215
 Banca Central,Billetes y Monedas,Total,31/12/1988,1988-12-31,526.07844
 Banca Central,Billetes y Monedas,Total,31/1/1989,1989-01-31,422.775
@@ -8136,7 +8136,7 @@ Banca Central,Billetes y Monedas,Total,31/8/2026,2026-08-31,90112.6795865
 Banca Central,Billetes y Monedas,Total,30/9/2026,2026-09-30,90891.56908824001
 Banca Central,Billetes y Monedas,Total,31/10/2026,2026-10-31,90801.7350005
 Banca Central,Billetes y Monedas,Total,30/11/2026,2026-11-30,90506.4567445
-Banca Central,Billetes y Monedas,Total,18/12/2026,2026-12-18,96235.25310623
+Banca Central,Billetes y Monedas,Total,24/12/2026,2026-12-24,98523.52482391
 Banca Central,Crédito Interno Neto,ME,31/1/2001,2001-01-31,1913.1782780585997
 Banca Central,Crédito Interno Neto,ME,28/2/2001,2001-02-28,2143.9006807008996
 Banca Central,Crédito Interno Neto,ME,31/3/2001,2001-03-31,1898.6028596506999
@@ -8447,7 +8447,7 @@ Banca Central,Crédito Interno Neto,ME,31/8/2026,2026-08-31,-38981.09623474479
 Banca Central,Crédito Interno Neto,ME,30/9/2026,2026-09-30,-41450.99984133279
 Banca Central,Crédito Interno Neto,ME,31/10/2026,2026-10-31,-42089.9706848478
 Banca Central,Crédito Interno Neto,ME,30/11/2026,2026-11-30,-38983.133093751
-Banca Central,Crédito Interno Neto,ME,18/12/2026,2026-12-18,-36511.65296869499
+Banca Central,Crédito Interno Neto,ME,24/12/2026,2026-12-24,-53118.09074901279
 Banca Central,Crédito Interno Neto,MN,31/1/2001,2001-01-31,-6097.572277910001
 Banca Central,Crédito Interno Neto,MN,28/2/2001,2001-02-28,-6376.834627890001
 Banca Central,Crédito Interno Neto,MN,31/3/2001,2001-03-31,-6212.62880636
@@ -8758,7 +8758,7 @@ Banca Central,Crédito Interno Neto,MN,31/8/2026,2026-08-31,93257.30614901696
 Banca Central,Crédito Interno Neto,MN,30/9/2026,2026-09-30,101027.4011339385
 Banca Central,Crédito Interno Neto,MN,31/10/2026,2026-10-31,100225.9954520899
 Banca Central,Crédito Interno Neto,MN,30/11/2026,2026-11-30,100593.8048657453
-Banca Central,Crédito Interno Neto,MN,18/12/2026,2026-12-18,100507.7136494989
+Banca Central,Crédito Interno Neto,MN,24/12/2026,2026-12-24,104028.2720343419
 Banca Central,Crédito Interno Neto,PRO MEMORIA ME,31/1/2001,2001-01-31,298.467750087145
 Banca Central,Crédito Interno Neto,PRO MEMORIA ME,28/2/2001,2001-02-28,333.4215677606376
 Banca Central,Crédito Interno Neto,PRO MEMORIA ME,31/3/2001,2001-03-31,293.4471189568315
@@ -9069,7 +9069,7 @@ Banca Central,Crédito Interno Neto,PRO MEMORIA ME,31/8/2026,2026-08-31,-3270.22
 Banca Central,Crédito Interno Neto,PRO MEMORIA ME,30/9/2026,2026-09-30,-3448.5024826399995
 Banca Central,Crédito Interno Neto,PRO MEMORIA ME,31/10/2026,2026-10-31,-3481.3871534200002
 Banca Central,Crédito Interno Neto,PRO MEMORIA ME,30/11/2026,2026-11-30,-3275.89353729
-Banca Central,Crédito Interno Neto,PRO MEMORIA ME,18/12/2026,2026-12-18,-3107.374720739999
+Banca Central,Crédito Interno Neto,PRO MEMORIA ME,24/12/2026,2026-12-24,-4547.781742209999
 Banca Central,Crédito Interno Neto,Total,31/12/1987,1987-12-31,-4.026
 Banca Central,Crédito Interno Neto,Total,31/12/1988,1988-12-31,144.399
 Banca Central,Crédito Interno Neto,Total,31/1/1989,1989-01-31,182.897
@@ -9527,7 +9527,7 @@ Banca Central,Crédito Interno Neto,Total,31/8/2026,2026-08-31,54276.20991427217
 Banca Central,Crédito Interno Neto,Total,30/9/2026,2026-09-30,59576.40129260575
 Banca Central,Crédito Interno Neto,Total,31/10/2026,2026-10-31,58136.0247672421
 Banca Central,Crédito Interno Neto,Total,30/11/2026,2026-11-30,61610.67177199432
-Banca Central,Crédito Interno Neto,Total,18/12/2026,2026-12-18,63996.06068080394
+Banca Central,Crédito Interno Neto,Total,24/12/2026,2026-12-24,50910.18128532911
 Banca Central,Crédito Neto al SPNF,Total,31/12/1987,1987-12-31,-393.04
 Banca Central,Crédito Neto al SPNF,Total,31/12/1988,1988-12-31,-130.072
 Banca Central,Crédito Neto al SPNF,Total,31/1/1989,1989-01-31,-94.132
@@ -9985,7 +9985,7 @@ Banca Central,Crédito Neto al SPNF,Total,31/8/2026,2026-08-31,152070.7078434511
 Banca Central,Crédito Neto al SPNF,Total,30/9/2026,2026-09-30,155380.1722908288
 Banca Central,Crédito Neto al SPNF,Total,31/10/2026,2026-10-31,151009.5435281288
 Banca Central,Crédito Neto al SPNF,Total,30/11/2026,2026-11-30,154771.3545093614
-Banca Central,Crédito Neto al SPNF,Total,18/12/2026,2026-12-18,154937.1904450949
+Banca Central,Crédito Neto al SPNF,Total,24/12/2026,2026-12-24,137790.641678645
 Banca Central,Crédito a otros sectores (financiero y privado),ME,31/10/2001,2001-10-31,2869.44550239
 Banca Central,Crédito a otros sectores (financiero y privado),ME,30/11/2001,2001-11-30,2807.5903078659003
 Banca Central,Crédito a otros sectores (financiero y privado),ME,31/12/2001,2001-12-31,2820.0130903212003
@@ -10288,7 +10288,7 @@ Banca Central,Crédito a otros sectores (financiero y privado),ME,31/8/2026,2026
 Banca Central,Crédito a otros sectores (financiero y privado),ME,30/9/2026,2026-09-30,2433.41666019
 Banca Central,Crédito a otros sectores (financiero y privado),ME,31/10/2026,2026-10-31,2447.3731925214
 Banca Central,Crédito a otros sectores (financiero y privado),ME,30/11/2026,2026-11-30,2408.586728114
-Banca Central,Crédito a otros sectores (financiero y privado),ME,18/12/2026,2026-12-18,2377.90572219
+Banca Central,Crédito a otros sectores (financiero y privado),ME,24/12/2026,2026-12-24,2363.6857758336
 Banca Central,Crédito a otros sectores (financiero y privado),MN,31/10/2001,2001-10-31,50.62372012
 Banca Central,Crédito a otros sectores (financiero y privado),MN,30/11/2001,2001-11-30,50.68964643
 Banca Central,Crédito a otros sectores (financiero y privado),MN,31/12/2001,2001-12-31,39.2143137
@@ -10591,7 +10591,7 @@ Banca Central,Crédito a otros sectores (financiero y privado),MN,31/8/2026,2026
 Banca Central,Crédito a otros sectores (financiero y privado),MN,30/9/2026,2026-09-30,15813.33407067
 Banca Central,Crédito a otros sectores (financiero y privado),MN,31/10/2026,2026-10-31,15389.13218654
 Banca Central,Crédito a otros sectores (financiero y privado),MN,30/11/2026,2026-11-30,13684.31699579
-Banca Central,Crédito a otros sectores (financiero y privado),MN,18/12/2026,2026-12-18,13703.4659384
+Banca Central,Crédito a otros sectores (financiero y privado),MN,24/12/2026,2026-12-24,13427.91374449
 Banca Central,Crédito a otros sectores (financiero y privado),PRO MEMORIA ME,31/10/2001,2001-10-31,423.22205049999997
 Banca Central,Crédito a otros sectores (financiero y privado),PRO MEMORIA ME,30/11/2001,2001-11-30,412.27464139000006
 Banca Central,Crédito a otros sectores (financiero y privado),PRO MEMORIA ME,31/12/2001,2001-12-31,414.0988385200001
@@ -10894,7 +10894,7 @@ Banca Central,Crédito a otros sectores (financiero y privado),PRO MEMORIA ME,31
 Banca Central,Crédito a otros sectores (financiero y privado),PRO MEMORIA ME,30/9/2026,2026-09-30,202.44730950000002
 Banca Central,Crédito a otros sectores (financiero y privado),PRO MEMORIA ME,31/10/2026,2026-10-31,202.42954446000002
 Banca Central,Crédito a otros sectores (financiero y privado),PRO MEMORIA ME,30/11/2026,2026-11-30,202.40224605999998
-Banca Central,Crédito a otros sectores (financiero y privado),PRO MEMORIA ME,18/12/2026,2026-12-18,202.37495507999998
+Banca Central,Crédito a otros sectores (financiero y privado),PRO MEMORIA ME,24/12/2026,2026-12-24,202.37035752
 Banca Central,Crédito a otros sectores (financiero y privado),Total,31/12/1987,1987-12-31,541.378
 Banca Central,Crédito a otros sectores (financiero y privado),Total,31/12/1988,1988-12-31,827.075
 Banca Central,Crédito a otros sectores (financiero y privado),Total,31/1/1989,1989-01-31,861.775
@@ -11352,7 +11352,7 @@ Banca Central,Crédito a otros sectores (financiero y privado),Total,31/8/2026,2
 Banca Central,Crédito a otros sectores (financiero y privado),Total,30/9/2026,2026-09-30,18246.75073086
 Banca Central,Crédito a otros sectores (financiero y privado),Total,31/10/2026,2026-10-31,17836.5053790614
 Banca Central,Crédito a otros sectores (financiero y privado),Total,30/11/2026,2026-11-30,16092.903723904
-Banca Central,Crédito a otros sectores (financiero y privado),Total,18/12/2026,2026-12-18,16081.37166059
+Banca Central,Crédito a otros sectores (financiero y privado),Total,24/12/2026,2026-12-24,15791.5995203236
 Banca Central,Crédito del BCB al SPNF,ME,31/10/2001,2001-10-31,4711.6368871506
 Banca Central,Crédito del BCB al SPNF,ME,30/11/2001,2001-11-30,4729.9584959814
 Banca Central,Crédito del BCB al SPNF,ME,31/12/2001,2001-12-31,4728.4963891176
@@ -11655,7 +11655,7 @@ Banca Central,Crédito del BCB al SPNF,ME,31/8/2026,2026-08-31,4791.854716789599
 Banca Central,Crédito del BCB al SPNF,ME,30/9/2026,2026-09-30,4789.557124539199
 Banca Central,Crédito del BCB al SPNF,ME,31/10/2026,2026-10-31,4826.1105135945
 Banca Central,Crédito del BCB al SPNF,ME,30/11/2026,2026-11-30,4758.515626725
-Banca Central,Crédito del BCB al SPNF,ME,18/12/2026,2026-12-18,4698.5343373125
+Banca Central,Crédito del BCB al SPNF,ME,24/12/2026,2026-12-24,4670.54306892
 Banca Central,Crédito del BCB al SPNF,MN,31/10/2001,2001-10-31,300.38725023
 Banca Central,Crédito del BCB al SPNF,MN,30/11/2001,2001-11-30,300.24095083
 Banca Central,Crédito del BCB al SPNF,MN,31/12/2001,2001-12-31,707.9619900900001
@@ -11958,7 +11958,7 @@ Banca Central,Crédito del BCB al SPNF,MN,31/8/2026,2026-08-31,195462.3466869846
 Banca Central,Crédito del BCB al SPNF,MN,30/9/2026,2026-09-30,194968.3816825735
 Banca Central,Crédito del BCB al SPNF,MN,31/10/2026,2026-10-31,194280.9624801555
 Banca Central,Crédito del BCB al SPNF,MN,30/11/2026,2026-11-30,195295.2665267473
-Banca Central,Crédito del BCB al SPNF,MN,18/12/2026,2026-12-18,195126.4737534877
+Banca Central,Crédito del BCB al SPNF,MN,24/12/2026,2026-12-24,195119.2635654863
 Banca Central,Crédito del BCB al SPNF,PRO MEMORIA ME,31/10/2001,2001-10-31,694.93169427
 Banca Central,Crédito del BCB al SPNF,PRO MEMORIA ME,30/11/2001,2001-11-30,694.56071894
 Banca Central,Crédito del BCB al SPNF,PRO MEMORIA ME,31/12/2001,2001-12-31,694.34601896
@@ -12261,7 +12261,7 @@ Banca Central,Crédito del BCB al SPNF,PRO MEMORIA ME,31/8/2026,2026-08-31,402.0
 Banca Central,Crédito del BCB al SPNF,PRO MEMORIA ME,30/9/2026,2026-09-30,398.46565095999995
 Banca Central,Crédito del BCB al SPNF,PRO MEMORIA ME,31/10/2026,2026-10-31,399.18201104999997
 Banca Central,Crédito del BCB al SPNF,PRO MEMORIA ME,30/11/2026,2026-11-30,399.87526275000005
-Banca Central,Crédito del BCB al SPNF,PRO MEMORIA ME,18/12/2026,2026-12-18,399.87526275
+Banca Central,Crédito del BCB al SPNF,PRO MEMORIA ME,24/12/2026,2026-12-24,399.87526275000005
 Banca Central,Crédito del BCB al SPNF,Total,31/12/1987,1987-12-31,3020.145
 Banca Central,Crédito del BCB al SPNF,Total,31/12/1988,1988-12-31,3532.344
 Banca Central,Crédito del BCB al SPNF,Total,31/1/1989,1989-01-31,3523.425
@@ -12719,7 +12719,7 @@ Banca Central,Crédito del BCB al SPNF,Total,31/8/2026,2026-08-31,200254.2014037
 Banca Central,Crédito del BCB al SPNF,Total,30/9/2026,2026-09-30,199757.9388071127
 Banca Central,Crédito del BCB al SPNF,Total,31/10/2026,2026-10-31,199107.07299375
 Banca Central,Crédito del BCB al SPNF,Total,30/11/2026,2026-11-30,200053.7821534723
-Banca Central,Crédito del BCB al SPNF,Total,18/12/2026,2026-12-18,199825.0080908002
+Banca Central,Crédito del BCB al SPNF,Total,24/12/2026,2026-12-24,199789.8066344063
 Banca Central,Depósitos del SPNF en el BCB,ME,31/1/2001,2001-01-31,-2112.7485723175996
 Banca Central,Depósitos del SPNF en el BCB,ME,28/2/2001,2001-02-28,-1923.7502307438
 Banca Central,Depósitos del SPNF en el BCB,ME,31/3/2001,2001-03-31,-1926.5648460825
@@ -13031,7 +13031,7 @@ Banca Central,Depósitos del SPNF en el BCB,ME,31/8/2026,2026-08-31,-17346.44494
 Banca Central,Depósitos del SPNF en el BCB,ME,30/9/2026,2026-09-30,-13246.1363922264
 Banca Central,Depósitos del SPNF en el BCB,ME,31/10/2026,2026-10-31,-15757.4089593921
 Banca Central,Depósitos del SPNF en el BCB,ME,30/11/2026,2026-11-30,-13717.571384447
-Banca Central,Depósitos del SPNF en el BCB,ME,18/12/2026,2026-12-18,-11865.46763869
+Banca Central,Depósitos del SPNF en el BCB,ME,24/12/2026,2026-12-24,-28462.2841274096
 Banca Central,Depósitos del SPNF en el BCB,MN,31/1/2001,2001-01-31,-2528.023637130001
 Banca Central,Depósitos del SPNF en el BCB,MN,28/2/2001,2001-02-28,-2488.58653231
 Banca Central,Depósitos del SPNF en el BCB,MN,31/3/2001,2001-03-31,-2425.18373419
@@ -13343,7 +13343,7 @@ Banca Central,Depósitos del SPNF en el BCB,MN,31/8/2026,2026-08-31,-30837.04861
 Banca Central,Depósitos del SPNF en el BCB,MN,30/9/2026,2026-09-30,-31131.63012405749
 Banca Central,Depósitos del SPNF en el BCB,MN,31/10/2026,2026-10-31,-32340.12050622917
 Banca Central,Depósitos del SPNF en el BCB,MN,30/11/2026,2026-11-30,-31564.85625966395
-Banca Central,Depósitos del SPNF en el BCB,MN,18/12/2026,2026-12-18,-33022.35000701535
+Banca Central,Depósitos del SPNF en el BCB,MN,24/12/2026,2026-12-24,-33536.88082835175
 Banca Central,Depósitos del SPNF en el BCB,PRO MEMORIA ME,31/1/2001,2001-01-31,-329.6019613599999
 Banca Central,Depósitos del SPNF en el BCB,PRO MEMORIA ME,28/2/2001,2001-02-28,-299.18355066000004
 Banca Central,Depósitos del SPNF en el BCB,PRO MEMORIA ME,31/3/2001,2001-03-31,-297.76890975000003
@@ -13655,7 +13655,7 @@ Banca Central,Depósitos del SPNF en el BCB,PRO MEMORIA ME,31/8/2026,2026-08-31,
 Banca Central,Depósitos del SPNF en el BCB,PRO MEMORIA ME,30/9/2026,2026-09-30,-1102.0080193200001
 Banca Central,Depósitos del SPNF en el BCB,PRO MEMORIA ME,31/10/2026,2026-10-31,-1303.34234569
 Banca Central,Depósitos del SPNF en el BCB,PRO MEMORIA ME,30/11/2026,2026-11-30,-1152.73709113
-Banca Central,Depósitos del SPNF en el BCB,PRO MEMORIA ME,18/12/2026,2026-12-18,-1009.82703308
+Banca Central,Depósitos del SPNF en el BCB,PRO MEMORIA ME,24/12/2026,2026-12-24,-2436.83939447
 Banca Central,Depósitos del SPNF en el BCB,Total,31/12/1987,1987-12-31,-3413.185
 Banca Central,Depósitos del SPNF en el BCB,Total,31/12/1988,1988-12-31,-3662.416
 Banca Central,Depósitos del SPNF en el BCB,Total,31/1/1989,1989-01-31,-3617.557
@@ -14113,7 +14113,7 @@ Banca Central,Depósitos del SPNF en el BCB,Total,31/8/2026,2026-08-31,-48183.49
 Banca Central,Depósitos del SPNF en el BCB,Total,30/9/2026,2026-09-30,-44377.7665162839
 Banca Central,Depósitos del SPNF en el BCB,Total,31/10/2026,2026-10-31,-48097.52946562127
 Banca Central,Depósitos del SPNF en el BCB,Total,30/11/2026,2026-11-30,-45282.42764411095
-Banca Central,Depósitos del SPNF en el BCB,Total,18/12/2026,2026-12-18,-44887.81764570535
+Banca Central,Depósitos del SPNF en el BCB,Total,24/12/2026,2026-12-24,-61999.16495576135
 Banca Central,Emisión Monetaria,Total,31/12/1987,1987-12-31,414.143
 Banca Central,Emisión Monetaria,Total,31/12/1988,1988-12-31,541.93
 Banca Central,Emisión Monetaria,Total,31/1/1989,1989-01-31,440.593
@@ -14571,7 +14571,7 @@ Banca Central,Emisión Monetaria,Total,31/8/2026,2026-08-31,105416.6183609
 Banca Central,Emisión Monetaria,Total,30/9/2026,2026-09-30,106848.466495
 Banca Central,Emisión Monetaria,Total,31/10/2026,2026-10-31,106071.4378461
 Banca Central,Emisión Monetaria,Total,30/11/2026,2026-11-30,105571.9951561
-Banca Central,Emisión Monetaria,Total,18/12/2026,2026-12-18,110880.4912869
+Banca Central,Emisión Monetaria,Total,24/12/2026,2026-12-24,113832.6322055
 Banca Central,Reservas bancarias,ME,31/12/1994,1994-12-31,1123.3999999999999
 Banca Central,Reservas bancarias,ME,31/12/1995,1995-12-31,1236
 Banca Central,Reservas bancarias,ME,31/12/1996,1996-12-31,1998.7010970000001
@@ -14923,7 +14923,7 @@ Banca Central,Reservas bancarias,ME,31/8/2026,2026-08-31,27393.545828735998
 Banca Central,Reservas bancarias,ME,30/9/2026,2026-09-30,26642.375344849
 Banca Central,Reservas bancarias,ME,31/10/2026,2026-10-31,26504.2106575896
 Banca Central,Reservas bancarias,ME,30/11/2026,2026-11-30,25431.720365674
-Banca Central,Reservas bancarias,ME,18/12/2026,2026-12-18,24965.3295180125
+Banca Central,Reservas bancarias,ME,24/12/2026,2026-12-24,24853.69517356
 Banca Central,Reservas bancarias,MN,31/12/1994,1994-12-31,230.8
 Banca Central,Reservas bancarias,MN,31/12/1995,1995-12-31,113.6
 Banca Central,Reservas bancarias,MN,31/12/1996,1996-12-31,173.48697700000002
@@ -15275,7 +15275,7 @@ Banca Central,Reservas bancarias,MN,31/8/2026,2026-08-31,35482.99923724001
 Banca Central,Reservas bancarias,MN,30/9/2026,2026-09-30,35409.587363629995
 Banca Central,Reservas bancarias,MN,31/10/2026,2026-10-31,35561.49837072
 Banca Central,Reservas bancarias,MN,30/11/2026,2026-11-30,35471.72999653
-Banca Central,Reservas bancarias,MN,18/12/2026,2026-12-18,37419.38326285001
+Banca Central,Reservas bancarias,MN,24/12/2026,2026-12-24,34339.11023353
 Banca Central,Reservas bancarias,MVDOL,31/12/1995,1995-12-31,61.6
 Banca Central,Reservas bancarias,MVDOL,31/1/2001,2001-01-31,27.332471208699996
 Banca Central,Reservas bancarias,MVDOL,28/2/2001,2001-02-28,27.922895109200002
@@ -15588,7 +15588,7 @@ Banca Central,Reservas bancarias,MVDOL,31/8/2026,2026-08-31,86.45507257359999
 Banca Central,Reservas bancarias,MVDOL,30/9/2026,2026-09-30,99.56096680659999
 Banca Central,Reservas bancarias,MVDOL,31/10/2026,2026-10-31,78.37877276969999
 Banca Central,Reservas bancarias,MVDOL,30/11/2026,2026-11-30,77.14701372700002
-Banca Central,Reservas bancarias,MVDOL,18/12/2026,2026-12-18,76.1745723775
+Banca Central,Reservas bancarias,MVDOL,24/12/2026,2026-12-24,75.72076641440002
 Banca Central,Reservas bancarias,PRO MEMORIA ME + MVDOL,31/12/1994,1994-12-31,239.53091684434963
 Banca Central,Reservas bancarias,PRO MEMORIA ME + MVDOL,31/12/1995,1995-12-31,262.67206477732793
 Banca Central,Reservas bancarias,PRO MEMORIA ME + MVDOL,31/12/1996,1996-12-31,385.8496326254827
@@ -15940,7 +15940,7 @@ Banca Central,Reservas bancarias,PRO MEMORIA ME + MVDOL,31/8/2026,2026-08-31,230
 Banca Central,Reservas bancarias,PRO MEMORIA ME + MVDOL,30/9/2026,2026-09-30,2224.78671478
 Banca Central,Reservas bancarias,PRO MEMORIA ME + MVDOL,31/10/2026,2026-10-31,2198.7253457700003
 Banca Central,Reservas bancarias,PRO MEMORIA ME + MVDOL,30/11/2026,2026-11-30,2143.60230079
-Banca Central,Reservas bancarias,PRO MEMORIA ME + MVDOL,18/12/2026,2026-12-18,2131.19183748
+Banca Central,Reservas bancarias,PRO MEMORIA ME + MVDOL,24/12/2026,2026-12-24,2134.36780308
 Banca Central,Reservas bancarias,Total,31/12/1987,1987-12-31,187.95319800000001
 Banca Central,Reservas bancarias,Total,31/12/1988,1988-12-31,404.715298
 Banca Central,Reservas bancarias,Total,31/1/1989,1989-01-31,408.427
@@ -16398,7 +16398,7 @@ Banca Central,Reservas bancarias,Total,31/8/2026,2026-08-31,63143.73417780517
 Banca Central,Reservas bancarias,Total,30/9/2026,2026-09-30,62273.10417523685
 Banca Central,Reservas bancarias,Total,31/10/2026,2026-10-31,62253.05932736491
 Banca Central,Reservas bancarias,Total,30/11/2026,2026-11-30,61114.546565853416
-Banca Central,Reservas bancarias,Total,18/12/2026,2026-12-18,62595.30041554818
+Banca Central,Reservas bancarias,Total,24/12/2026,2026-12-24,59400.403359832046
 Banca Central,Reservas bancarias,UFV,30/6/2005,2005-06-30,8.123974275577499
 Banca Central,Reservas bancarias,UFV,31/7/2005,2005-07-31,8.186384980160101
 Banca Central,Reservas bancarias,UFV,31/8/2005,2005-08-31,23.2002622766832
@@ -16657,7 +16657,7 @@ Banca Central,Reservas bancarias,UFV,31/8/2026,2026-08-31,180.7340392555629
 Banca Central,Reservas bancarias,UFV,30/9/2026,2026-09-30,121.58049995124549
 Banca Central,Reservas bancarias,UFV,31/10/2026,2026-10-31,108.97152628560808
 Banca Central,Reservas bancarias,UFV,30/11/2026,2026-11-30,133.94918992241273
-Banca Central,Reservas bancarias,UFV,18/12/2026,2026-12-18,134.4130623081741
+Banca Central,Reservas bancarias,UFV,24/12/2026,2026-12-24,131.8771863276399
 Encaje Legal,"Efectivo ME, MVDOL",Total,31/7/1999,1999-07-31,60.72783937463557
 Encaje Legal,"Efectivo ME, MVDOL",Total,31/8/1999,1999-08-31,68.24147495626822
 Encaje Legal,"Efectivo ME, MVDOL",Total,30/9/1999,1999-09-30,56.88103779591835
@@ -16987,7 +16987,7 @@ Encaje Legal,"Efectivo ME, MVDOL",Total,31/8/2026,2026-08-31,487.2828001789598
 Encaje Legal,"Efectivo ME, MVDOL",Total,30/9/2026,2026-09-30,511.75239060451753
 Encaje Legal,"Efectivo ME, MVDOL",Total,31/10/2026,2026-10-31,517.1308194722913
 Encaje Legal,"Efectivo ME, MVDOL",Total,30/11/2026,2026-11-30,743.3011060062124
-Encaje Legal,"Efectivo ME, MVDOL",Total,18/12/2026,2026-12-18,726.5210477351787
+Encaje Legal,"Efectivo ME, MVDOL",Total,24/12/2026,2026-12-24,730.8989673852001
 Encaje Legal,"Efectivo MN, UFV",PRO MEMORIA MN,31/7/1999,1999-07-31,191.50161608446064
 Encaje Legal,"Efectivo MN, UFV",PRO MEMORIA MN,31/8/1999,1999-08-31,250.0100106678571
 Encaje Legal,"Efectivo MN, UFV",PRO MEMORIA MN,30/9/1999,1999-09-30,264.5300554208455
@@ -17317,7 +17317,7 @@ Encaje Legal,"Efectivo MN, UFV",PRO MEMORIA MN,31/8/2026,2026-08-31,23821.518488
 Encaje Legal,"Efectivo MN, UFV",PRO MEMORIA MN,30/9/2026,2026-09-30,21779.894660730002
 Encaje Legal,"Efectivo MN, UFV",PRO MEMORIA MN,31/10/2026,2026-10-31,22851.540616944003
 Encaje Legal,"Efectivo MN, UFV",PRO MEMORIA MN,30/11/2026,2026-11-30,23151.541540524
-Encaje Legal,"Efectivo MN, UFV",PRO MEMORIA MN,18/12/2026,2026-12-18,25521.294760378005
+Encaje Legal,"Efectivo MN, UFV",PRO MEMORIA MN,24/12/2026,2026-12-24,20998.011993526
 Encaje Legal,"Efectivo MN, UFV",Total,31/7/1999,1999-07-31,32.8476185393586
 Encaje Legal,"Efectivo MN, UFV",Total,31/8/1999,1999-08-31,42.59114321428571
 Encaje Legal,"Efectivo MN, UFV",Total,30/9/1999,1999-09-30,44.83560261370262
@@ -17647,7 +17647,7 @@ Encaje Legal,"Efectivo MN, UFV",Total,31/8/2026,2026-08-31,1998.4495375981542
 Encaje Legal,"Efectivo MN, UFV",Total,30/9/2026,2026-09-30,1811.9712696114811
 Encaje Legal,"Efectivo MN, UFV",Total,31/10/2026,2026-10-31,1890.1191577290326
 Encaje Legal,"Efectivo MN, UFV",Total,30/11/2026,2026-11-30,1945.5076924810082
-Encaje Legal,"Efectivo MN, UFV",Total,18/12/2026,2026-12-18,2172.0250859896173
+Encaje Legal,"Efectivo MN, UFV",Total,24/12/2026,2026-12-24,1797.7749994457192
 Encaje Legal,Encaje Constituido,Total,31/7/1999,1999-07-31,346.8512176865889
 Encaje Legal,Encaje Constituido,Total,31/8/1999,1999-08-31,367.43203569241984
 Encaje Legal,Encaje Constituido,Total,30/9/1999,1999-09-30,362.05368887900863
@@ -17977,7 +17977,7 @@ Encaje Legal,Encaje Constituido,Total,31/8/2026,2026-08-31,3254.4694387177856
 Encaje Legal,Encaje Constituido,Total,30/9/2026,2026-09-30,3192.533983491323
 Encaje Legal,Encaje Constituido,Total,31/10/2026,2026-10-31,3273.103905496427
 Encaje Legal,Encaje Constituido,Total,30/11/2026,2026-11-30,3494.240708862011
-Encaje Legal,Encaje Constituido,Total,18/12/2026,2026-12-18,3744.1976389358597
+Encaje Legal,Encaje Constituido,Total,24/12/2026,2026-12-24,3373.9235723488982
 Encaje Legal,"Excedente ME, MVDOL",Total,31/7/1999,1999-07-31,15.688332975218664
 Encaje Legal,"Excedente ME, MVDOL",Total,31/8/1999,1999-08-31,19.237830641399416
 Encaje Legal,"Excedente ME, MVDOL",Total,30/9/1999,1999-09-30,6.003049457725933
@@ -18307,7 +18307,7 @@ Encaje Legal,"Excedente ME, MVDOL",Total,31/8/2026,2026-08-31,268.43238750895966
 Encaje Legal,"Excedente ME, MVDOL",Total,30/9/2026,2026-09-30,293.71319024451753
 Encaje Legal,"Excedente ME, MVDOL",Total,31/10/2026,2026-10-31,303.4871810222911
 Encaje Legal,"Excedente ME, MVDOL",Total,30/11/2026,2026-11-30,374.51009863621226
-Encaje Legal,"Excedente ME, MVDOL",Total,18/12/2026,2026-12-18,360.3295039351789
+Encaje Legal,"Excedente ME, MVDOL",Total,24/12/2026,2026-12-24,359.9053619751997
 Encaje Legal,"Excedente MN, UFV",PRO MEMORIA MN,31/7/1999,1999-07-31,123.79457964131198
 Encaje Legal,"Excedente MN, UFV",PRO MEMORIA MN,31/8/1999,1999-08-31,181.89576285444605
 Encaje Legal,"Excedente MN, UFV",PRO MEMORIA MN,30/9/1999,1999-09-30,195.56283967740524
@@ -18637,7 +18637,7 @@ Encaje Legal,"Excedente MN, UFV",PRO MEMORIA MN,31/8/2026,2026-08-31,9419.741899
 Encaje Legal,"Excedente MN, UFV",PRO MEMORIA MN,30/9/2026,2026-09-30,7106.095613234198
 Encaje Legal,"Excedente MN, UFV",PRO MEMORIA MN,31/10/2026,2026-10-31,8084.368071462376
 Encaje Legal,"Excedente MN, UFV",PRO MEMORIA MN,30/11/2026,2026-11-30,8170.426241399232
-Encaje Legal,"Excedente MN, UFV",PRO MEMORIA MN,18/12/2026,2026-12-18,10079.586217696966
+Encaje Legal,"Excedente MN, UFV",PRO MEMORIA MN,24/12/2026,2026-12-24,5709.647030696506
 Encaje Legal,"Excedente MN, UFV",Total,31/7/1999,1999-07-31,21.23406168804665
 Encaje Legal,"Excedente MN, UFV",Total,31/8/1999,1999-08-31,30.987353126822153
 Encaje Legal,"Excedente MN, UFV",Total,30/9/1999,1999-09-30,33.14624401311953
@@ -18967,7 +18967,7 @@ Encaje Legal,"Excedente MN, UFV",Total,31/8/2026,2026-08-31,790.2468036671072
 Encaje Legal,"Excedente MN, UFV",Total,30/9/2026,2026-09-30,591.1893189046754
 Encaje Legal,"Excedente MN, UFV",Total,31/10/2026,2026-10-31,668.6822226188897
 Encaje Legal,"Excedente MN, UFV",Total,30/11/2026,2026-11-30,686.590440453717
-Encaje Legal,"Excedente MN, UFV",Total,18/12/2026,2026-12-18,857.8371249103801
+Encaje Legal,"Excedente MN, UFV",Total,24/12/2026,2026-12-24,488.8396430390844
 Encaje Legal,Excedente de Encaje,Total,31/7/1999,1999-07-31,36.922394663265315
 Encaje Legal,Excedente de Encaje,Total,31/8/1999,1999-08-31,50.22518376822156
 Encaje Legal,Excedente de Encaje,Total,30/9/1999,1999-09-30,39.14929347084546
@@ -19297,7 +19297,7 @@ Encaje Legal,Excedente de Encaje,Total,31/8/2026,2026-08-31,1058.679191176067
 Encaje Legal,Excedente de Encaje,Total,30/9/2026,2026-09-30,884.9025091491928
 Encaje Legal,Excedente de Encaje,Total,31/10/2026,2026-10-31,972.1694036411807
 Encaje Legal,Excedente de Encaje,Total,30/11/2026,2026-11-30,1061.1005390899293
-Encaje Legal,Excedente de Encaje,Total,18/12/2026,2026-12-18,1218.166628845559
+Encaje Legal,Excedente de Encaje,Total,24/12/2026,2026-12-24,848.7450050142842
 Encaje Legal,"Títulos ME, MVDOL",Total,31/7/1999,1999-07-31,235.60770031341107
 Encaje Legal,"Títulos ME, MVDOL",Total,31/8/1999,1999-08-31,240.1940042040816
 Encaje Legal,"Títulos ME, MVDOL",Total,30/9/1999,1999-09-30,244.3146524781341
@@ -19627,7 +19627,7 @@ Encaje Legal,"Títulos ME, MVDOL",Total,31/8/2026,2026-08-31,88.66274859
 Encaje Legal,"Títulos ME, MVDOL",Total,30/9/2026,2026-09-30,87.75195997
 Encaje Legal,"Títulos ME, MVDOL",Total,31/10/2026,2026-10-31,86.7302563976675
 Encaje Legal,"Títulos ME, MVDOL",Total,30/11/2026,2026-11-30,0
-Encaje Legal,"Títulos ME, MVDOL",Total,18/12/2026,2026-12-18,0
+Encaje Legal,"Títulos ME, MVDOL",Total,24/12/2026,2026-12-24,0
 Encaje Legal,"Títulos MN, UFV",PRO MEMORIA MN,31/7/1999,1999-07-31,103.00478664704082
 Encaje Legal,"Títulos MN, UFV",PRO MEMORIA MN,31/8/1999,1999-08-31,96.29977617539357
 Encaje Legal,"Títulos MN, UFV",PRO MEMORIA MN,30/9/1999,1999-09-30,94.53213634839652
@@ -19957,7 +19957,7 @@ Encaje Legal,"Títulos MN, UFV",PRO MEMORIA MN,31/8/2026,2026-08-31,8106.4862800
 Encaje Legal,"Títulos MN, UFV",PRO MEMORIA MN,30/9/2026,2026-09-30,9388.32152693
 Encaje Legal,"Títulos MN, UFV",PRO MEMORIA MN,31/10/2026,2026-10-31,9419.605193239999
 Encaje Legal,"Títulos MN, UFV",PRO MEMORIA MN,30/11/2026,2026-11-30,9584.63973346
-Encaje Legal,"Títulos MN, UFV",PRO MEMORIA MN,18/12/2026,2026-12-18,9936.405186229997
+Encaje Legal,"Títulos MN, UFV",PRO MEMORIA MN,24/12/2026,2026-12-24,9872.51539245
 Encaje Legal,"Títulos MN, UFV",Total,31/7/1999,1999-07-31,17.668059459183674
 Encaje Legal,"Títulos MN, UFV",Total,31/8/1999,1999-08-31,16.405413317784255
 Encaje Legal,"Títulos MN, UFV",Total,30/9/1999,1999-09-30,16.022395991253646
@@ -20287,7 +20287,7 @@ Encaje Legal,"Títulos MN, UFV",Total,31/8/2026,2026-08-31,680.0743523506712
 Encaje Legal,"Títulos MN, UFV",Total,30/9/2026,2026-09-30,781.0583633053245
 Encaje Legal,"Títulos MN, UFV",Total,31/10/2026,2026-10-31,779.1236718974358
 Encaje Legal,"Títulos MN, UFV",Total,30/11/2026,2026-11-30,805.4319103747899
-Encaje Legal,"Títulos MN, UFV",Total,18/12/2026,2026-12-18,845.6515052110635
+Encaje Legal,"Títulos MN, UFV",Total,24/12/2026,2026-12-24,845.2496055179794
 Operaciones con Títulos Públicos y financiamiento del BCB,Banco Central de Bolivia,ME,31/1/2007,2007-01-31,3.214
 Operaciones con Títulos Públicos y financiamiento del BCB,Banco Central de Bolivia,ME,28/2/2007,2007-02-28,4.814
 Operaciones con Títulos Públicos y financiamiento del BCB,Banco Central de Bolivia,ME,31/3/2007,2007-03-31,9.5
@@ -20527,7 +20527,7 @@ Operaciones con Títulos Públicos y financiamiento del BCB,Banco Central de Bol
 Operaciones con Títulos Públicos y financiamiento del BCB,Banco Central de Bolivia,ME,30/9/2026,2026-09-30,79
 Operaciones con Títulos Públicos y financiamiento del BCB,Banco Central de Bolivia,ME,31/10/2026,2026-10-31,79
 Operaciones con Títulos Públicos y financiamiento del BCB,Banco Central de Bolivia,ME,30/11/2026,2026-11-30,79
-Operaciones con Títulos Públicos y financiamiento del BCB,Banco Central de Bolivia,ME,18/12/2026,2026-12-18,79
+Operaciones con Títulos Públicos y financiamiento del BCB,Banco Central de Bolivia,ME,24/12/2026,2026-12-24,79
 Operaciones con Títulos Públicos y financiamiento del BCB,Banco Central de Bolivia,MN,31/1/2007,2007-01-31,1588.674
 Operaciones con Títulos Públicos y financiamiento del BCB,Banco Central de Bolivia,MN,28/2/2007,2007-02-28,1780.894
 Operaciones con Títulos Públicos y financiamiento del BCB,Banco Central de Bolivia,MN,31/3/2007,2007-03-31,1867.834
@@ -20767,7 +20767,7 @@ Operaciones con Títulos Públicos y financiamiento del BCB,Banco Central de Bol
 Operaciones con Títulos Públicos y financiamiento del BCB,Banco Central de Bolivia,MN,30/9/2026,2026-09-30,23242.388
 Operaciones con Títulos Públicos y financiamiento del BCB,Banco Central de Bolivia,MN,31/10/2026,2026-10-31,21512.281000000003
 Operaciones con Títulos Públicos y financiamiento del BCB,Banco Central de Bolivia,MN,30/11/2026,2026-11-30,20187.101
-Operaciones con Títulos Públicos y financiamiento del BCB,Banco Central de Bolivia,MN,18/12/2026,2026-12-18,20869.713
+Operaciones con Títulos Públicos y financiamiento del BCB,Banco Central de Bolivia,MN,24/12/2026,2026-12-24,21225.502
 Operaciones con Títulos Públicos y financiamiento del BCB,Banco Central de Bolivia,MVDOL,31/10/2007,2007-10-31,0
 Operaciones con Títulos Públicos y financiamiento del BCB,Banco Central de Bolivia,MVDOL,30/11/2007,2007-11-30,0
 Operaciones con Títulos Públicos y financiamiento del BCB,Banco Central de Bolivia,MVDOL,31/12/2007,2007-12-31,0
@@ -20998,7 +20998,7 @@ Operaciones con Títulos Públicos y financiamiento del BCB,Banco Central de Bol
 Operaciones con Títulos Públicos y financiamiento del BCB,Banco Central de Bolivia,MVDOL,30/9/2026,2026-09-30,219.844
 Operaciones con Títulos Públicos y financiamiento del BCB,Banco Central de Bolivia,MVDOL,31/10/2026,2026-10-31,219.844
 Operaciones con Títulos Públicos y financiamiento del BCB,Banco Central de Bolivia,MVDOL,30/11/2026,2026-11-30,219.844
-Operaciones con Títulos Públicos y financiamiento del BCB,Banco Central de Bolivia,MVDOL,18/12/2026,2026-12-18,219.844
+Operaciones con Títulos Públicos y financiamiento del BCB,Banco Central de Bolivia,MVDOL,24/12/2026,2026-12-24,219.844
 Operaciones con Títulos Públicos y financiamiento del BCB,Banco Central de Bolivia,Total,31/1/2007,2007-01-31,293.9486068268015
 Operaciones con Títulos Públicos y financiamiento del BCB,Banco Central de Bolivia,Total,28/2/2007,2007-02-28,343.8024632446135
 Operaciones con Títulos Públicos y financiamiento del BCB,Banco Central de Bolivia,Total,31/3/2007,2007-03-31,396.1387420785805
@@ -21238,7 +21238,7 @@ Operaciones con Títulos Públicos y financiamiento del BCB,Banco Central de Bol
 Operaciones con Títulos Públicos y financiamiento del BCB,Banco Central de Bolivia,Total,30/9/2026,2026-09-30,2710.7590978685525
 Operaciones con Títulos Públicos y financiamiento del BCB,Banco Central de Bolivia,Total,31/10/2026,2026-10-31,2509.157222015716
 Operaciones con Títulos Públicos y financiamiento del BCB,Banco Central de Bolivia,Total,30/11/2026,2026-11-30,2402.1917079142854
-Operaciones con Títulos Públicos y financiamiento del BCB,Banco Central de Bolivia,Total,18/12/2026,2026-12-18,2456.90868779234
+Operaciones con Títulos Públicos y financiamiento del BCB,Banco Central de Bolivia,Total,24/12/2026,2026-12-24,2492.478441557363
 Operaciones con Títulos Públicos y financiamiento del BCB,Banco Central de Bolivia,UFV,31/1/2007,2007-01-31,593.5
 Operaciones con Títulos Públicos y financiamiento del BCB,Banco Central de Bolivia,UFV,28/2/2007,2007-02-28,742.5
 Operaciones con Títulos Públicos y financiamiento del BCB,Banco Central de Bolivia,UFV,31/3/2007,2007-03-31,977.5
@@ -21478,7 +21478,7 @@ Operaciones con Títulos Públicos y financiamiento del BCB,Banco Central de Bol
 Operaciones con Títulos Públicos y financiamiento del BCB,Banco Central de Bolivia,UFV,30/9/2026,2026-09-30,935.181
 Operaciones con Títulos Públicos y financiamiento del BCB,Banco Central de Bolivia,UFV,31/10/2026,2026-10-31,798.09
 Operaciones con Títulos Públicos y financiamiento del BCB,Banco Central de Bolivia,UFV,30/11/2026,2026-11-30,699.103
-Operaciones con Títulos Públicos y financiamiento del BCB,Banco Central de Bolivia,UFV,18/12/2026,2026-12-18,602.944
+Operaciones con Títulos Públicos y financiamiento del BCB,Banco Central de Bolivia,UFV,24/12/2026,2026-12-24,580.159
 Operaciones con Títulos Públicos y financiamiento del BCB,Créditos de Liquidez c/garantía del encaje legal en títulos,"ME, MVDOL",30/9/1998,1998-09-30,4.7
 Operaciones con Títulos Públicos y financiamiento del BCB,Créditos de Liquidez c/garantía del encaje legal en títulos,"ME, MVDOL",31/10/1998,1998-10-31,7.2415
 Operaciones con Títulos Públicos y financiamiento del BCB,Créditos de Liquidez c/garantía del encaje legal en títulos,"ME, MVDOL",30/11/1998,1998-11-30,14.4
@@ -21818,7 +21818,7 @@ Operaciones con Títulos Públicos y financiamiento del BCB,Créditos de Liquide
 Operaciones con Títulos Públicos y financiamiento del BCB,Créditos de Liquidez c/garantía del encaje legal en títulos,"ME, MVDOL",30/9/2026,2026-09-30,0
 Operaciones con Títulos Públicos y financiamiento del BCB,Créditos de Liquidez c/garantía del encaje legal en títulos,"ME, MVDOL",31/10/2026,2026-10-31,0
 Operaciones con Títulos Públicos y financiamiento del BCB,Créditos de Liquidez c/garantía del encaje legal en títulos,"ME, MVDOL",30/11/2026,2026-11-30,0
-Operaciones con Títulos Públicos y financiamiento del BCB,Créditos de Liquidez c/garantía del encaje legal en títulos,"ME, MVDOL",18/12/2026,2026-12-18,0
+Operaciones con Títulos Públicos y financiamiento del BCB,Créditos de Liquidez c/garantía del encaje legal en títulos,"ME, MVDOL",24/12/2026,2026-12-24,0
 Operaciones con Títulos Públicos y financiamiento del BCB,Créditos de Liquidez c/garantía del encaje legal en títulos,"MN, UFV",30/9/1998,1998-09-30,0
 Operaciones con Títulos Públicos y financiamiento del BCB,Créditos de Liquidez c/garantía del encaje legal en títulos,"MN, UFV",31/10/1998,1998-10-31,0.00727097
 Operaciones con Títulos Públicos y financiamiento del BCB,Créditos de Liquidez c/garantía del encaje legal en títulos,"MN, UFV",30/11/1998,1998-11-30,2.5
@@ -22158,7 +22158,7 @@ Operaciones con Títulos Públicos y financiamiento del BCB,Créditos de Liquide
 Operaciones con Títulos Públicos y financiamiento del BCB,Créditos de Liquidez c/garantía del encaje legal en títulos,"MN, UFV",30/9/2026,2026-09-30,4
 Operaciones con Títulos Públicos y financiamiento del BCB,Créditos de Liquidez c/garantía del encaje legal en títulos,"MN, UFV",31/10/2026,2026-10-31,35.15
 Operaciones con Títulos Públicos y financiamiento del BCB,Créditos de Liquidez c/garantía del encaje legal en títulos,"MN, UFV",30/11/2026,2026-11-30,34.42
-Operaciones con Títulos Públicos y financiamiento del BCB,Créditos de Liquidez c/garantía del encaje legal en títulos,"MN, UFV",18/12/2026,2026-12-18,35.85
+Operaciones con Títulos Públicos y financiamiento del BCB,Créditos de Liquidez c/garantía del encaje legal en títulos,"MN, UFV",24/12/2026,2026-12-24,33.575
 Operaciones con Títulos Públicos y financiamiento del BCB,Créditos de Liquidez c/garantía del encaje legal en títulos,Total,30/9/1998,1998-09-30,4.7
 Operaciones con Títulos Públicos y financiamiento del BCB,Créditos de Liquidez c/garantía del encaje legal en títulos,Total,31/10/1998,1998-10-31,7.24280071019678
 Operaciones con Títulos Públicos y financiamiento del BCB,Créditos de Liquidez c/garantía del encaje legal en títulos,Total,30/11/1998,1998-11-30,14.845632798573975
@@ -22498,7 +22498,7 @@ Operaciones con Títulos Públicos y financiamiento del BCB,Créditos de Liquide
 Operaciones con Títulos Públicos y financiamiento del BCB,Créditos de Liquidez c/garantía del encaje legal en títulos,Total,30/9/2026,2026-09-30,0.3327787021630616
 Operaciones con Títulos Públicos y financiamiento del BCB,Créditos de Liquidez c/garantía del encaje legal en títulos,Total,31/10/2026,2026-10-31,2.9073614557485525
 Operaciones con Títulos Públicos y financiamiento del BCB,Créditos de Liquidez c/garantía del encaje legal en títulos,Total,30/11/2026,2026-11-30,2.892436974789916
-Operaciones con Títulos Públicos y financiamiento del BCB,Créditos de Liquidez c/garantía del encaje legal en títulos,Total,18/12/2026,2026-12-18,3.0510638297872337
+Operaciones con Títulos Públicos y financiamiento del BCB,Créditos de Liquidez c/garantía del encaje legal en títulos,Total,24/12/2026,2026-12-24,2.874571917808219
 Operaciones con Títulos Públicos y financiamiento del BCB,Financiamiento de corto plazo al sistema financiero,Total,31/12/2002,2002-12-31,6.141764705882354
 Operaciones con Títulos Públicos y financiamiento del BCB,Financiamiento de corto plazo al sistema financiero,Total,31/1/2003,2003-01-31,2.458167330677291
 Operaciones con Títulos Públicos y financiamiento del BCB,Financiamiento de corto plazo al sistema financiero,Total,28/2/2003,2003-02-28,37.517615894039736
@@ -22787,7 +22787,7 @@ Operaciones con Títulos Públicos y financiamiento del BCB,Financiamiento de co
 Operaciones con Títulos Públicos y financiamiento del BCB,Financiamiento de corto plazo al sistema financiero,Total,30/9/2026,2026-09-30,17.23098343510815
 Operaciones con Títulos Públicos y financiamiento del BCB,Financiamiento de corto plazo al sistema financiero,Total,31/10/2026,2026-10-31,7.073389164598842
 Operaciones con Títulos Públicos y financiamiento del BCB,Financiamiento de corto plazo al sistema financiero,Total,30/11/2026,2026-11-30,12.071199579831934
-Operaciones con Títulos Públicos y financiamiento del BCB,Financiamiento de corto plazo al sistema financiero,Total,18/12/2026,2026-12-18,29.519172340425527
+Operaciones con Títulos Públicos y financiamiento del BCB,Financiamiento de corto plazo al sistema financiero,Total,24/12/2026,2026-12-24,10.077934503424657
 Operaciones con Títulos Públicos y financiamiento del BCB,Reportos,"ME, MVDOL",31/12/2002,2002-12-31,4.98
 Operaciones con Títulos Públicos y financiamiento del BCB,Reportos,"ME, MVDOL",31/1/2003,2003-01-31,0
 Operaciones con Títulos Públicos y financiamiento del BCB,Reportos,"ME, MVDOL",28/2/2003,2003-02-28,35.16
@@ -23076,7 +23076,7 @@ Operaciones con Títulos Públicos y financiamiento del BCB,Reportos,"ME, MVDOL"
 Operaciones con Títulos Públicos y financiamiento del BCB,Reportos,"ME, MVDOL",30/9/2026,2026-09-30,0
 Operaciones con Títulos Públicos y financiamiento del BCB,Reportos,"ME, MVDOL",31/10/2026,2026-10-31,0
 Operaciones con Títulos Públicos y financiamiento del BCB,Reportos,"ME, MVDOL",30/11/2026,2026-11-30,0
-Operaciones con Títulos Públicos y financiamiento del BCB,Reportos,"ME, MVDOL",18/12/2026,2026-12-18,0
+Operaciones con Títulos Públicos y financiamiento del BCB,Reportos,"ME, MVDOL",24/12/2026,2026-12-24,0
 Operaciones con Títulos Públicos y financiamiento del BCB,Reportos,"MN, UFV",31/12/2002,2002-12-31,8.64
 Operaciones con Títulos Públicos y financiamiento del BCB,Reportos,"MN, UFV",31/1/2003,2003-01-31,15.31
 Operaciones con Títulos Públicos y financiamiento del BCB,Reportos,"MN, UFV",28/2/2003,2003-02-28,16.86
@@ -23365,7 +23365,7 @@ Operaciones con Títulos Públicos y financiamiento del BCB,Reportos,"MN, UFV",3
 Operaciones con Títulos Públicos y financiamiento del BCB,Reportos,"MN, UFV",30/9/2026,2026-09-30,203.11642088999997
 Operaciones con Títulos Públicos y financiamiento del BCB,Reportos,"MN, UFV",31/10/2026,2026-10-31,50.367275
 Operaciones con Títulos Públicos y financiamiento del BCB,Reportos,"MN, UFV",30/11/2026,2026-11-30,109.227275
-Operaciones con Títulos Públicos y financiamiento del BCB,Reportos,"MN, UFV",18/12/2026,2026-12-18,311.000275
+Operaciones con Títulos Públicos y financiamiento del BCB,Reportos,"MN, UFV",24/12/2026,2026-12-24,84.135275
 Operaciones con Títulos Públicos y financiamiento del BCB,Reportos,Total,30/9/1998,1998-09-30,0
 Operaciones con Títulos Públicos y financiamiento del BCB,Reportos,Total,31/10/1998,1998-10-31,0
 Operaciones con Títulos Públicos y financiamiento del BCB,Reportos,Total,30/11/1998,1998-11-30,0
@@ -23705,7 +23705,7 @@ Operaciones con Títulos Públicos y financiamiento del BCB,Reportos,Total,31/8/
 Operaciones con Títulos Públicos y financiamiento del BCB,Reportos,Total,30/9/2026,2026-09-30,16.89820473294509
 Operaciones con Títulos Públicos y financiamiento del BCB,Reportos,Total,31/10/2026,2026-10-31,4.166027708850289
 Operaciones con Títulos Públicos y financiamiento del BCB,Reportos,Total,30/11/2026,2026-11-30,9.178762605042017
-Operaciones con Títulos Públicos y financiamiento del BCB,Reportos,Total,18/12/2026,2026-12-18,26.468108510638295
+Operaciones con Títulos Públicos y financiamiento del BCB,Reportos,Total,24/12/2026,2026-12-24,7.203362585616438
 Operaciones con Títulos Públicos y financiamiento del BCB,Saldos netos de títulos,Total,31/1/2007,2007-01-31,952.7321461390645
 Operaciones con Títulos Públicos y financiamiento del BCB,Saldos netos de títulos,Total,28/2/2007,2007-02-28,1005.8768980773131
 Operaciones con Títulos Públicos y financiamiento del BCB,Saldos netos de títulos,Total,31/3/2007,2007-03-31,1057.0938687617238
@@ -23945,7 +23945,7 @@ Operaciones con Títulos Públicos y financiamiento del BCB,Saldos netos de tít
 Operaciones con Títulos Públicos y financiamiento del BCB,Saldos netos de títulos,Total,30/9/2026,2026-09-30,9447.727628650584
 Operaciones con Títulos Públicos y financiamiento del BCB,Saldos netos de títulos,Total,31/10/2026,2026-10-31,9335.816471808934
 Operaciones con Títulos Públicos y financiamiento del BCB,Saldos netos de títulos,Total,30/11/2026,2026-11-30,9405.931817157983
-Operaciones con Títulos Públicos y financiamiento del BCB,Saldos netos de títulos,Total,18/12/2026,2026-12-18,9563.606709068936
+Operaciones con Títulos Públicos y financiamiento del BCB,Saldos netos de títulos,Total,24/12/2026,2026-12-24,9665.328369639556
 Operaciones con Títulos Públicos y financiamiento del BCB,Tesoro General de la Nación,ME,31/1/2007,2007-01-31,139.564
 Operaciones con Títulos Públicos y financiamiento del BCB,Tesoro General de la Nación,ME,28/2/2007,2007-02-28,134.791
 Operaciones con Títulos Públicos y financiamiento del BCB,Tesoro General de la Nación,ME,31/3/2007,2007-03-31,128.156
@@ -24010,7 +24010,7 @@ Operaciones con Títulos Públicos y financiamiento del BCB,Tesoro General de la
 Operaciones con Títulos Públicos y financiamiento del BCB,Tesoro General de la Nación,ME,30/9/2026,2026-09-30,66.59
 Operaciones con Títulos Públicos y financiamiento del BCB,Tesoro General de la Nación,ME,31/10/2026,2026-10-31,66.59
 Operaciones con Títulos Públicos y financiamiento del BCB,Tesoro General de la Nación,ME,30/11/2026,2026-11-30,66.59
-Operaciones con Títulos Públicos y financiamiento del BCB,Tesoro General de la Nación,ME,18/12/2026,2026-12-18,41.59
+Operaciones con Títulos Públicos y financiamiento del BCB,Tesoro General de la Nación,ME,24/12/2026,2026-12-24,41.59
 Operaciones con Títulos Públicos y financiamiento del BCB,Tesoro General de la Nación,MN,31/1/2007,2007-01-31,529.261
 Operaciones con Títulos Públicos y financiamiento del BCB,Tesoro General de la Nación,MN,28/2/2007,2007-02-28,589.761
 Operaciones con Títulos Públicos y financiamiento del BCB,Tesoro General de la Nación,MN,31/3/2007,2007-03-31,647.261
@@ -24250,7 +24250,7 @@ Operaciones con Títulos Públicos y financiamiento del BCB,Tesoro General de la
 Operaciones con Títulos Públicos y financiamiento del BCB,Tesoro General de la Nación,MN,30/9/2026,2026-09-30,76697.595
 Operaciones con Títulos Públicos y financiamiento del BCB,Tesoro General de la Nación,MN,31/10/2026,2026-10-31,78228.614
 Operaciones con Títulos Públicos y financiamiento del BCB,Tesoro General de la Nación,MN,30/11/2026,2026-11-30,79106.477
-Operaciones con Títulos Públicos y financiamiento del BCB,Tesoro General de la Nación,MN,18/12/2026,2026-12-18,79612.842
+Operaciones con Títulos Públicos y financiamiento del BCB,Tesoro General de la Nación,MN,24/12/2026,2026-12-24,79911.207
 Operaciones con Títulos Públicos y financiamiento del BCB,Tesoro General de la Nación,MVDOL,31/5/2024,2024-05-31,250
 Operaciones con Títulos Públicos y financiamiento del BCB,Tesoro General de la Nación,MVDOL,30/6/2024,2024-06-30,250
 Operaciones con Títulos Públicos y financiamiento del BCB,Tesoro General de la Nación,MVDOL,31/7/2024,2024-07-31,250
@@ -24282,7 +24282,7 @@ Operaciones con Títulos Públicos y financiamiento del BCB,Tesoro General de la
 Operaciones con Títulos Públicos y financiamiento del BCB,Tesoro General de la Nación,MVDOL,30/9/2026,2026-09-30,289.547
 Operaciones con Títulos Públicos y financiamiento del BCB,Tesoro General de la Nación,MVDOL,31/10/2026,2026-10-31,289.547
 Operaciones con Títulos Públicos y financiamiento del BCB,Tesoro General de la Nación,MVDOL,30/11/2026,2026-11-30,289.547
-Operaciones con Títulos Públicos y financiamiento del BCB,Tesoro General de la Nación,MVDOL,18/12/2026,2026-12-18,289.547
+Operaciones con Títulos Públicos y financiamiento del BCB,Tesoro General de la Nación,MVDOL,24/12/2026,2026-12-24,289.547
 Operaciones con Títulos Públicos y financiamiento del BCB,Tesoro General de la Nación,Total,31/1/2007,2007-01-31,658.783539312263
 Operaciones con Títulos Públicos y financiamiento del BCB,Tesoro General de la Nación,Total,28/2/2007,2007-02-28,662.0744348326996
 Operaciones con Títulos Públicos y financiamiento del BCB,Tesoro General de la Nación,Total,31/3/2007,2007-03-31,660.9551266831434
@@ -24522,7 +24522,7 @@ Operaciones con Títulos Públicos y financiamiento del BCB,Tesoro General de la
 Operaciones con Títulos Públicos y financiamiento del BCB,Tesoro General de la Nación,Total,30/9/2026,2026-09-30,6736.968530782031
 Operaciones con Títulos Públicos y financiamiento del BCB,Tesoro General de la Nación,Total,31/10/2026,2026-10-31,6826.659249793218
 Operaciones con Títulos Públicos y financiamiento del BCB,Tesoro General de la Nación,Total,30/11/2026,2026-11-30,7003.740109243698
-Operaciones con Títulos Públicos y financiamiento del BCB,Tesoro General de la Nación,Total,18/12/2026,2026-12-18,7106.698021276596
+Operaciones con Títulos Públicos y financiamiento del BCB,Tesoro General de la Nación,Total,24/12/2026,2026-12-24,7172.8499280821925
 Operaciones con Títulos Públicos y financiamiento del BCB,Tesoro General de la Nación,UFV,31/1/2007,2007-01-31,2986.349
 Operaciones con Títulos Públicos y financiamiento del BCB,Tesoro General de la Nación,UFV,28/2/2007,2007-02-28,2966.349
 Operaciones con Títulos Públicos y financiamiento del BCB,Tesoro General de la Nación,UFV,31/3/2007,2007-03-31,2939.349
@@ -24684,7 +24684,7 @@ Operaciones con Títulos Públicos y financiamiento del BCB,Tesoro General de la
 Operaciones con Títulos Públicos y financiamiento del BCB,Tesoro General de la Nación,UFV,30/9/2026,2026-09-30,0
 Operaciones con Títulos Públicos y financiamiento del BCB,Tesoro General de la Nación,UFV,31/10/2026,2026-10-31,0
 Operaciones con Títulos Públicos y financiamiento del BCB,Tesoro General de la Nación,UFV,30/11/2026,2026-11-30,0
-Operaciones con Títulos Públicos y financiamiento del BCB,Tesoro General de la Nación,UFV,18/12/2026,2026-12-18,0
+Operaciones con Títulos Públicos y financiamiento del BCB,Tesoro General de la Nación,UFV,24/12/2026,2026-12-24,0
 Operaciones con Títulos Públicos y financiamiento del BCB,Venta directa de títulos del BCB,ME,31/10/2007,2007-10-31,0
 Operaciones con Títulos Públicos y financiamiento del BCB,Venta directa de títulos del BCB,ME,30/11/2007,2007-11-30,0
 Operaciones con Títulos Públicos y financiamiento del BCB,Venta directa de títulos del BCB,ME,31/12/2007,2007-12-31,0
@@ -24915,7 +24915,7 @@ Operaciones con Títulos Públicos y financiamiento del BCB,Venta directa de tí
 Operaciones con Títulos Públicos y financiamiento del BCB,Venta directa de títulos del BCB,ME,30/9/2026,2026-09-30,206.862
 Operaciones con Títulos Públicos y financiamiento del BCB,Venta directa de títulos del BCB,ME,31/10/2026,2026-10-31,206.781
 Operaciones con Títulos Públicos y financiamiento del BCB,Venta directa de títulos del BCB,ME,30/11/2026,2026-11-30,206.627
-Operaciones con Títulos Públicos y financiamiento del BCB,Venta directa de títulos del BCB,ME,18/12/2026,2026-12-18,206.493
+Operaciones con Títulos Públicos y financiamiento del BCB,Venta directa de títulos del BCB,ME,24/12/2026,2026-12-24,206.417
 Operaciones con Títulos Públicos y financiamiento del BCB,Venta directa de títulos del BCB,MN,31/10/2007,2007-10-31,8.209
 Operaciones con Títulos Públicos y financiamiento del BCB,Venta directa de títulos del BCB,MN,30/11/2007,2007-11-30,29.981
 Operaciones con Títulos Públicos y financiamiento del BCB,Venta directa de títulos del BCB,MN,31/12/2007,2007-12-31,39.055
@@ -25146,7 +25146,7 @@ Operaciones con Títulos Públicos y financiamiento del BCB,Venta directa de tí
 Operaciones con Títulos Públicos y financiamiento del BCB,Venta directa de títulos del BCB,MN,30/9/2026,2026-09-30,121.6836
 Operaciones con Títulos Públicos y financiamiento del BCB,Venta directa de títulos del BCB,MN,31/10/2026,2026-10-31,17.352
 Operaciones con Títulos Públicos y financiamiento del BCB,Venta directa de títulos del BCB,MN,30/11/2026,2026-11-30,11.887
-Operaciones con Títulos Públicos y financiamiento del BCB,Venta directa de títulos del BCB,MN,18/12/2026,2026-12-18,7.838
+Operaciones con Títulos Públicos y financiamiento del BCB,Venta directa de títulos del BCB,MN,24/12/2026,2026-12-24,6.751
 Operaciones con Títulos Públicos y financiamiento del BCB,Venta directa de títulos del BCB,MVDOL,31/10/2007,2007-10-31,0
 Operaciones con Títulos Públicos y financiamiento del BCB,Venta directa de títulos del BCB,MVDOL,30/11/2007,2007-11-30,0
 Operaciones con Títulos Públicos y financiamiento del BCB,Venta directa de títulos del BCB,MVDOL,31/12/2007,2007-12-31,0
@@ -25377,7 +25377,7 @@ Operaciones con Títulos Públicos y financiamiento del BCB,Venta directa de tí
 Operaciones con Títulos Públicos y financiamiento del BCB,Venta directa de títulos del BCB,MVDOL,30/9/2026,2026-09-30,0
 Operaciones con Títulos Públicos y financiamiento del BCB,Venta directa de títulos del BCB,MVDOL,31/10/2026,2026-10-31,0
 Operaciones con Títulos Públicos y financiamiento del BCB,Venta directa de títulos del BCB,MVDOL,30/11/2026,2026-11-30,0
-Operaciones con Títulos Públicos y financiamiento del BCB,Venta directa de títulos del BCB,MVDOL,18/12/2026,2026-12-18,0
+Operaciones con Títulos Públicos y financiamiento del BCB,Venta directa de títulos del BCB,MVDOL,24/12/2026,2026-12-24,0
 Operaciones con Títulos Públicos y financiamiento del BCB,Venta directa de títulos del BCB,Total,31/10/2007,2007-10-31,2.1133297235984356
 Operaciones con Títulos Públicos y financiamiento del BCB,Venta directa de títulos del BCB,Total,30/11/2007,2007-11-30,6.929313242463959
 Operaciones con Títulos Públicos y financiamiento del BCB,Venta directa de títulos del BCB,Total,31/12/2007,2007-12-31,9.124643989431968
@@ -25608,7 +25608,7 @@ Operaciones con Títulos Públicos y financiamiento del BCB,Venta directa de tí
 Operaciones con Títulos Públicos y financiamiento del BCB,Venta directa de títulos del BCB,Total,30/9/2026,2026-09-30,217.52550092928453
 Operaciones con Títulos Públicos y financiamiento del BCB,Venta directa de títulos del BCB,Total,31/10/2026,2026-10-31,208.75000051861042
 Operaciones con Títulos Públicos y financiamiento del BCB,Venta directa de títulos del BCB,Total,30/11/2026,2026-11-30,208.13071010504203
-Operaciones con Títulos Públicos y financiamiento del BCB,Venta directa de títulos del BCB,Total,18/12/2026,2026-12-18,207.65371653106382
+Operaciones con Títulos Públicos y financiamiento del BCB,Venta directa de títulos del BCB,Total,24/12/2026,2026-12-24,207.49221321575342
 Operaciones con Títulos Públicos y financiamiento del BCB,Venta directa de títulos del BCB,UFV,31/10/2007,2007-10-31,6.323
 Operaciones con Títulos Públicos y financiamiento del BCB,Venta directa de títulos del BCB,UFV,30/11/2007,2007-11-30,17.932
 Operaciones con Títulos Públicos y financiamiento del BCB,Venta directa de títulos del BCB,UFV,31/12/2007,2007-12-31,23.3
@@ -25839,7 +25839,7 @@ Operaciones con Títulos Públicos y financiamiento del BCB,Venta directa de tí
 Operaciones con Títulos Públicos y financiamiento del BCB,Venta directa de títulos del BCB,UFV,30/9/2026,2026-09-30,1.937
 Operaciones con Títulos Públicos y financiamiento del BCB,Venta directa de títulos del BCB,UFV,31/10/2026,2026-10-31,1.917
 Operaciones con Títulos Públicos y financiamiento del BCB,Venta directa de títulos del BCB,UFV,30/11/2026,2026-11-30,1.775
-Operaciones con Títulos Públicos y financiamiento del BCB,Venta directa de títulos del BCB,UFV,18/12/2026,2026-12-18,1.708
+Operaciones con Títulos Públicos y financiamiento del BCB,Venta directa de títulos del BCB,UFV,24/12/2026,2026-12-24,1.708
 Precios y tasas de interés,Tasa premio de reporto del BCB en ME,Total,31/12/2002,2002-12-31,6.5
 Precios y tasas de interés,Tasa premio de reporto del BCB en ME,Total,31/1/2003,2003-01-31,5
 Precios y tasas de interés,Tasa premio de reporto del BCB en ME,Total,28/2/2003,2003-02-28,6.5
@@ -26118,7 +26118,7 @@ Precios y tasas de interés,Tasa premio de reporto del BCB en ME,Total,31/8/2026
 Precios y tasas de interés,Tasa premio de reporto del BCB en ME,Total,30/9/2026,2026-09-30,0
 Precios y tasas de interés,Tasa premio de reporto del BCB en ME,Total,31/10/2026,2026-10-31,0
 Precios y tasas de interés,Tasa premio de reporto del BCB en ME,Total,30/11/2026,2026-11-30,0
-Precios y tasas de interés,Tasa premio de reporto del BCB en ME,Total,18/12/2026,2026-12-18,0
+Precios y tasas de interés,Tasa premio de reporto del BCB en ME,Total,24/12/2026,2026-12-24,0
 Precios y tasas de interés,Tasa premio de reporto del BCB en MN,Total,31/12/2002,2002-12-31,12.5
 Precios y tasas de interés,Tasa premio de reporto del BCB en MN,Total,31/1/2003,2003-01-31,11
 Precios y tasas de interés,Tasa premio de reporto del BCB en MN,Total,28/2/2003,2003-02-28,11
@@ -26397,7 +26397,7 @@ Precios y tasas de interés,Tasa premio de reporto del BCB en MN,Total,31/8/2026
 Precios y tasas de interés,Tasa premio de reporto del BCB en MN,Total,30/9/2026,2026-09-30,13.25
 Precios y tasas de interés,Tasa premio de reporto del BCB en MN,Total,31/10/2026,2026-10-31,13.5
 Precios y tasas de interés,Tasa premio de reporto del BCB en MN,Total,30/11/2026,2026-11-30,14
-Precios y tasas de interés,Tasa premio de reporto del BCB en MN,Total,18/12/2026,2026-12-18,14
+Precios y tasas de interés,Tasa premio de reporto del BCB en MN,Total,24/12/2026,2026-12-24,14
 Precios y tasas de interés,Variación a doce meses inflación núcleo,Total,31/12/1993,1993-12-31,9.870427560030159
 Precios y tasas de interés,Variación a doce meses inflación núcleo,Total,31/1/1994,1994-01-31,9.83851144123651
 Precios y tasas de interés,Variación a doce meses inflación núcleo,Total,28/2/1994,1994-02-28,10.060931766474424
@@ -30790,7 +30790,7 @@ Sector Externo,Activos externos netos de entidades financieras de intermediació
 Sector Externo,Activos externos netos de entidades financieras de intermediación,Total,30/9/2026,2026-09-30,442.11810784941775
 Sector Externo,Activos externos netos de entidades financieras de intermediación,Total,31/10/2026,2026-10-31,471.7454139164599
 Sector Externo,Activos externos netos de entidades financieras de intermediación,Total,30/11/2026,2026-11-30,416.9890659504202
-Sector Externo,Activos externos netos de entidades financieras de intermediación,Total,18/12/2026,2026-12-18,419.6783772280851
+Sector Externo,Activos externos netos de entidades financieras de intermediación,Total,24/12/2026,2026-12-24,421.8453351232876
 Sector Externo,Adjudicación de dólares en Ventas Directas (Sector Privado),Total,31/1/2013,2013-01-31,0
 Sector Externo,Adjudicación de dólares en Ventas Directas (Sector Privado),Total,28/2/2013,2013-02-28,0
 Sector Externo,Adjudicación de dólares en Ventas Directas (Sector Privado),Total,31/3/2013,2013-03-31,0
@@ -30958,7 +30958,7 @@ Sector Externo,Adjudicación de dólares en Ventas Directas (Sector Privado),Tot
 Sector Externo,Adjudicación de dólares en Ventas Directas (Sector Privado),Total,30/9/2026,2026-09-30,0
 Sector Externo,Adjudicación de dólares en Ventas Directas (Sector Privado),Total,31/10/2026,2026-10-31,0
 Sector Externo,Adjudicación de dólares en Ventas Directas (Sector Privado),Total,30/11/2026,2026-11-30,0
-Sector Externo,Adjudicación de dólares en Ventas Directas (Sector Privado),Total,18/12/2026,2026-12-18,0
+Sector Externo,Adjudicación de dólares en Ventas Directas (Sector Privado),Total,24/12/2026,2026-12-24,0
 Sector Externo,Adjudicación de dólares en Ventas Directas (Sistema Financiero),Total,31/1/2013,2013-01-31,0
 Sector Externo,Adjudicación de dólares en Ventas Directas (Sistema Financiero),Total,28/2/2013,2013-02-28,0
 Sector Externo,Adjudicación de dólares en Ventas Directas (Sistema Financiero),Total,31/3/2013,2013-03-31,0
@@ -31126,7 +31126,7 @@ Sector Externo,Adjudicación de dólares en Ventas Directas (Sistema Financiero)
 Sector Externo,Adjudicación de dólares en Ventas Directas (Sistema Financiero),Total,30/9/2026,2026-09-30,8.1
 Sector Externo,Adjudicación de dólares en Ventas Directas (Sistema Financiero),Total,31/10/2026,2026-10-31,0
 Sector Externo,Adjudicación de dólares en Ventas Directas (Sistema Financiero),Total,30/11/2026,2026-11-30,0
-Sector Externo,Adjudicación de dólares en Ventas Directas (Sistema Financiero),Total,18/12/2026,2026-12-18,0
+Sector Externo,Adjudicación de dólares en Ventas Directas (Sistema Financiero),Total,24/12/2026,2026-12-24,0
 Sector Externo,Adjudicación de dólares en el Bolsín (Sector Privado),Total,31/1/2013,2013-01-31,0
 Sector Externo,Adjudicación de dólares en el Bolsín (Sector Privado),Total,28/2/2013,2013-02-28,69.70000000000002
 Sector Externo,Adjudicación de dólares en el Bolsín (Sector Privado),Total,31/3/2013,2013-03-31,83.89999999999999
@@ -31294,7 +31294,7 @@ Sector Externo,Adjudicación de dólares en el Bolsín (Sector Privado),Total,31
 Sector Externo,Adjudicación de dólares en el Bolsín (Sector Privado),Total,30/9/2026,2026-09-30,0
 Sector Externo,Adjudicación de dólares en el Bolsín (Sector Privado),Total,31/10/2026,2026-10-31,0
 Sector Externo,Adjudicación de dólares en el Bolsín (Sector Privado),Total,30/11/2026,2026-11-30,0
-Sector Externo,Adjudicación de dólares en el Bolsín (Sector Privado),Total,18/12/2026,2026-12-18,0
+Sector Externo,Adjudicación de dólares en el Bolsín (Sector Privado),Total,24/12/2026,2026-12-24,0
 Sector Externo,Adjudicación de dólares en el Bolsín (Sistema Financiero),Total,31/1/1997,1997-01-31,98.19
 Sector Externo,Adjudicación de dólares en el Bolsín (Sistema Financiero),Total,28/2/1997,1997-02-28,63.4
 Sector Externo,Adjudicación de dólares en el Bolsín (Sistema Financiero),Total,31/3/1997,1997-03-31,64.955
@@ -31654,7 +31654,7 @@ Sector Externo,Adjudicación de dólares en el Bolsín (Sistema Financiero),Tota
 Sector Externo,Adjudicación de dólares en el Bolsín (Sistema Financiero),Total,30/9/2026,2026-09-30,0
 Sector Externo,Adjudicación de dólares en el Bolsín (Sistema Financiero),Total,31/10/2026,2026-10-31,0
 Sector Externo,Adjudicación de dólares en el Bolsín (Sistema Financiero),Total,30/11/2026,2026-11-30,0
-Sector Externo,Adjudicación de dólares en el Bolsín (Sistema Financiero),Total,18/12/2026,2026-12-18,0
+Sector Externo,Adjudicación de dólares en el Bolsín (Sistema Financiero),Total,24/12/2026,2026-12-24,0
 Sector Externo,Compras de dólares al Sistema Financiero,Total,31/12/2003,2003-12-31,0
 Sector Externo,Compras de dólares al Sistema Financiero,Total,30/6/2004,2004-06-30,0.9
 Sector Externo,Compras de dólares al Sistema Financiero,Total,30/9/2004,2004-09-30,2.25
@@ -31897,7 +31897,7 @@ Sector Externo,Compras de dólares al Sistema Financiero,Total,31/8/2026,2026-08
 Sector Externo,Compras de dólares al Sistema Financiero,Total,30/9/2026,2026-09-30,59.022896
 Sector Externo,Compras de dólares al Sistema Financiero,Total,31/10/2026,2026-10-31,9.867418
 Sector Externo,Compras de dólares al Sistema Financiero,Total,30/11/2026,2026-11-30,85.3389
-Sector Externo,Compras de dólares al Sistema Financiero,Total,18/12/2026,2026-12-18,0
+Sector Externo,Compras de dólares al Sistema Financiero,Total,24/12/2026,2026-12-24,0
 Sector Externo,DEG,Total,31/1/1989,1989-01-31,3.8
 Sector Externo,DEG,Total,28/2/1989,1989-02-28,0.2
 Sector Externo,DEG,Total,31/3/1989,1989-03-31,0.2
@@ -32353,7 +32353,7 @@ Sector Externo,DEG,Total,31/8/2026,2026-08-31,29.76939177
 Sector Externo,DEG,Total,30/9/2026,2026-09-30,29.57205194
 Sector Externo,DEG,Total,31/10/2026,2026-10-31,29.589291829999997
 Sector Externo,DEG,Total,30/11/2026,2026-11-30,25.51465128
-Sector Externo,DEG,Total,18/12/2026,2026-12-18,25.251278409999998
+Sector Externo,DEG,Total,24/12/2026,2026-12-24,24.51966928
 Sector Externo,Divisas,Total,31/12/1987,1987-12-31,163.00904977375566
 Sector Externo,Divisas,Total,31/12/1988,1988-12-31,230.5902834008097
 Sector Externo,Divisas,Total,31/1/1989,1989-01-31,205.9481927710843
@@ -32811,7 +32811,7 @@ Sector Externo,Divisas,Total,31/8/2026,2026-08-31,745.08605322
 Sector Externo,Divisas,Total,30/9/2026,2026-09-30,478.0682247
 Sector Externo,Divisas,Total,31/10/2026,2026-10-31,855.1184946
 Sector Externo,Divisas,Total,30/11/2026,2026-11-30,776.04197906
-Sector Externo,Divisas,Total,18/12/2026,2026-12-18,1015.21404922
+Sector Externo,Divisas,Total,24/12/2026,2026-12-24,2493.37871547
 Sector Externo,Obligaciones de reservas,Total,31/5/2014,2014-05-31,-0.45468998000069405
 Sector Externo,Obligaciones de reservas,Total,30/6/2014,2014-06-30,-0.32080524999946647
 Sector Externo,Obligaciones de reservas,Total,31/7/2014,2014-07-31,0.14348189000156708
@@ -32963,7 +32963,7 @@ Sector Externo,Obligaciones de reservas,Total,31/8/2026,2026-08-31,7.69999999999
 Sector Externo,Obligaciones de reservas,Total,30/9/2026,2026-09-30,2.2e-07
 Sector Externo,Obligaciones de reservas,Total,31/10/2026,2026-10-31,5.4e-07
 Sector Externo,Obligaciones de reservas,Total,30/11/2026,2026-11-30,1.09e-06
-Sector Externo,Obligaciones de reservas,Total,18/12/2026,2026-12-18,1.09e-06
+Sector Externo,Obligaciones de reservas,Total,24/12/2026,2026-12-24,1.09e-06
 Sector Externo,Oro,Total,31/12/1987,1987-12-31,37.80361990950226
 Sector Externo,Oro,Total,31/12/1988,1988-12-31,38
 Sector Externo,Oro,Total,31/1/1989,1989-01-31,37.98875502008032
@@ -33421,7 +33421,7 @@ Sector Externo,Oro,Total,31/8/2026,2026-08-31,3479.70337535
 Sector Externo,Oro,Total,30/9/2026,2026-09-30,3389.66778795
 Sector Externo,Oro,Total,31/10/2026,2026-10-31,3044.70797253
 Sector Externo,Oro,Total,30/11/2026,2026-11-30,2857.69505719
-Sector Externo,Oro,Total,18/12/2026,2026-12-18,2915.08286
+Sector Externo,Oro,Total,24/12/2026,2026-12-24,2834.69049963
 Sector Externo,Oro en toneladas,Total,31/7/2000,2000-07-31,28.33759367977419
 Sector Externo,Oro en toneladas,Total,31/8/2000,2000-08-31,28.33759367977419
 Sector Externo,Oro en toneladas,Total,30/9/2000,2000-09-30,28.33759367977419
@@ -33739,7 +33739,7 @@ Sector Externo,Oro en toneladas,Total,31/8/2026,2026-08-31,24.297408925141713
 Sector Externo,Oro en toneladas,Total,30/9/2026,2026-09-30,25.285633150082035
 Sector Externo,Oro en toneladas,Total,31/10/2026,2026-10-31,24.421444600825794
 Sector Externo,Oro en toneladas,Total,30/11/2026,2026-11-30,24.41120595942552
-Sector Externo,Oro en toneladas,Total,18/12/2026,2026-12-18,24.408660140121146
+Sector Externo,Oro en toneladas,Total,24/12/2026,2026-12-24,24.4061227187546
 Sector Externo,Pasivos relacionados con operaciones con oro,Total,30/4/2025,2025-04-30,270.748125
 Sector Externo,Pasivos relacionados con operaciones con oro,Total,31/5/2025,2025-05-31,272.29425
 Sector Externo,Pasivos relacionados con operaciones con oro,Total,30/6/2025,2025-06-30,743.8040515
@@ -33760,7 +33760,7 @@ Sector Externo,Pasivos relacionados con operaciones con oro,Total,31/8/2026,2026
 Sector Externo,Pasivos relacionados con operaciones con oro,Total,30/9/2026,2026-09-30,151.44858513
 Sector Externo,Pasivos relacionados con operaciones con oro,Total,31/10/2026,2026-10-31,0
 Sector Externo,Pasivos relacionados con operaciones con oro,Total,30/11/2026,2026-11-30,0
-Sector Externo,Pasivos relacionados con operaciones con oro,Total,18/12/2026,2026-12-18,0
+Sector Externo,Pasivos relacionados con operaciones con oro,Total,24/12/2026,2026-12-24,0
 Sector Externo,Posición con el FMI,Total,31/1/2002,2002-01-31,11.04
 Sector Externo,Posición con el FMI,Total,28/2/2002,2002-02-28,11.012
 Sector Externo,Posición con el FMI,Total,31/3/2002,2002-03-31,11.08
@@ -34060,7 +34060,7 @@ Sector Externo,Posición con el FMI,Total,31/8/2026,2026-08-31,35.74390241000000
 Sector Externo,Posición con el FMI,Total,30/9/2026,2026-09-30,35.476062230000004
 Sector Externo,Posición con el FMI,Total,31/10/2026,2026-10-31,35.46538949
 Sector Externo,Posición con el FMI,Total,30/11/2026,2026-11-30,34.97716932
-Sector Externo,Posición con el FMI,Total,18/12/2026,2026-12-18,34.61612038
+Sector Externo,Posición con el FMI,Total,24/12/2026,2026-12-24,34.60725709
 Sector Externo,RIN (Incluyendo obligaciones relativas al oro),Total,31/12/1987,1987-12-31,189.216742081448
 Sector Externo,RIN (Incluyendo obligaciones relativas al oro),Total,31/12/1988,1988-12-31,160.94372469635627
 Sector Externo,RIN (Incluyendo obligaciones relativas al oro),Total,31/1/1989,1989-01-31,103.49236947791165
@@ -34518,7 +34518,7 @@ Sector Externo,RIN (Incluyendo obligaciones relativas al oro),Total,31/8/2026,20
 Sector Externo,RIN (Incluyendo obligaciones relativas al oro),Total,30/9/2026,2026-09-30,3781.33554147
 Sector Externo,RIN (Incluyendo obligaciones relativas al oro),Total,31/10/2026,2026-10-31,3964.8811479099995
 Sector Externo,RIN (Incluyendo obligaciones relativas al oro),Total,30/11/2026,2026-11-30,3694.2288557600004
-Sector Externo,RIN (Incluyendo obligaciones relativas al oro),Total,18/12/2026,2026-12-18,3990.16430687
+Sector Externo,RIN (Incluyendo obligaciones relativas al oro),Total,24/12/2026,2026-12-24,5387.19614256
 Sector Externo,Recursos de Alta Liquidez,Total,31/12/1987,1987-12-31,162.6
 Sector Externo,Recursos de Alta Liquidez,Total,31/12/1988,1988-12-31,230.6
 Sector Externo,Recursos de Alta Liquidez,Total,31/1/1989,1989-01-31,205.9
@@ -34976,7 +34976,7 @@ Sector Externo,Recursos de Alta Liquidez,Total,31/8/2026,2026-08-31,1074.1047406
 Sector Externo,Recursos de Alta Liquidez,Total,30/9/2026,2026-09-30,918.5240671837239
 Sector Externo,Recursos de Alta Liquidez,Total,31/10/2026,2026-10-31,1157.0085671031113
 Sector Externo,Recursos de Alta Liquidez,Total,30/11/2026,2026-11-30,1058.3095312477221
-Sector Externo,Recursos de Alta Liquidez,Total,18/12/2026,2026-12-18,1302.8760449872555
+Sector Externo,Recursos de Alta Liquidez,Total,24/12/2026,2026-12-24,2772.84191781457
 Sector Externo,Reservas Internacionales Brutas,Total,31/12/1987,1987-12-31,413.8009049773756
 Sector Externo,Reservas Internacionales Brutas,Total,31/12/1988,1988-12-31,404.4894736842105
 Sector Externo,Reservas Internacionales Brutas,Total,31/1/1989,1989-01-31,345.20803212851405
@@ -35434,7 +35434,7 @@ Sector Externo,Reservas Internacionales Brutas,Total,31/8/2026,2026-08-31,4290.3
 Sector Externo,Reservas Internacionales Brutas,Total,30/9/2026,2026-09-30,3932.78412682
 Sector Externo,Reservas Internacionales Brutas,Total,31/10/2026,2026-10-31,3964.8811484499997
 Sector Externo,Reservas Internacionales Brutas,Total,30/11/2026,2026-11-30,3694.2288568500003
-Sector Externo,Reservas Internacionales Brutas,Total,18/12/2026,2026-12-18,3990.16430796
+Sector Externo,Reservas Internacionales Brutas,Total,24/12/2026,2026-12-24,5387.19614147
 Sector Externo,Reservas Internacionales Netas,Total,31/12/1987,1987-12-31,189.216742081448
 Sector Externo,Reservas Internacionales Netas,Total,31/12/1988,1988-12-31,160.94372469635627
 Sector Externo,Reservas Internacionales Netas,Total,31/1/1989,1989-01-31,103.49236947791165
@@ -35892,7 +35892,7 @@ Sector Externo,Reservas Internacionales Netas,Total,31/8/2026,2026-08-31,4290.30
 Sector Externo,Reservas Internacionales Netas,Total,30/9/2026,2026-09-30,3932.7841266
 Sector Externo,Reservas Internacionales Netas,Total,31/10/2026,2026-10-31,3964.8811479099995
 Sector Externo,Reservas Internacionales Netas,Total,30/11/2026,2026-11-30,3694.2288557600004
-Sector Externo,Reservas Internacionales Netas,Total,18/12/2026,2026-12-18,3990.16430687
+Sector Externo,Reservas Internacionales Netas,Total,24/12/2026,2026-12-24,5387.19614038
 Sector Externo,Reservas de Oro neto de Pasivos,Total,31/5/2023,2023-05-31,2572.52863303
 Sector Externo,Reservas de Oro neto de Pasivos,Total,30/6/2023,2023-06-30,2169.9373297399998
 Sector Externo,Reservas de Oro neto de Pasivos,Total,31/7/2023,2023-07-31,1957.88054141
@@ -35936,7 +35936,7 @@ Sector Externo,Reservas de Oro neto de Pasivos,Total,31/8/2026,2026-08-31,3330.4
 Sector Externo,Reservas de Oro neto de Pasivos,Total,30/9/2026,2026-09-30,3238.21920282
 Sector Externo,Reservas de Oro neto de Pasivos,Total,31/10/2026,2026-10-31,3044.70797253
 Sector Externo,Reservas de Oro neto de Pasivos,Total,30/11/2026,2026-11-30,2857.69505719
-Sector Externo,Reservas de Oro neto de Pasivos,Total,18/12/2026,2026-12-18,2915.08285995
+Sector Externo,Reservas de Oro neto de Pasivos,Total,24/12/2026,2026-12-24,2834.69049963
 Sector Externo,Reservas de Oro neto de Pasivos en toneladas,Total,31/5/2023,2023-05-31,40.80985202522491
 Sector Externo,Reservas de Oro neto de Pasivos en toneladas,Total,30/6/2023,2023-06-30,35.323199303282195
 Sector Externo,Reservas de Oro neto de Pasivos en toneladas,Total,31/7/2023,2023-07-31,31.04958204707511
@@ -35980,7 +35980,7 @@ Sector Externo,Reservas de Oro neto de Pasivos en toneladas,Total,31/8/2026,2026
 Sector Externo,Reservas de Oro neto de Pasivos en toneladas,Total,30/9/2026,2026-09-30,24.115629339906533
 Sector Externo,Reservas de Oro neto de Pasivos en toneladas,Total,31/10/2026,2026-10-31,24.421444600825794
 Sector Externo,Reservas de Oro neto de Pasivos en toneladas,Total,30/11/2026,2026-11-30,24.41120595942552
-Sector Externo,Reservas de Oro neto de Pasivos en toneladas,Total,18/12/2026,2026-12-18,24.408660140121146
+Sector Externo,Reservas de Oro neto de Pasivos en toneladas,Total,24/12/2026,2026-12-24,24.4061227187546
 Sector Externo,Transferencias al Exterior,Total,31/1/2016,2016-01-31,864.8200711647228
 Sector Externo,Transferencias al Exterior,Total,29/2/2016,2016-02-29,788.3946245370001
 Sector Externo,Transferencias al Exterior,Total,31/3/2016,2016-03-31,992.0186260076
@@ -36112,7 +36112,7 @@ Sector Externo,Transferencias al Exterior,Total,31/8/2026,2026-08-31,895.9133886
 Sector Externo,Transferencias al Exterior,Total,30/9/2026,2026-09-30,1026.660910517516
 Sector Externo,Transferencias al Exterior,Total,31/10/2026,2026-10-31,1141.7623858756267
 Sector Externo,Transferencias al Exterior,Total,30/11/2026,2026-11-30,1140.7948704467979
-Sector Externo,Transferencias al Exterior,Total,18/12/2026,2026-12-18,46.2498942
+Sector Externo,Transferencias al Exterior,Total,24/12/2026,2026-12-24,38.5425616
 Sector Externo,Transferencias del Exterior,Total,31/1/2016,2016-01-31,495.45526258454817
 Sector Externo,Transferencias del Exterior,Total,29/2/2016,2016-02-29,582.0853373302
 Sector Externo,Transferencias del Exterior,Total,31/3/2016,2016-03-31,594.202370223
@@ -36244,7 +36244,7 @@ Sector Externo,Transferencias del Exterior,Total,31/8/2026,2026-08-31,1204.25862
 Sector Externo,Transferencias del Exterior,Total,30/9/2026,2026-09-30,1087.623150260884
 Sector Externo,Transferencias del Exterior,Total,31/10/2026,2026-10-31,1197.2313981095324
 Sector Externo,Transferencias del Exterior,Total,30/11/2026,2026-11-30,1178.3496255983694
-Sector Externo,Transferencias del Exterior,Total,18/12/2026,2026-12-18,50.4289383
+Sector Externo,Transferencias del Exterior,Total,24/12/2026,2026-12-24,38.1918628
 Sector Externo,Transferencias del Sistema Financiero al exterior a través del BCB,Total,31/12/2003,2003-12-31,13
 Sector Externo,Transferencias del Sistema Financiero al exterior a través del BCB,Total,30/6/2004,2004-06-30,0
 Sector Externo,Transferencias del Sistema Financiero al exterior a través del BCB,Total,30/9/2004,2004-09-30,8.00367111
@@ -36487,7 +36487,7 @@ Sector Externo,Transferencias del Sistema Financiero al exterior a través del B
 Sector Externo,Transferencias del Sistema Financiero al exterior a través del BCB,Total,30/9/2026,2026-09-30,5.9
 Sector Externo,Transferencias del Sistema Financiero al exterior a través del BCB,Total,31/10/2026,2026-10-31,0
 Sector Externo,Transferencias del Sistema Financiero al exterior a través del BCB,Total,30/11/2026,2026-11-30,0.423335
-Sector Externo,Transferencias del Sistema Financiero al exterior a través del BCB,Total,18/12/2026,2026-12-18,0
+Sector Externo,Transferencias del Sistema Financiero al exterior a través del BCB,Total,24/12/2026,2026-12-24,0
 Sector Externo,Transferencias del exterior al Sistema Financiero a través del BCB,Total,31/12/2003,2003-12-31,39.5
 Sector Externo,Transferencias del exterior al Sistema Financiero a través del BCB,Total,30/6/2004,2004-06-30,69.6
 Sector Externo,Transferencias del exterior al Sistema Financiero a través del BCB,Total,30/9/2004,2004-09-30,17.798
@@ -36730,7 +36730,7 @@ Sector Externo,Transferencias del exterior al Sistema Financiero a través del B
 Sector Externo,Transferencias del exterior al Sistema Financiero a través del BCB,Total,30/9/2026,2026-09-30,3
 Sector Externo,Transferencias del exterior al Sistema Financiero a través del BCB,Total,31/10/2026,2026-10-31,0
 Sector Externo,Transferencias del exterior al Sistema Financiero a través del BCB,Total,30/11/2026,2026-11-30,0
-Sector Externo,Transferencias del exterior al Sistema Financiero a través del BCB,Total,18/12/2026,2026-12-18,0
+Sector Externo,Transferencias del exterior al Sistema Financiero a través del BCB,Total,24/12/2026,2026-12-24,0
 Sector Externo,Índice de tipo de cambio real (base diciembre 2022=100),Total,31/1/2000,2000-01-31,151.35747878995343
 Sector Externo,Índice de tipo de cambio real (base diciembre 2022=100),Total,29/2/2000,2000-02-29,152.64748787276218
 Sector Externo,Índice de tipo de cambio real (base diciembre 2022=100),Total,31/3/2000,2000-03-31,153.55347889678444
@@ -37054,7 +37054,7 @@ Sector Externo,Índice de tipo de cambio real (base diciembre 2022=100),Total,31
 Sector Externo,Índice de tipo de cambio real (base diciembre 2022=100),Total,30/9/2026,2026-09-30,141.433217376996
 Sector Externo,Índice de tipo de cambio real (base diciembre 2022=100),Total,31/10/2026,2026-10-31,139.292132170317
 Sector Externo,Índice de tipo de cambio real (base diciembre 2022=100),Total,30/11/2026,2026-11-30,133.999520394977
-Sector Externo,Índice de tipo de cambio real (base diciembre 2022=100),Total,18/12/2026,2026-12-18,130.4015666
+Sector Externo,Índice de tipo de cambio real (base diciembre 2022=100),Total,24/12/2026,2026-12-24,129.7395607
 Sector Financiero,A la vista,ME,31/12/1987,1987-12-31,1.0153846153846153
 Sector Financiero,A la vista,ME,31/12/1988,1988-12-31,8.884210526315789
 Sector Financiero,A la vista,ME,31/1/1989,1989-01-31,10.45140562248996
@@ -37512,7 +37512,7 @@ Sector Financiero,A la vista,ME,31/8/2026,2026-08-31,634.2233959848993
 Sector Financiero,A la vista,ME,30/9/2026,2026-09-30,650.9036810507487
 Sector Financiero,A la vista,ME,31/10/2026,2026-10-31,671.91560782134
 Sector Financiero,A la vista,ME,30/11/2026,2026-11-30,638.7459287512605
-Sector Financiero,A la vista,ME,18/12/2026,2026-12-18,633.6376934987233
+Sector Financiero,A la vista,ME,24/12/2026,2026-12-24,641.339979760274
 Sector Financiero,A la vista,MN,31/12/1987,1987-12-31,49.18325791855204
 Sector Financiero,A la vista,MN,31/12/1988,1988-12-31,55.36153846153845
 Sector Financiero,A la vista,MN,31/1/1989,1989-01-31,55.38433734939759
@@ -37970,7 +37970,7 @@ Sector Financiero,A la vista,MN,31/8/2026,2026-08-31,3473.37571701594
 Sector Financiero,A la vista,MN,30/9/2026,2026-09-30,3481.7924757063215
 Sector Financiero,A la vista,MN,31/10/2026,2026-10-31,3640.9636313564934
 Sector Financiero,A la vista,MN,30/11/2026,2026-11-30,3825.5702059731093
-Sector Financiero,A la vista,MN,18/12/2026,2026-12-18,3816.958582034043
+Sector Financiero,A la vista,MN,24/12/2026,2026-12-24,3841.880684156678
 Sector Financiero,A la vista,PRO MEMORIA MN,31/12/1987,1987-12-31,108.69500000000001
 Sector Financiero,A la vista,PRO MEMORIA MN,31/12/1988,1988-12-31,136.743
 Sector Financiero,A la vista,PRO MEMORIA MN,31/1/1989,1989-01-31,137.907
@@ -38428,7 +38428,7 @@ Sector Financiero,A la vista,PRO MEMORIA MN,31/8/2026,2026-08-31,41402.638546830
 Sector Financiero,A la vista,PRO MEMORIA MN,30/9/2026,2026-09-30,41851.145557989985
 Sector Financiero,A la vista,PRO MEMORIA MN,31/10/2026,2026-10-31,44019.2503031
 Sector Financiero,A la vista,PRO MEMORIA MN,30/11/2026,2026-11-30,45524.28545108
-Sector Financiero,A la vista,PRO MEMORIA MN,18/12/2026,2026-12-18,44849.263338900004
+Sector Financiero,A la vista,PRO MEMORIA MN,24/12/2026,2026-12-24,44873.16639095
 Sector Financiero,A la vista,Total,31/12/1987,1987-12-31,50.198642533936656
 Sector Financiero,A la vista,Total,31/12/1988,1988-12-31,64.24574898785424
 Sector Financiero,A la vista,Total,31/1/1989,1989-01-31,65.83574297188756
@@ -38886,7 +38886,7 @@ Sector Financiero,A la vista,Total,31/8/2026,2026-08-31,4107.59911300084
 Sector Financiero,A la vista,Total,30/9/2026,2026-09-30,4132.696156757071
 Sector Financiero,A la vista,Total,31/10/2026,2026-10-31,4312.879239177833
 Sector Financiero,A la vista,Total,30/11/2026,2026-11-30,4464.3161347243695
-Sector Financiero,A la vista,Total,18/12/2026,2026-12-18,4450.596275532766
+Sector Financiero,A la vista,Total,24/12/2026,2026-12-24,4483.220663916952
 Sector Financiero,Ahorro en el Sistema Financiero,ME,31/12/1987,1987-12-31,242.26470588235293
 Sector Financiero,Ahorro en el Sistema Financiero,ME,31/12/1988,1988-12-31,357.19109311740885
 Sector Financiero,Ahorro en el Sistema Financiero,ME,31/1/1989,1989-01-31,378.05622489959836
@@ -39344,7 +39344,7 @@ Sector Financiero,Ahorro en el Sistema Financiero,ME,31/8/2026,2026-08-31,2853.6
 Sector Financiero,Ahorro en el Sistema Financiero,ME,30/9/2026,2026-09-30,2822.900552456072
 Sector Financiero,Ahorro en el Sistema Financiero,ME,31/10/2026,2026-10-31,2784.5122173827153
 Sector Financiero,Ahorro en el Sistema Financiero,ME,30/11/2026,2026-11-30,2769.469188626808
-Sector Financiero,Ahorro en el Sistema Financiero,ME,18/12/2026,2026-12-18,2769.8032938634055
+Sector Financiero,Ahorro en el Sistema Financiero,ME,24/12/2026,2026-12-24,2767.290539411851
 Sector Financiero,Ahorro en el Sistema Financiero,MN,31/12/1987,1987-12-31,109.32262443438914
 Sector Financiero,Ahorro en el Sistema Financiero,MN,31/12/1988,1988-12-31,111.07206477732794
 Sector Financiero,Ahorro en el Sistema Financiero,MN,31/1/1989,1989-01-31,115.53373493975901
@@ -39802,7 +39802,7 @@ Sector Financiero,Ahorro en el Sistema Financiero,MN,31/8/2026,2026-08-31,19809.
 Sector Financiero,Ahorro en el Sistema Financiero,MN,30/9/2026,2026-09-30,19805.769777873254
 Sector Financiero,Ahorro en el Sistema Financiero,MN,31/10/2026,2026-10-31,19891.530929518023
 Sector Financiero,Ahorro en el Sistema Financiero,MN,30/11/2026,2026-11-30,20421.428105915697
-Sector Financiero,Ahorro en el Sistema Financiero,MN,18/12/2026,2026-12-18,20712.38118657823
+Sector Financiero,Ahorro en el Sistema Financiero,MN,24/12/2026,2026-12-24,20714.211310121562
 Sector Financiero,Ahorro en el Sistema Financiero,PRO MEMORIA MN,31/12/1987,1987-12-31,241.603
 Sector Financiero,Ahorro en el Sistema Financiero,PRO MEMORIA MN,31/12/1988,1988-12-31,274.348
 Sector Financiero,Ahorro en el Sistema Financiero,PRO MEMORIA MN,31/1/1989,1989-01-31,287.679
@@ -40260,7 +40260,7 @@ Sector Financiero,Ahorro en el Sistema Financiero,PRO MEMORIA MN,31/8/2026,2026-
 Sector Financiero,Ahorro en el Sistema Financiero,PRO MEMORIA MN,30/9/2026,2026-09-30,238065.3527300365
 Sector Financiero,Ahorro en el Sistema Financiero,PRO MEMORIA MN,31/10/2026,2026-10-31,240488.6089378729
 Sector Financiero,Ahorro en el Sistema Financiero,PRO MEMORIA MN,30/11/2026,2026-11-30,243014.9944603968
-Sector Financiero,Ahorro en el Sistema Financiero,PRO MEMORIA MN,18/12/2026,2026-12-18,243370.4789422942
+Sector Financiero,Ahorro en el Sistema Financiero,PRO MEMORIA MN,24/12/2026,2026-12-24,241941.98810221985
 Sector Financiero,Ahorro en el Sistema Financiero,Total,31/12/1987,1987-12-31,351.5873303167421
 Sector Financiero,Ahorro en el Sistema Financiero,Total,31/12/1988,1988-12-31,468.26315789473676
 Sector Financiero,Ahorro en el Sistema Financiero,Total,31/1/1989,1989-01-31,493.5899598393574
@@ -40718,7 +40718,7 @@ Sector Financiero,Ahorro en el Sistema Financiero,Total,31/8/2026,2026-08-31,226
 Sector Financiero,Ahorro en el Sistema Financiero,Total,30/9/2026,2026-09-30,22628.670330329325
 Sector Financiero,Ahorro en el Sistema Financiero,Total,31/10/2026,2026-10-31,22676.043146900738
 Sector Financiero,Ahorro en el Sistema Financiero,Total,30/11/2026,2026-11-30,23190.897294542505
-Sector Financiero,Ahorro en el Sistema Financiero,Total,18/12/2026,2026-12-18,23482.184480441636
+Sector Financiero,Ahorro en el Sistema Financiero,Total,24/12/2026,2026-12-24,23481.501849533415
 Sector Financiero,Bolivianización Caja de Ahorro,Total,31/12/1987,1987-12-31,98.8987816307404
 Sector Financiero,Bolivianización Caja de Ahorro,Total,31/12/1988,1988-12-31,85.74476502670471
 Sector Financiero,Bolivianización Caja de Ahorro,Total,31/1/1989,1989-01-31,84.185952090946
@@ -41176,7 +41176,7 @@ Sector Financiero,Bolivianización Caja de Ahorro,Total,31/8/2026,2026-08-31,89.
 Sector Financiero,Bolivianización Caja de Ahorro,Total,30/9/2026,2026-09-30,89.87500832530529
 Sector Financiero,Bolivianización Caja de Ahorro,Total,31/10/2026,2026-10-31,89.96207993979193
 Sector Financiero,Bolivianización Caja de Ahorro,Total,30/11/2026,2026-11-30,90.45882825561503
-Sector Financiero,Bolivianización Caja de Ahorro,Total,18/12/2026,2026-12-18,90.57511361462234
+Sector Financiero,Bolivianización Caja de Ahorro,Total,24/12/2026,2026-12-24,90.47133757076364
 Sector Financiero,Bolivianización Créditos,Total,31/3/1998,1998-03-31,2.9836881466087526
 Sector Financiero,Bolivianización Créditos,Total,30/6/1998,1998-06-30,3.046321808613442
 Sector Financiero,Bolivianización Créditos,Total,30/9/1998,1998-09-30,3.316898171475919
@@ -41508,7 +41508,7 @@ Sector Financiero,Bolivianización Créditos,Total,31/8/2026,2026-08-31,99.48286
 Sector Financiero,Bolivianización Créditos,Total,30/9/2026,2026-09-30,99.50511394470819
 Sector Financiero,Bolivianización Créditos,Total,31/10/2026,2026-10-31,99.5132654272963
 Sector Financiero,Bolivianización Créditos,Total,30/11/2026,2026-11-30,99.52044055235567
-Sector Financiero,Bolivianización Créditos,Total,18/12/2026,2026-12-18,99.52909916915485
+Sector Financiero,Bolivianización Créditos,Total,24/12/2026,2026-12-24,99.5278422011174
 Sector Financiero,Bolivianización Otros,Total,31/12/1987,1987-12-31,94.55049763419807
 Sector Financiero,Bolivianización Otros,Total,31/12/1988,1988-12-31,88.88269195017662
 Sector Financiero,Bolivianización Otros,Total,31/1/1989,1989-01-31,69.68192030270781
@@ -41966,7 +41966,7 @@ Sector Financiero,Bolivianización Otros,Total,31/8/2026,2026-08-31,93.989813023
 Sector Financiero,Bolivianización Otros,Total,30/9/2026,2026-09-30,94.46760066993146
 Sector Financiero,Bolivianización Otros,Total,31/10/2026,2026-10-31,94.97493504672607
 Sector Financiero,Bolivianización Otros,Total,30/11/2026,2026-11-30,94.84602805587873
-Sector Financiero,Bolivianización Otros,Total,18/12/2026,2026-12-18,94.63768227263587
+Sector Financiero,Bolivianización Otros,Total,24/12/2026,2026-12-24,94.36598896095937
 Sector Financiero,Bolivianización Plazo,Total,31/12/1987,1987-12-31,3.163549324920032
 Sector Financiero,Bolivianización Plazo,Total,31/12/1988,1988-12-31,1.34595227239611
 Sector Financiero,Bolivianización Plazo,Total,31/1/1989,1989-01-31,1.6950146303148974
@@ -42424,7 +42424,7 @@ Sector Financiero,Bolivianización Plazo,Total,31/8/2026,2026-08-31,88.230011754
 Sector Financiero,Bolivianización Plazo,Total,30/9/2026,2026-09-30,88.45286690646151
 Sector Financiero,Bolivianización Plazo,Total,31/10/2026,2026-10-31,88.82867603897948
 Sector Financiero,Bolivianización Plazo,Total,30/11/2026,2026-11-30,88.96028225628365
-Sector Financiero,Bolivianización Plazo,Total,18/12/2026,2026-12-18,89.1449212080781
+Sector Financiero,Bolivianización Plazo,Total,24/12/2026,2026-12-24,89.31292105428246
 Sector Financiero,Bolivianización Vista,Total,31/12/1987,1987-12-31,97.9772667862519
 Sector Financiero,Bolivianización Vista,Total,31/12/1988,1988-12-31,86.17152003629786
 Sector Financiero,Bolivianización Vista,Total,31/1/1989,1989-01-31,84.12502821308966
@@ -42882,7 +42882,7 @@ Sector Financiero,Bolivianización Vista,Total,31/8/2026,2026-08-31,84.559754286
 Sector Financiero,Bolivianización Vista,Total,30/9/2026,2026-09-30,84.24990233103627
 Sector Financiero,Bolivianización Vista,Total,31/10/2026,2026-10-31,84.42071825898311
 Sector Financiero,Bolivianización Vista,Total,30/11/2026,2026-11-30,85.69218869194853
-Sector Financiero,Bolivianización Vista,Total,18/12/2026,2026-12-18,85.76285840658794
+Sector Financiero,Bolivianización Vista,Total,24/12/2026,2026-12-24,85.69465953522929
 Sector Financiero,Bolivianización de Depósitos,Total,31/12/1987,1987-12-31,31.094017050017502
 Sector Financiero,Bolivianización de Depósitos,Total,31/12/1988,1988-12-31,23.72000933763326
 Sector Financiero,Bolivianización de Depósitos,Total,31/1/1989,1989-01-31,23.40682435626534
@@ -43340,7 +43340,7 @@ Sector Financiero,Bolivianización de Depósitos,Total,31/8/2026,2026-08-31,89.0
 Sector Financiero,Bolivianización de Depósitos,Total,30/9/2026,2026-09-30,89.25083015666868
 Sector Financiero,Bolivianización de Depósitos,Total,31/10/2026,2026-10-31,89.4603377196239
 Sector Financiero,Bolivianización de Depósitos,Total,30/11/2026,2026-11-30,89.91506583413505
-Sector Financiero,Bolivianización de Depósitos,Total,18/12/2026,2026-12-18,90.07753560699749
+Sector Financiero,Bolivianización de Depósitos,Total,24/12/2026,2026-12-24,90.10636575662097
 Sector Financiero,Bolivianización del Ahorro,Total,31/12/1987,1987-12-31,31.094017050017502
 Sector Financiero,Bolivianización del Ahorro,Total,31/12/1988,1988-12-31,23.72000933763326
 Sector Financiero,Bolivianización del Ahorro,Total,31/1/1989,1989-01-31,23.40682435626534
@@ -43798,7 +43798,7 @@ Sector Financiero,Bolivianización del Ahorro,Total,31/8/2026,2026-08-31,87.0226
 Sector Financiero,Bolivianización del Ahorro,Total,30/9/2026,2026-09-30,87.1879316202535
 Sector Financiero,Bolivianización del Ahorro,Total,31/10/2026,2026-10-31,87.38976798912452
 Sector Financiero,Bolivianización del Ahorro,Total,30/11/2026,2026-11-30,87.55960293449675
-Sector Financiero,Bolivianización del Ahorro,Total,18/12/2026,2026-12-18,87.78053844091009
+Sector Financiero,Bolivianización del Ahorro,Total,24/12/2026,2026-12-24,87.93014007653024
 Sector Financiero,Caja de ahorro,ME,31/12/1987,1987-12-31,0.5529411764705883
 Sector Financiero,Caja de ahorro,ME,31/12/1988,1988-12-31,8.169230769230769
 Sector Financiero,Caja de ahorro,ME,31/1/1989,1989-01-31,9.698393574297189
@@ -44256,7 +44256,7 @@ Sector Financiero,Caja de ahorro,ME,31/8/2026,2026-08-31,788.394617044463
 Sector Financiero,Caja de ahorro,ME,30/9/2026,2026-09-30,774.892456420133
 Sector Financiero,Caja de ahorro,ME,31/10/2026,2026-10-31,764.4775638354012
 Sector Financiero,Caja de ahorro,ME,30/11/2026,2026-11-30,740.7507713378152
-Sector Financiero,Caja de ahorro,ME,18/12/2026,2026-12-18,741.2710299812766
+Sector Financiero,Caja de ahorro,ME,24/12/2026,2026-12-24,740.7019405642124
 Sector Financiero,Caja de ahorro,MN,31/12/1987,1987-12-31,49.65882352941176
 Sector Financiero,Caja de ahorro,MN,31/12/1988,1988-12-31,49.13765182186235
 Sector Financiero,Caja de ahorro,MN,31/1/1989,1989-01-31,51.6293172690763
@@ -44714,7 +44714,7 @@ Sector Financiero,Caja de ahorro,MN,31/8/2026,2026-08-31,6835.784116313761
 Sector Financiero,Caja de ahorro,MN,30/9/2026,2026-09-30,6878.372665336105
 Sector Financiero,Caja de ahorro,MN,31/10/2026,2026-10-31,6851.418550598842
 Sector Financiero,Caja de ahorro,MN,30/11/2026,2026-11-30,7022.978791268068
-Sector Financiero,Caja de ahorro,MN,18/12/2026,2026-12-18,7123.768395123404
+Sector Financiero,Caja de ahorro,MN,24/12/2026,2026-12-24,7032.707455192637
 Sector Financiero,Caja de ahorro,PRO MEMORIA MN,31/12/1987,1987-12-31,109.746
 Sector Financiero,Caja de ahorro,PRO MEMORIA MN,31/12/1988,1988-12-31,121.37
 Sector Financiero,Caja de ahorro,PRO MEMORIA MN,31/1/1989,1989-01-31,128.55700000000002
@@ -45172,7 +45172,7 @@ Sector Financiero,Caja de ahorro,PRO MEMORIA MN,31/8/2026,2026-08-31,81482.54666
 Sector Financiero,Caja de ahorro,PRO MEMORIA MN,30/9/2026,2026-09-30,82678.03943733998
 Sector Financiero,Caja de ahorro,PRO MEMORIA MN,31/10/2026,2026-10-31,82833.65027674
 Sector Financiero,Caja de ahorro,PRO MEMORIA MN,30/11/2026,2026-11-30,83573.44761609001
-Sector Financiero,Caja de ahorro,PRO MEMORIA MN,18/12/2026,2026-12-18,83704.2786427
+Sector Financiero,Caja de ahorro,PRO MEMORIA MN,24/12/2026,2026-12-24,82142.02307665
 Sector Financiero,Caja de ahorro,Total,31/12/1987,1987-12-31,50.21176470588236
 Sector Financiero,Caja de ahorro,Total,31/12/1988,1988-12-31,57.306882591093114
 Sector Financiero,Caja de ahorro,Total,31/1/1989,1989-01-31,61.32771084337349
@@ -45630,7 +45630,7 @@ Sector Financiero,Caja de ahorro,Total,31/8/2026,2026-08-31,7624.178733358224
 Sector Financiero,Caja de ahorro,Total,30/9/2026,2026-09-30,7653.265121756238
 Sector Financiero,Caja de ahorro,Total,31/10/2026,2026-10-31,7615.896114434243
 Sector Financiero,Caja de ahorro,Total,30/11/2026,2026-11-30,7763.729562605883
-Sector Financiero,Caja de ahorro,Total,18/12/2026,2026-12-18,7865.03942510468
+Sector Financiero,Caja de ahorro,Total,24/12/2026,2026-12-24,7773.409395756849
 Sector Financiero,Cartera,ME,31/12/1999,1999-12-31,4465.902051939799
 Sector Financiero,Cartera,ME,31/1/2000,2000-01-31,4379.580999186356
 Sector Financiero,Cartera,ME,29/2/2000,2000-02-29,4358.475422456953
@@ -45955,7 +45955,7 @@ Sector Financiero,Cartera,ME,31/8/2026,2026-08-31,100.17361801426175
 Sector Financiero,Cartera,ME,30/9/2026,2026-09-30,95.4058082404326
 Sector Financiero,Cartera,ME,31/10/2026,2026-10-31,93.63217295119932
 Sector Financiero,Cartera,ME,30/11/2026,2026-11-30,94.06108535714284
-Sector Financiero,Cartera,ME,18/12/2026,2026-12-18,92.99886314127659
+Sector Financiero,Cartera,ME,24/12/2026,2026-12-24,93.95838389554795
 Sector Financiero,Cartera,MN,31/12/1999,1999-12-31,169.27642744816052
 Sector Financiero,Cartera,MN,31/1/2000,2000-01-31,163.859142875208
 Sector Financiero,Cartera,MN,29/2/2000,2000-02-29,166.87206787251654
@@ -46280,7 +46280,7 @@ Sector Financiero,Cartera,MN,31/8/2026,2026-08-31,19270.603266884224
 Sector Financiero,Cartera,MN,30/9/2026,2026-09-30,19182.932552733782
 Sector Financiero,Cartera,MN,31/10/2026,2026-10-31,19143.171251776675
 Sector Financiero,Cartera,MN,30/11/2026,2026-11-30,19520.000491196646
-Sector Financiero,Cartera,MN,18/12/2026,2026-12-18,19656.14088128596
+Sector Financiero,Cartera,MN,24/12/2026,2026-12-24,19805.825992833896
 Sector Financiero,Cartera,PRO MEMORIA MN,31/12/1999,1999-12-31,1012.2730361399999
 Sector Financiero,Cartera,PRO MEMORIA MN,31/1/2000,2000-01-31,984.79344868
 Sector Financiero,Cartera,PRO MEMORIA MN,29/2/2000,2000-02-29,1007.90728995
@@ -46605,7 +46605,7 @@ Sector Financiero,Cartera,PRO MEMORIA MN,31/8/2026,2026-08-31,229705.59094125996
 Sector Financiero,Cartera,PRO MEMORIA MN,30/9/2026,2026-09-30,230578.84928386004
 Sector Financiero,Cartera,PRO MEMORIA MN,31/10/2026,2026-10-31,231440.94043398002
 Sector Financiero,Cartera,PRO MEMORIA MN,30/11/2026,2026-11-30,232288.00584524008
-Sector Financiero,Cartera,PRO MEMORIA MN,18/12/2026,2026-12-18,230959.65535511004
+Sector Financiero,Cartera,PRO MEMORIA MN,24/12/2026,2026-12-24,231332.0475962999
 Sector Financiero,Cartera,Total,31/3/1998,1998-03-31,4573.004269267145
 Sector Financiero,Cartera,Total,30/6/1998,1998-06-30,4828.110211392461
 Sector Financiero,Cartera,Total,30/9/1998,1998-09-30,5077.1903175940815
@@ -46937,7 +46937,7 @@ Sector Financiero,Cartera,Total,31/8/2026,2026-08-31,19370.776884898485
 Sector Financiero,Cartera,Total,30/9/2026,2026-09-30,19278.338360974212
 Sector Financiero,Cartera,Total,31/10/2026,2026-10-31,19236.803424727877
 Sector Financiero,Cartera,Total,30/11/2026,2026-11-30,19614.061576553788
-Sector Financiero,Cartera,Total,18/12/2026,2026-12-18,19749.139744427237
+Sector Financiero,Cartera,Total,24/12/2026,2026-12-24,19899.784376729447
 Sector Financiero,Crédito del sistema financiero a Empresas públicas,ME,31/12/2019,2019-12-31,0
 Sector Financiero,Crédito del sistema financiero a Empresas públicas,ME,31/1/2020,2020-01-31,0
 Sector Financiero,Crédito del sistema financiero a Empresas públicas,ME,29/2/2020,2020-02-29,0
@@ -47022,7 +47022,7 @@ Sector Financiero,Crédito del sistema financiero a Empresas públicas,ME,31/8/2
 Sector Financiero,Crédito del sistema financiero a Empresas públicas,ME,30/9/2026,2026-09-30,0
 Sector Financiero,Crédito del sistema financiero a Empresas públicas,ME,31/10/2026,2026-10-31,0
 Sector Financiero,Crédito del sistema financiero a Empresas públicas,ME,30/11/2026,2026-11-30,0
-Sector Financiero,Crédito del sistema financiero a Empresas públicas,ME,18/12/2026,2026-12-18,0
+Sector Financiero,Crédito del sistema financiero a Empresas públicas,ME,24/12/2026,2026-12-24,0
 Sector Financiero,Crédito del sistema financiero a Empresas públicas,MN,31/3/2019,2019-03-31,94.13308380612244
 Sector Financiero,Crédito del sistema financiero a Empresas públicas,MN,30/4/2019,2019-04-30,92.02704865743439
 Sector Financiero,Crédito del sistema financiero a Empresas públicas,MN,31/5/2019,2019-05-31,91.51204970262391
@@ -47116,7 +47116,7 @@ Sector Financiero,Crédito del sistema financiero a Empresas públicas,MN,31/8/2
 Sector Financiero,Crédito del sistema financiero a Empresas públicas,MN,30/9/2026,2026-09-30,130.17251195840265
 Sector Financiero,Crédito del sistema financiero a Empresas públicas,MN,31/10/2026,2026-10-31,126.68833265260545
 Sector Financiero,Crédito del sistema financiero a Empresas públicas,MN,30/11/2026,2026-11-30,127.49937517647058
-Sector Financiero,Crédito del sistema financiero a Empresas públicas,MN,18/12/2026,2026-12-18,132.69673963319147
+Sector Financiero,Crédito del sistema financiero a Empresas públicas,MN,24/12/2026,2026-12-24,133.0901230547945
 Sector Financiero,Crédito del sistema financiero a Empresas públicas,PRO MEMORIA MN,31/3/2019,2019-03-31,645.75295491
 Sector Financiero,Crédito del sistema financiero a Empresas públicas,PRO MEMORIA MN,30/4/2019,2019-04-30,631.30555379
 Sector Financiero,Crédito del sistema financiero a Empresas públicas,PRO MEMORIA MN,31/5/2019,2019-05-31,627.77266096
@@ -47210,7 +47210,7 @@ Sector Financiero,Crédito del sistema financiero a Empresas públicas,PRO MEMOR
 Sector Financiero,Crédito del sistema financiero a Empresas públicas,PRO MEMORIA MN,30/9/2026,2026-09-30,1564.67359374
 Sector Financiero,Crédito del sistema financiero a Empresas públicas,PRO MEMORIA MN,31/10/2026,2026-10-31,1531.6619417699999
 Sector Financiero,Crédito del sistema financiero a Empresas públicas,PRO MEMORIA MN,30/11/2026,2026-11-30,1517.2425646
-Sector Financiero,Crédito del sistema financiero a Empresas públicas,PRO MEMORIA MN,18/12/2026,2026-12-18,1559.1866906899998
+Sector Financiero,Crédito del sistema financiero a Empresas públicas,PRO MEMORIA MN,24/12/2026,2026-12-24,1554.4926372799998
 Sector Financiero,Crédito del sistema financiero a Empresas públicas,Total,31/3/2019,2019-03-31,94.13308380612244
 Sector Financiero,Crédito del sistema financiero a Empresas públicas,Total,30/4/2019,2019-04-30,92.02704865743439
 Sector Financiero,Crédito del sistema financiero a Empresas públicas,Total,31/5/2019,2019-05-31,91.51204970262391
@@ -47304,7 +47304,7 @@ Sector Financiero,Crédito del sistema financiero a Empresas públicas,Total,31/
 Sector Financiero,Crédito del sistema financiero a Empresas públicas,Total,30/9/2026,2026-09-30,130.17251195840265
 Sector Financiero,Crédito del sistema financiero a Empresas públicas,Total,31/10/2026,2026-10-31,126.68833265260545
 Sector Financiero,Crédito del sistema financiero a Empresas públicas,Total,30/11/2026,2026-11-30,127.49937517647058
-Sector Financiero,Crédito del sistema financiero a Empresas públicas,Total,18/12/2026,2026-12-18,132.69673963319147
+Sector Financiero,Crédito del sistema financiero a Empresas públicas,Total,24/12/2026,2026-12-24,133.0901230547945
 Sector Financiero,Crédito del sistema financiero a Gobernaciones y Municipios,ME,31/12/2019,2019-12-31,0
 Sector Financiero,Crédito del sistema financiero a Gobernaciones y Municipios,ME,31/1/2020,2020-01-31,0
 Sector Financiero,Crédito del sistema financiero a Gobernaciones y Municipios,ME,29/2/2020,2020-02-29,0
@@ -47389,7 +47389,7 @@ Sector Financiero,Crédito del sistema financiero a Gobernaciones y Municipios,M
 Sector Financiero,Crédito del sistema financiero a Gobernaciones y Municipios,ME,30/9/2026,2026-09-30,0
 Sector Financiero,Crédito del sistema financiero a Gobernaciones y Municipios,ME,31/10/2026,2026-10-31,0
 Sector Financiero,Crédito del sistema financiero a Gobernaciones y Municipios,ME,30/11/2026,2026-11-30,0
-Sector Financiero,Crédito del sistema financiero a Gobernaciones y Municipios,ME,18/12/2026,2026-12-18,0
+Sector Financiero,Crédito del sistema financiero a Gobernaciones y Municipios,ME,24/12/2026,2026-12-24,0
 Sector Financiero,Crédito del sistema financiero a Gobernaciones y Municipios,MN,31/12/2019,2019-12-31,153.6960565
 Sector Financiero,Crédito del sistema financiero a Gobernaciones y Municipios,MN,31/1/2020,2020-01-31,155.5467395276968
 Sector Financiero,Crédito del sistema financiero a Gobernaciones y Municipios,MN,29/2/2020,2020-02-29,156.89452325947522
@@ -47474,7 +47474,7 @@ Sector Financiero,Crédito del sistema financiero a Gobernaciones y Municipios,M
 Sector Financiero,Crédito del sistema financiero a Gobernaciones y Municipios,MN,30/9/2026,2026-09-30,128.91393071214642
 Sector Financiero,Crédito del sistema financiero a Gobernaciones y Municipios,MN,31/10/2026,2026-10-31,124.55064088172044
 Sector Financiero,Crédito del sistema financiero a Gobernaciones y Municipios,MN,30/11/2026,2026-11-30,124.63537528403361
-Sector Financiero,Crédito del sistema financiero a Gobernaciones y Municipios,MN,18/12/2026,2026-12-18,126.1105038868085
+Sector Financiero,Crédito del sistema financiero a Gobernaciones y Municipios,MN,24/12/2026,2026-12-24,126.00415756934932
 Sector Financiero,Crédito del sistema financiero a Gobernaciones y Municipios,PRO MEMORIA MN,31/12/2019,2019-12-31,1054.35494759
 Sector Financiero,Crédito del sistema financiero a Gobernaciones y Municipios,PRO MEMORIA MN,31/1/2020,2020-01-31,1067.05063316
 Sector Financiero,Crédito del sistema financiero a Gobernaciones y Municipios,PRO MEMORIA MN,29/2/2020,2020-02-29,1076.29642956
@@ -47559,7 +47559,7 @@ Sector Financiero,Crédito del sistema financiero a Gobernaciones y Municipios,P
 Sector Financiero,Crédito del sistema financiero a Gobernaciones y Municipios,PRO MEMORIA MN,30/9/2026,2026-09-30,1549.54544716
 Sector Financiero,Crédito del sistema financiero a Gobernaciones y Municipios,PRO MEMORIA MN,31/10/2026,2026-10-31,1505.81724826
 Sector Financiero,Crédito del sistema financiero a Gobernaciones y Municipios,PRO MEMORIA MN,30/11/2026,2026-11-30,1483.16096588
-Sector Financiero,Crédito del sistema financiero a Gobernaciones y Municipios,PRO MEMORIA MN,18/12/2026,2026-12-18,1481.7984206699998
+Sector Financiero,Crédito del sistema financiero a Gobernaciones y Municipios,PRO MEMORIA MN,24/12/2026,2026-12-24,1471.72856041
 Sector Financiero,Crédito del sistema financiero a Gobernaciones y Municipios,Total,31/12/2019,2019-12-31,153.6960565
 Sector Financiero,Crédito del sistema financiero a Gobernaciones y Municipios,Total,31/1/2020,2020-01-31,155.5467395276968
 Sector Financiero,Crédito del sistema financiero a Gobernaciones y Municipios,Total,29/2/2020,2020-02-29,156.89452325947522
@@ -47644,7 +47644,7 @@ Sector Financiero,Crédito del sistema financiero a Gobernaciones y Municipios,T
 Sector Financiero,Crédito del sistema financiero a Gobernaciones y Municipios,Total,30/9/2026,2026-09-30,128.91393071214642
 Sector Financiero,Crédito del sistema financiero a Gobernaciones y Municipios,Total,31/10/2026,2026-10-31,124.55064088172044
 Sector Financiero,Crédito del sistema financiero a Gobernaciones y Municipios,Total,30/11/2026,2026-11-30,124.63537528403361
-Sector Financiero,Crédito del sistema financiero a Gobernaciones y Municipios,Total,18/12/2026,2026-12-18,126.1105038868085
+Sector Financiero,Crédito del sistema financiero a Gobernaciones y Municipios,Total,24/12/2026,2026-12-24,126.00415756934932
 Sector Financiero,Depósitos,ME,31/12/1987,1987-12-31,242.26470588235293
 Sector Financiero,Depósitos,ME,31/12/1988,1988-12-31,357.19109311740885
 Sector Financiero,Depósitos,ME,31/1/1989,1989-01-31,378.05622489959836
@@ -48102,7 +48102,7 @@ Sector Financiero,Depósitos,ME,31/8/2026,2026-08-31,2646.5617937651
 Sector Financiero,Depósitos,ME,30/9/2026,2026-09-30,2616.038552455907
 Sector Financiero,Depósitos,ME,31/10/2026,2026-10-31,2577.731217382961
 Sector Financiero,Depósitos,ME,30/11/2026,2026-11-30,2528.7945196168066
-Sector Financiero,Depósitos,ME,18/12/2026,2026-12-18,2528.599798363404
+Sector Financiero,Depósitos,ME,24/12/2026,2026-12-24,2525.944177381849
 Sector Financiero,Depósitos,MN,31/12/1987,1987-12-31,109.32262443438914
 Sector Financiero,Depósitos,MN,31/12/1988,1988-12-31,111.07206477732794
 Sector Financiero,Depósitos,MN,31/1/1989,1989-01-31,115.53373493975901
@@ -48560,7 +48560,7 @@ Sector Financiero,Depósitos,MN,31/8/2026,2026-08-31,19736.243869133395
 Sector Financiero,Depósitos,MN,30/9/2026,2026-09-30,19740.505536567387
 Sector Financiero,Depósitos,MN,31/10/2026,2026-10-31,19837.841384636893
 Sector Financiero,Depósitos,MN,30/11/2026,2026-11-30,20369.812635060505
-Sector Financiero,Depósitos,MN,18/12/2026,2026-12-18,20662.030099428088
+Sector Financiero,Depósitos,MN,24/12/2026,2026-12-24,20664.161916142122
 Sector Financiero,Depósitos,PRO MEMORIA MN,31/12/1987,1987-12-31,241.603
 Sector Financiero,Depósitos,PRO MEMORIA MN,31/12/1988,1988-12-31,274.348
 Sector Financiero,Depósitos,PRO MEMORIA MN,31/1/1989,1989-01-31,287.679
@@ -49018,7 +49018,7 @@ Sector Financiero,Depósitos,PRO MEMORIA MN,31/8/2026,2026-08-31,235256.02692007
 Sector Financiero,Depósitos,PRO MEMORIA MN,30/9/2026,2026-09-30,237280.87654954
 Sector Financiero,Depósitos,PRO MEMORIA MN,31/10/2026,2026-10-31,239839.50234026002
 Sector Financiero,Depósitos,PRO MEMORIA MN,30/11/2026,2026-11-30,242400.77035722003
-Sector Financiero,Depósitos,PRO MEMORIA MN,18/12/2026,2026-12-18,242778.85366828003
+Sector Financiero,Depósitos,PRO MEMORIA MN,24/12/2026,2026-12-24,241357.41118054
 Sector Financiero,Depósitos,Total,31/12/1987,1987-12-31,351.5873303167421
 Sector Financiero,Depósitos,Total,31/12/1988,1988-12-31,468.26315789473676
 Sector Financiero,Depósitos,Total,31/1/1989,1989-01-31,493.5899598393574
@@ -49476,7 +49476,7 @@ Sector Financiero,Depósitos,Total,31/8/2026,2026-08-31,22382.805662898496
 Sector Financiero,Depósitos,Total,30/9/2026,2026-09-30,22356.544089023293
 Sector Financiero,Depósitos,Total,31/10/2026,2026-10-31,22415.572602019853
 Sector Financiero,Depósitos,Total,30/11/2026,2026-11-30,22898.607154677313
-Sector Financiero,Depósitos,Total,18/12/2026,2026-12-18,23190.629897791492
+Sector Financiero,Depósitos,Total,24/12/2026,2026-12-24,23190.106093523973
 Sector Financiero,Otros,ME,31/12/1987,1987-12-31,0.151131221719457
 Sector Financiero,Otros,ME,31/12/1988,1988-12-31,0.2421052631578947
 Sector Financiero,Otros,ME,31/1/1989,1989-01-31,1.029718875502008
@@ -49934,7 +49934,7 @@ Sector Financiero,Otros,ME,31/8/2026,2026-08-31,30.971208660234904
 Sector Financiero,Otros,ME,30/9/2026,2026-09-30,27.9224697595674
 Sector Financiero,Otros,ME,31/10/2026,2026-10-31,24.671365327543427
 Sector Financiero,Otros,ME,30/11/2026,2026-11-30,25.13352601092437
-Sector Financiero,Otros,ME,18/12/2026,2026-12-18,26.1617061412766
+Sector Financiero,Otros,ME,24/12/2026,2026-12-24,27.391382067636982
 Sector Financiero,Otros,MN,31/12/1987,1987-12-31,2.6221719457013575
 Sector Financiero,Otros,MN,31/12/1988,1988-12-31,1.9356275303643722
 Sector Financiero,Otros,MN,31/1/1989,1989-01-31,2.3666666666666667
@@ -50392,7 +50392,7 @@ Sector Financiero,Otros,MN,31/8/2026,2026-08-31,484.34069062583893
 Sector Financiero,Otros,MN,30/9/2026,2026-09-30,476.7856703019968
 Sector Financiero,Otros,MN,31/10/2026,2026-10-31,466.29473276178663
 Sector Financiero,Otros,MN,30/11/2026,2026-11-30,462.52000185882355
-Sector Financiero,Otros,MN,18/12/2026,2026-12-18,461.7188610204256
+Sector Financiero,Otros,MN,24/12/2026,2026-12-24,458.78768073202065
 Sector Financiero,Otros,PRO MEMORIA MN,31/12/1987,1987-12-31,5.795
 Sector Financiero,Otros,PRO MEMORIA MN,31/12/1988,1988-12-31,4.781
 Sector Financiero,Otros,PRO MEMORIA MN,31/1/1989,1989-01-31,5.893000000000001
@@ -50850,7 +50850,7 @@ Sector Financiero,Otros,PRO MEMORIA MN,31/8/2026,2026-08-31,5773.34103226
 Sector Financiero,Otros,PRO MEMORIA MN,30/9/2026,2026-09-30,5730.963757030001
 Sector Financiero,Otros,PRO MEMORIA MN,31/10/2026,2026-10-31,5637.50331909
 Sector Financiero,Otros,PRO MEMORIA MN,30/11/2026,2026-11-30,5503.98802212
-Sector Financiero,Otros,PRO MEMORIA MN,18/12/2026,2026-12-18,5425.196616990001
+Sector Financiero,Otros,PRO MEMORIA MN,24/12/2026,2026-12-24,5358.640110950001
 Sector Financiero,Otros,Total,31/12/1987,1987-12-31,2.7733031674208144
 Sector Financiero,Otros,Total,31/12/1988,1988-12-31,2.177732793522267
 Sector Financiero,Otros,Total,31/1/1989,1989-01-31,3.3963855421686744
@@ -51308,7 +51308,7 @@ Sector Financiero,Otros,Total,31/8/2026,2026-08-31,515.3118992860739
 Sector Financiero,Otros,Total,30/9/2026,2026-09-30,504.70814006156417
 Sector Financiero,Otros,Total,31/10/2026,2026-10-31,490.96609808933005
 Sector Financiero,Otros,Total,30/11/2026,2026-11-30,487.6535278697479
-Sector Financiero,Otros,Total,18/12/2026,2026-12-18,487.88056716170223
+Sector Financiero,Otros,Total,24/12/2026,2026-12-24,486.17906279965763
 Sector Financiero,Plazo,ME,31/12/1987,1987-12-31,240.5452488687783
 Sector Financiero,Plazo,ME,31/12/1988,1988-12-31,339.8955465587044
 Sector Financiero,Plazo,ME,31/1/1989,1989-01-31,356.8767068273092
@@ -51766,7 +51766,7 @@ Sector Financiero,Plazo,ME,31/8/2026,2026-08-31,1192.9725720755036
 Sector Financiero,Plazo,ME,30/9/2026,2026-09-30,1162.3199452254578
 Sector Financiero,Plazo,ME,31/10/2026,2026-10-31,1116.6666803986768
 Sector Financiero,Plazo,ME,30/11/2026,2026-11-30,1124.1642935168065
-Sector Financiero,Plazo,ME,18/12/2026,2026-12-18,1127.5293687421274
+Sector Financiero,Plazo,ME,24/12/2026,2026-12-24,1116.5108749897258
 Sector Financiero,Plazo,MN,31/12/1987,1987-12-31,7.858371040723982
 Sector Financiero,Plazo,MN,31/12/1988,1988-12-31,4.637246963562753
 Sector Financiero,Plazo,MN,31/1/1989,1989-01-31,6.153413654618474
@@ -52224,7 +52224,7 @@ Sector Financiero,Plazo,MN,31/8/2026,2026-08-31,8942.743345177854
 Sector Financiero,Plazo,MN,30/9/2026,2026-09-30,8903.554725222964
 Sector Financiero,Plazo,MN,31/10/2026,2026-10-31,8879.16446991977
 Sector Financiero,Plazo,MN,30/11/2026,2026-11-30,9058.743635960505
-Sector Financiero,Plazo,MN,18/12/2026,2026-12-18,9259.584261250215
+Sector Financiero,Plazo,MN,24/12/2026,2026-12-24,9330.786096060787
 Sector Financiero,Plazo,PRO MEMORIA MN,31/12/1987,1987-12-31,17.367
 Sector Financiero,Plazo,PRO MEMORIA MN,31/12/1988,1988-12-31,11.454000000000002
 Sector Financiero,Plazo,PRO MEMORIA MN,31/1/1989,1989-01-31,15.322000000000001
@@ -52682,7 +52682,7 @@ Sector Financiero,Plazo,PRO MEMORIA MN,31/8/2026,2026-08-31,106597.50067452002
 Sector Financiero,Plazo,PRO MEMORIA MN,30/9/2026,2026-09-30,107020.72779718004
 Sector Financiero,Plazo,PRO MEMORIA MN,31/10/2026,2026-10-31,107349.09844133
 Sector Financiero,Plazo,PRO MEMORIA MN,30/11/2026,2026-11-30,107799.04926793002
-Sector Financiero,Plazo,PRO MEMORIA MN,18/12/2026,2026-12-18,108800.11506969001
+Sector Financiero,Plazo,PRO MEMORIA MN,24/12/2026,2026-12-24,108983.58160199
 Sector Financiero,Plazo,Total,31/12/1987,1987-12-31,248.40361990950228
 Sector Financiero,Plazo,Total,31/12/1988,1988-12-31,344.5327935222672
 Sector Financiero,Plazo,Total,31/1/1989,1989-01-31,363.0301204819277
@@ -53140,14 +53140,14 @@ Sector Financiero,Plazo,Total,31/8/2026,2026-08-31,10135.715917253357
 Sector Financiero,Plazo,Total,30/9/2026,2026-09-30,10065.874670448422
 Sector Financiero,Plazo,Total,31/10/2026,2026-10-31,9995.831150318447
 Sector Financiero,Plazo,Total,30/11/2026,2026-11-30,10182.907929477311
-Sector Financiero,Plazo,Total,18/12/2026,2026-12-18,10387.113629992342
+Sector Financiero,Plazo,Total,24/12/2026,2026-12-24,10447.296971050513
 Tipo de Cambio Oficial,Tipo de Cambio Oficial,Total,30/6/2026,2026-06-30,9.76
 Tipo de Cambio Oficial,Tipo de Cambio Oficial,Total,31/7/2026,2026-07-31,12.15
 Tipo de Cambio Oficial,Tipo de Cambio Oficial,Total,31/8/2026,2026-08-31,11.92
 Tipo de Cambio Oficial,Tipo de Cambio Oficial,Total,30/9/2026,2026-09-30,12.02
 Tipo de Cambio Oficial,Tipo de Cambio Oficial,Total,31/10/2026,2026-10-31,12.09
 Tipo de Cambio Oficial,Tipo de Cambio Oficial,Total,30/11/2026,2026-11-30,11.9
-Tipo de Cambio Oficial,Tipo de Cambio Oficial,Total,18/12/2026,2026-12-18,11.75
+Tipo de Cambio Oficial,Tipo de Cambio Oficial,Total,24/12/2026,2026-12-24,11.68
 Tipos de cambio y valor referencial del dólar estadounidense,Tipo de Cambio Oficial compra BCB,Total,31/12/1987,1987-12-31,2.21
 Tipos de cambio y valor referencial del dólar estadounidense,Tipo de Cambio Oficial compra BCB,Total,31/12/1988,1988-12-31,2.47
 Tipos de cambio y valor referencial del dólar estadounidense,Tipo de Cambio Oficial compra BCB,Total,31/1/1989,1989-01-31,2.49
@@ -54358,7 +54358,7 @@ Unidad de Fomento de Vivienda,UFV (día hábil),Total,31/8/2026,2026-08-31,3.337
 Unidad de Fomento de Vivienda,UFV (día hábil),Total,30/9/2026,2026-09-30,3.35141
 Unidad de Fomento de Vivienda,UFV (día hábil),Total,31/10/2026,2026-10-31,3.36581
 Unidad de Fomento de Vivienda,UFV (día hábil),Total,30/11/2026,2026-11-30,3.38431
-Unidad de Fomento de Vivienda,UFV (día hábil),Total,18/12/2026,2026-12-18,3.39603
+Unidad de Fomento de Vivienda,UFV (día hábil),Total,24/12/2026,2026-12-24,3.40017
 Unidad de Fomento de Vivienda,UFV (último día del mes),Total,31/12/2001,2001-12-31,1.00069
 Unidad de Fomento de Vivienda,UFV (último día del mes),Total,31/1/2002,2002-01-31,1.00149
 Unidad de Fomento de Vivienda,UFV (último día del mes),Total,28/2/2002,2002-02-28,1.0021

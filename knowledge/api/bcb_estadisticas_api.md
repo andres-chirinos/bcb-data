@@ -22,12 +22,12 @@ sources:
   resource: https://www.bcb.gob.bo/bcb_estadisticas/index.php
   title: Panel de Estadísticas Semanales del BCB
   author: org:bcb-bolivia
-  last_modified: '2026-12-18T00:00:00Z'
+  last_modified: '2026-12-24T00:00:00Z'
 - id: api-bcb
   resource: https://www.bcb.gob.bo/bcb_estadisticas/api.php?v=4.0.5
   title: API JSON de Estadísticas Semanales (v=4.0.5)
   author: org:bcb-bolivia
-  last_modified: '2026-12-18T00:00:00Z'
+  last_modified: '2026-12-24T00:00:00Z'
 x-odkn:
   labels:
     pref_label:

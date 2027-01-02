@@ -1,19 +1,19 @@
 {
-  "checked_at": "2026-12-27T14:01:18Z",
+  "checked_at": "2027-01-02T12:59:51Z",
   "concept_id": "resources/series_wide",
   "distributions": [
     {
       "observed_profile": {
-        "byte_size": 881233,
+        "byte_size": 881210,
         "observed_temporal": {
-          "end": "2026-12-18",
+          "end": "2026-12-24",
           "start": "1987-12-31"
         },
-        "profiled_at": "2026-12-27T14:01:18Z",
+        "profiled_at": "2027-01-02T12:59:51Z",
         "row_count": 458
       },
       "target_ref": "data/series_wide.csv",
-      "target_sha256": "d33684f68966e8a30d2ae00dd887f0900b754e5c19b07af42e995ef6cd41c30f"
+      "target_sha256": "438b7ae5f894bf3f9807acebad11ae4aaabb6e11ac942d8b412b75a4f8552866"
     }
   ],
   "evidence_class": "observed_attestation",

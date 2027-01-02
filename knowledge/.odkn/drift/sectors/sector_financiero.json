@@ -1,19 +1,19 @@
 {
-  "checked_at": "2026-12-27T14:01:18Z",
+  "checked_at": "2027-01-02T12:59:51Z",
   "concept_id": "sectors/sector_financiero",
   "distributions": [
     {
       "observed_profile": {
-        "byte_size": 295578,
+        "byte_size": 295568,
         "observed_temporal": {
-          "end": "2026-12-18",
+          "end": "2026-12-24",
           "start": "1987-12-31"
         },
-        "profiled_at": "2026-12-27T14:01:18Z",
+        "profiled_at": "2027-01-02T12:59:51Z",
         "row_count": 458
       },
       "target_ref": "data/sectores/sector_financiero.csv",
-      "target_sha256": "b213b8410defae19573bcb3377da1c4a206807663ef7788feb5345d72b963a5e"
+      "target_sha256": "89f483b1935ad28c1791dfb59a10bf116c045673c0945be5f88bc58ca7c1f846"
     }
   ],
   "evidence_class": "observed_attestation",

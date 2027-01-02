@@ -1,19 +1,19 @@
 {
-  "checked_at": "2026-12-27T14:01:18Z",
+  "checked_at": "2027-01-02T12:59:51Z",
   "concept_id": "sectors/banca_central",
   "distributions": [
     {
       "observed_profile": {
-        "byte_size": 172594,
+        "byte_size": 172598,
         "observed_temporal": {
-          "end": "2026-12-18",
+          "end": "2026-12-24",
           "start": "1987-12-31"
         },
-        "profiled_at": "2026-12-27T14:01:18Z",
+        "profiled_at": "2027-01-02T12:59:51Z",
         "row_count": 458
       },
       "target_ref": "data/sectores/banca_central.csv",
-      "target_sha256": "298f5ee6603ee1ef506623c8f7b8b8e19a624514651c2a4a6e64631c7db02055"
+      "target_sha256": "dfa2692c06ab3a43e5362dd19f9ce4b08a2f24776e0fd002def18cf3311710c6"
     }
   ],
   "evidence_class": "observed_attestation",

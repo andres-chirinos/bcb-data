@@ -22,12 +22,12 @@ sources:
   resource: https://www.bcb.gob.bo/bcb_estadisticas/index.php
   title: Panel de Estadísticas Semanales del BCB
   author: org:bcb-bolivia
-  last_modified: '2026-12-18T00:00:00Z'
+  last_modified: '2026-12-24T00:00:00Z'
 - id: api-bcb
   resource: https://www.bcb.gob.bo/bcb_estadisticas/api.php?v=4.0.5
   title: API JSON de Estadísticas Semanales (v=4.0.5)
   author: org:bcb-bolivia
-  last_modified: '2026-12-18T00:00:00Z'
+  last_modified: '2026-12-24T00:00:00Z'
 x-odkn:
   labels:
     pref_label:
@@ -40,12 +40,12 @@ x-odkn:
   coverage:
     temporal:
       start: '1987-12-31'
-      end: '2026-12-18'
+      end: '2026-12-24'
       accrual_periodicity: P1W
   metadata:
   - standard: datapackage/2.0
     path: /datapackage.json
-    sha256: af201f563e2cf1381b117a96d63952a936d501fd6be80ae98d72e28e92bedb20
+    sha256: 09a0ad9d71ff7cde34899f19d1de8793638bc4366a357fcf4d8a3fb8ec5d4833
     format: json
     publisher:
       name: Banco Central de Bolivia (BCB)
@@ -62,20 +62,20 @@ x-odkn:
     format: json
   distributions:
   - path: /data/series_long.csv
-    sha256: 19e5fb845a288f648f48c62a39f30ac1421d8bf681ed509819f7e2f75bace201
+    sha256: 9ffe4f5dfd0ac9461da929725ff56969a15c0d84de4a16a4fbaf9d158cf13fb6
     format: csv
     media_type: text/csv
-    byte_size: 4928675
+    byte_size: 4928652
   - path: /data/series_wide.csv
-    sha256: d33684f68966e8a30d2ae00dd887f0900b754e5c19b07af42e995ef6cd41c30f
+    sha256: 438b7ae5f894bf3f9807acebad11ae4aaabb6e11ac942d8b412b75a4f8552866
     format: csv
     media_type: text/csv
-    byte_size: 881233
+    byte_size: 881210
   - path: /data/kpis_long.csv
-    sha256: 435491044be8407fcc6ce991dd1ea6ab8378c6ffdfe9f9ad1ee75b8470af3a18
+    sha256: 62a555296dfc5895d6651ba19b63b7e51b24c81c9fe13c2ebca11f325bb678ec
     format: csv
     media_type: text/csv
-    byte_size: 64955
+    byte_size: 64931
   lineage:
   - relation: prov:wasGeneratedBy
     path: /pipeline/bcb_scraper.md
@@ -122,8 +122,8 @@ artefactos tabulares:
 
 Cobertura: **10 sectores**, **92 variables**,
 **164 series** y **458 cortes temporales** entre 31/12/1987 y
-18/12/2026. La fecha de actualización declarada por el BCB al momento de la
-extracción fue **18/12/2026**.
+24/12/2026. La fecha de actualización declarada por el BCB al momento de la
+extracción fue **24/12/2026**.
 
 ## Methodology, Scope & Biases
 

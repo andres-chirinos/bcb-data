@@ -1,19 +1,19 @@
 {
-  "checked_at": "2026-12-27T14:01:18Z",
+  "checked_at": "2027-01-02T12:59:51Z",
   "concept_id": "sectors/operaciones_con_titulos_publicos_y_financiamiento_del_bcb",
   "distributions": [
     {
       "observed_profile": {
         "byte_size": 57935,
         "observed_temporal": {
-          "end": "2026-12-18",
+          "end": "2026-12-24",
           "start": "1998-09-30"
         },
-        "profiled_at": "2026-12-27T14:01:18Z",
+        "profiled_at": "2027-01-02T12:59:51Z",
         "row_count": 340
       },
       "target_ref": "data/sectores/operaciones_con_titulos_publicos_y_financiamiento_del_bcb.csv",
-      "target_sha256": "4c487a32ef281ec88bdb736994e082eb2098b11806e0e97642dbfc654eb9a092"
+      "target_sha256": "baad3bd03f254ca2de971b7b4d5df2f5f45d95d88ec5133b6a8236a080842686"
     }
   ],
   "evidence_class": "observed_attestation",

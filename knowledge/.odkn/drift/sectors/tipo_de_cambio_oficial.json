@@ -1,19 +1,19 @@
 {
-  "checked_at": "2026-12-27T14:01:18Z",
+  "checked_at": "2027-01-02T12:59:51Z",
   "concept_id": "sectors/tipo_de_cambio_oficial",
   "distributions": [
     {
       "observed_profile": {
         "byte_size": 237,
         "observed_temporal": {
-          "end": "2026-12-18",
+          "end": "2026-12-24",
           "start": "2026-06-30"
         },
-        "profiled_at": "2026-12-27T14:01:18Z",
+        "profiled_at": "2027-01-02T12:59:51Z",
         "row_count": 7
       },
       "target_ref": "data/sectores/tipo_de_cambio_oficial.csv",
-      "target_sha256": "cc2daabf673722d135d8b02fdfca2327c44ebbfd88481c32d79a6264b38f4323"
+      "target_sha256": "1b193930a2383122bb54b1c847d3ccddc4845669d05daea5b6226ad164afdc3f"
     }
   ],
   "evidence_class": "observed_attestation",

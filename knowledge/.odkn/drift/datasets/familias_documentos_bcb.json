@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-27T14:01:18Z",
+  "checked_at": "2027-01-02T12:59:51Z",
   "concept_id": "datasets/familias_documentos_bcb",
   "distributions": [
     {
@@ -9,7 +9,7 @@
           "end": "2026-12-27",
           "start": "2002-01-01"
         },
-        "profiled_at": "2026-12-27T14:01:18Z",
+        "profiled_at": "2027-01-02T12:59:51Z",
         "row_count": 1381
       },
       "target_ref": "data/familias_catalogo.csv",
@@ -18,7 +18,7 @@
     {
       "observed_profile": {
         "byte_size": 5022642,
-        "profiled_at": "2026-12-27T14:01:18Z",
+        "profiled_at": "2027-01-02T12:59:51Z",
         "row_count": 26639
       },
       "target_ref": "data/familias/catalogo_series.csv",

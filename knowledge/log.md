@@ -1,5 +1,8 @@
 # Historial de Actualizaciones
 
+## 2027-01-02
+* **Actualización semanal automatizada (API BCB, corte 24/12/2026)**: refresco de 164 series (458 períodos) y 460 KPIs, hashes SHA-256 sincronizados y perfiles `.odkn/drift/` regenerados.
+
 ## 2026-12-27
 * **Actualización mensual documental (etapas 02–03)**: catálogo sincronizado (1.381 archivos, 1.302 procesables en 32 familias), hashes SHA-256 y `.odkn/drift/` actualizados (la extracción `04_tidy` con LibreOffice + `unpivotr` se ejecuta manualmente por lote).
 * **Auditoría integral de flujos, temporalidad y contexto (`18/12/2026`)**: se refrescó el panel del API BCB al corte **18/12/2026** (`164` series, `92` variables, `458` cortes temporales, `54.660` filas y `460` KPIs), se endureció `bcb_scraper.py` (staging atómico, `--fail-on-error` activo por defecto, poda de sectores obsoletos, `manifest.json` sin rutas `raw/` efímeras y respaldo oficial ante bloqueo WAF HTTP 403 en índices `2016=100`), se amplió `sync_api_to_bundle.py` para sincronizar idempotentemente todos los conceptos, tablas de sectores y hashes de scripts, y se endurecieron las etapas `02_documentos`–`06_linaje` (`bcb_families.py` autocontenido en stdlib, `hojas_ok` recalculado en las 32 familias). Se corrigieron la periodicidad (`P1W` / grano mixto), los enlaces `bo-comex` (`exportaciones`/`importaciones`), los esquemas `fecha`/`fecha_iso`, las consultas DuckDB, el glosario, la transición cambiaria de mayo/junio 2026 y la documentación de las 709 series documentales con fechas fuera de rango; se eliminó `data/familias/datos.log` y se regeneraron `.odkn/drift/`.

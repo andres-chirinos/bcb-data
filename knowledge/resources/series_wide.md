@@ -21,12 +21,12 @@ sources:
   resource: https://www.bcb.gob.bo/bcb_estadisticas/index.php
   title: Panel de Estadísticas Semanales del BCB
   author: org:bcb-bolivia
-  last_modified: '2026-12-18T00:00:00Z'
+  last_modified: '2026-12-24T00:00:00Z'
 - id: api-bcb
   resource: https://www.bcb.gob.bo/bcb_estadisticas/api.php?v=4.0.5
   title: API JSON de Estadísticas Semanales (v=4.0.5)
   author: org:bcb-bolivia
-  last_modified: '2026-12-18T00:00:00Z'
+  last_modified: '2026-12-24T00:00:00Z'
 x-odkn:
   labels:
     pref_label:
@@ -35,7 +35,7 @@ x-odkn:
   metadata:
   - standard: datapackage/2.0
     path: /datapackage.json
-    sha256: af201f563e2cf1381b117a96d63952a936d501fd6be80ae98d72e28e92bedb20
+    sha256: 09a0ad9d71ff7cde34899f19d1de8793638bc4366a357fcf4d8a3fb8ec5d4833
     format: json
     publisher:
       name: Banco Central de Bolivia (BCB)
@@ -43,10 +43,10 @@ x-odkn:
     license: NOASSERTION
   distributions:
   - path: /data/series_wide.csv
-    sha256: d33684f68966e8a30d2ae00dd887f0900b754e5c19b07af42e995ef6cd41c30f
+    sha256: 438b7ae5f894bf3f9807acebad11ae4aaabb6e11ac942d8b412b75a4f8552866
     format: csv
     media_type: text/csv
-    byte_size: 881233
+    byte_size: 881210
   lineage:
   - relation: prov:wasDerivedFrom
     path: /resources/series_long.md
@@ -71,8 +71,8 @@ columna siguen el patrón `Sector | Variable [Moneda]`.
 
 * Filas: **458**
 * Columnas: **166** (2 de fecha + 164 series)
-* Tamaño: **881.233 bytes**
-* SHA-256: `sha256:d33684f68966e8a30d2ae00dd887f0900b754e5c19b07af42e995ef6cd41c30f`
+* Tamaño: **881.210 bytes**
+* SHA-256: `sha256:438b7ae5f894bf3f9807acebad11ae4aaabb6e11ac942d8b412b75a4f8552866`
 
 ## Data Dictionary & Semantic Anchors
 

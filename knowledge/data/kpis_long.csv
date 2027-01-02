@@ -1,10 +1,10 @@
 sector,corte,variacion,fecha,fecha_iso,variable,valor,anterior,delta
-Agregados Monetarios,diario,acumulada,18/12/2026,2026-12-18,M1',148529.75934373998,134080.52227724,14449.237066499976
-Agregados Monetarios,diario,acumulada,18/12/2026,2026-12-18,M1/M1',94.9873729470068,96.67269959569116,-1.6853266486843523
-Agregados Monetarios,diario,acumulada,18/12/2026,2026-12-18,M2',240943.97258871997,217044.29349755,23899.679091169965
-Agregados Monetarios,diario,acumulada,18/12/2026,2026-12-18,M2/M2',93.29504808635902,95.29218266174996,-1.9971345753909446
-Agregados Monetarios,diario,acumulada,18/12/2026,2026-12-18,M3',368725.1544052799,332748.8284703901,35976.325934889785
-Agregados Monetarios,diario,acumulada,18/12/2026,2026-12-18,M3/M3',91.9422238282899,94.57103498138763,-2.628811153097729
+Agregados Monetarios,diario,acumulada,24/12/2026,2026-12-24,M1',150887.54217846,134080.52227724,16807.01990121999
+Agregados Monetarios,diario,acumulada,24/12/2026,2026-12-24,M1/M1',95.03547419790276,96.67269959569116,-1.6372253977883986
+Agregados Monetarios,diario,acumulada,24/12/2026,2026-12-24,M2',241680.9639209,217044.29349755,24636.670423349977
+Agregados Monetarios,diario,acumulada,24/12/2026,2026-12-24,M2/M2',93.3208435751385,95.29218266174996,-1.971339086611465
+Agregados Monetarios,diario,acumulada,24/12/2026,2026-12-24,M3',369383.96399627,332748.8284703901,36635.13552587986
+Agregados Monetarios,diario,acumulada,24/12/2026,2026-12-24,M3/M3',92.01291044889055,94.57103498138763,-2.558124532497075
 Agregados Monetarios,mensual,acumulada,30/11/2026,2026-11-30,M1',143631.81874772004,134080.52227724,9551.29647048004
 Agregados Monetarios,mensual,acumulada,30/11/2026,2026-11-30,M1/M1',94.70794381188558,96.67269959569116,-1.9647557838055718
 Agregados Monetarios,mensual,acumulada,30/11/2026,2026-11-30,M2',236020.20054273005,217044.29349755,18975.907045180036
@@ -29,16 +29,16 @@ Agregados Monetarios,semanal,acumulada,30/11/2026,2026-11-30,M2',236020.20054273
 Agregados Monetarios,semanal,acumulada,30/11/2026,2026-11-30,M2/M2',93.04465859561543,95.29218266174996,-2.247524066134531
 Agregados Monetarios,semanal,acumulada,30/11/2026,2026-11-30,M3',362999.88188516005,332748.8284703901,30251.053414769936
 Agregados Monetarios,semanal,acumulada,30/11/2026,2026-11-30,M3/M3',91.71000975891221,94.57103498138763,-2.861025222475419
-Banca Central,diario,acumulada,18/12/2026,2026-12-18,Base Monetaria,158830.5535217782,150581.89931148544,8248.654210292763
-Banca Central,diario,acumulada,18/12/2026,2026-12-18,Base monetaria en moneda nacional (MN + UFV),133789.0494313881,132264.57555608902,1524.473875299067
-Banca Central,diario,acumulada,18/12/2026,2026-12-18,Billetes y Monedas,96235.25310623,91032.63843044,5202.614675789999
-Banca Central,diario,acumulada,18/12/2026,2026-12-18,Crédito Interno Neto,63996.06068080394,77814.53743821832,-13818.476757414384
-Banca Central,diario,acumulada,18/12/2026,2026-12-18,Crédito Neto al SPNF,154937.1904450949,159076.14783068473,-4138.957385589834
-Banca Central,diario,acumulada,18/12/2026,2026-12-18,Crédito a otros sectores (financiero y privado),16081.37166059,24070.227499685403,-7988.855839095402
-Banca Central,diario,acumulada,18/12/2026,2026-12-18,Crédito del BCB al SPNF,199825.0080908002,197179.8962625904,2645.111828209803
-Banca Central,diario,acumulada,18/12/2026,2026-12-18,Depósitos del SPNF en el BCB,-44887.81764570535,-38103.748431905704,-6784.069213799645
-Banca Central,diario,acumulada,18/12/2026,2026-12-18,Emisión Monetaria,110880.4912869,103287.3960059,7593.095281000002
-Banca Central,diario,acumulada,18/12/2026,2026-12-18,Reservas bancarias,62595.30041554818,59549.26088104541,3046.039534502772
+Banca Central,diario,acumulada,24/12/2026,2026-12-24,Base Monetaria,157923.9281837421,150581.89931148544,7342.028872256662
+Banca Central,diario,acumulada,24/12/2026,2026-12-24,Base monetaria en moneda nacional (MN + UFV),132994.5122437676,132264.57555608902,729.9366876785643
+Banca Central,diario,acumulada,24/12/2026,2026-12-24,Billetes y Monedas,98523.52482391,91032.63843044,7490.886393470006
+Banca Central,diario,acumulada,24/12/2026,2026-12-24,Crédito Interno Neto,50910.18128532911,77814.53743821832,-26904.35615288921
+Banca Central,diario,acumulada,24/12/2026,2026-12-24,Crédito Neto al SPNF,137790.641678645,159076.14783068473,-21285.506152039714
+Banca Central,diario,acumulada,24/12/2026,2026-12-24,Crédito a otros sectores (financiero y privado),15791.5995203236,24070.227499685403,-8278.627979361803
+Banca Central,diario,acumulada,24/12/2026,2026-12-24,Crédito del BCB al SPNF,199789.8066344063,197179.8962625904,2609.910371815902
+Banca Central,diario,acumulada,24/12/2026,2026-12-24,Depósitos del SPNF en el BCB,-61999.16495576135,-38103.748431905704,-23895.416523855645
+Banca Central,diario,acumulada,24/12/2026,2026-12-24,Emisión Monetaria,113832.6322055,103287.3960059,10545.23619960001
+Banca Central,diario,acumulada,24/12/2026,2026-12-24,Reservas bancarias,59400.403359832046,59549.26088104541,-148.85752121336554
 Banca Central,mensual,acumulada,30/11/2026,2026-11-30,Base Monetaria,151621.0033103534,150581.89931148544,1039.1039988679695
 Banca Central,mensual,acumulada,30/11/2026,2026-11-30,Base monetaria en moneda nacional (MN + UFV),126112.1359309524,132264.57555608902,-6152.439625136627
 Banca Central,mensual,acumulada,30/11/2026,2026-11-30,Billetes y Monedas,90506.4567445,91032.63843044,-526.1816859399987
@@ -79,14 +79,14 @@ Banca Central,semanal,acumulada,30/11/2026,2026-11-30,Crédito del BCB al SPNF,2
 Banca Central,semanal,acumulada,30/11/2026,2026-11-30,Depósitos del SPNF en el BCB,-45282.42764411095,-38103.748431905704,-7178.679212205243
 Banca Central,semanal,acumulada,30/11/2026,2026-11-30,Emisión Monetaria,105571.9951561,103287.3960059,2284.5991502000106
 Banca Central,semanal,acumulada,30/11/2026,2026-11-30,Reservas bancarias,61114.546565853416,59549.26088104541,1565.2856848080046
-Encaje Legal,diario,acumulada,18/12/2026,2026-12-18,"Efectivo ME, MVDOL",726.5210477351787,560.0200110835598,166.50103665161896
-Encaje Legal,diario,acumulada,18/12/2026,2026-12-18,"Efectivo MN, UFV",2172.0250859896173,3997.831872404082,-1825.8067864144646
-Encaje Legal,diario,acumulada,18/12/2026,2026-12-18,Encaje Constituido,3744.1976389358597,5195.51839460426,-1451.3207556684001
-Encaje Legal,diario,acumulada,18/12/2026,2026-12-18,"Excedente ME, MVDOL",360.3295039351789,336.6144283035598,23.715075631619072
-Encaje Legal,diario,acumulada,18/12/2026,2026-12-18,"Excedente MN, UFV",857.8371249103801,2520.3794930362023,-1662.5423681258221
-Encaje Legal,diario,acumulada,18/12/2026,2026-12-18,Excedente de Encaje,1218.166628845559,2856.993921339762,-1638.827292494203
-Encaje Legal,diario,acumulada,18/12/2026,2026-12-18,"Títulos ME, MVDOL",0,127.64094129008747,-127.64094129008747
-Encaje Legal,diario,acumulada,18/12/2026,2026-12-18,"Títulos MN, UFV",845.6515052110635,510.02556982653056,335.62593538453297
+Encaje Legal,diario,acumulada,24/12/2026,2026-12-24,"Efectivo ME, MVDOL",730.8989673852001,560.0200110835598,170.8789563016403
+Encaje Legal,diario,acumulada,24/12/2026,2026-12-24,"Efectivo MN, UFV",1797.7749994457192,3997.831872404082,-2200.056872958363
+Encaje Legal,diario,acumulada,24/12/2026,2026-12-24,Encaje Constituido,3373.9235723488982,5195.51839460426,-1821.5948222553616
+Encaje Legal,diario,acumulada,24/12/2026,2026-12-24,"Excedente ME, MVDOL",359.9053619751997,336.6144283035598,23.29093367163989
+Encaje Legal,diario,acumulada,24/12/2026,2026-12-24,"Excedente MN, UFV",488.8396430390844,2520.3794930362023,-2031.539849997118
+Encaje Legal,diario,acumulada,24/12/2026,2026-12-24,Excedente de Encaje,848.7450050142842,2856.993921339762,-2008.2489163254777
+Encaje Legal,diario,acumulada,24/12/2026,2026-12-24,"Títulos ME, MVDOL",0,127.64094129008747,-127.64094129008747
+Encaje Legal,diario,acumulada,24/12/2026,2026-12-24,"Títulos MN, UFV",845.2496055179794,510.02556982653056,335.2240356914488
 Encaje Legal,mensual,acumulada,30/11/2026,2026-11-30,"Efectivo ME, MVDOL",743.3011060062124,560.0200110835598,183.28109492265264
 Encaje Legal,mensual,acumulada,30/11/2026,2026-11-30,"Efectivo MN, UFV",1945.5076924810082,3997.831872404082,-2052.3241799230736
 Encaje Legal,mensual,acumulada,30/11/2026,2026-11-30,Encaje Constituido,3494.240708862011,5195.51839460426,-1701.2776857422487
@@ -119,13 +119,13 @@ Encaje Legal,semanal,acumulada,30/11/2026,2026-11-30,"Excedente MN, UFV",686.590
 Encaje Legal,semanal,acumulada,30/11/2026,2026-11-30,Excedente de Encaje,1061.1005390899293,2856.993921339762,-1795.8933822498327
 Encaje Legal,semanal,acumulada,30/11/2026,2026-11-30,"Títulos ME, MVDOL",0,127.64094129008747,-127.64094129008747
 Encaje Legal,semanal,acumulada,30/11/2026,2026-11-30,"Títulos MN, UFV",805.4319103747899,510.02556982653056,295.4063405482594
-Operaciones con Títulos Públicos y financiamiento del BCB,diario,acumulada,18/12/2026,2026-12-18,Banco Central de Bolivia,2456.90868779234,3211.407097549563,-754.4984097572228
-Operaciones con Títulos Públicos y financiamiento del BCB,diario,acumulada,18/12/2026,2026-12-18,Créditos de Liquidez c/garantía del encaje legal en títulos,3.0510638297872337,0.2,2.8510638297872335
-Operaciones con Títulos Públicos y financiamiento del BCB,diario,acumulada,18/12/2026,2026-12-18,Financiamiento de corto plazo al sistema financiero,29.519172340425527,18.52201166180758,10.997160678617949
-Operaciones con Títulos Públicos y financiamiento del BCB,diario,acumulada,18/12/2026,2026-12-18,Reportos,26.468108510638295,18.32201166180758,8.146096848830716
-Operaciones con Títulos Públicos y financiamiento del BCB,diario,acumulada,18/12/2026,2026-12-18,Saldos netos de títulos,9563.606709068936,13753.953962811955,-4190.347253743019
-Operaciones con Títulos Públicos y financiamiento del BCB,diario,acumulada,18/12/2026,2026-12-18,Tesoro General de la Nación,7106.698021276596,10542.546865262391,-3435.8488439857956
-Operaciones con Títulos Públicos y financiamiento del BCB,diario,acumulada,18/12/2026,2026-12-18,Venta directa de títulos del BCB,207.65371653106382,359.60784390379007,-151.95412737272625
+Operaciones con Títulos Públicos y financiamiento del BCB,diario,acumulada,24/12/2026,2026-12-24,Banco Central de Bolivia,2492.478441557363,3211.407097549563,-718.9286559921998
+Operaciones con Títulos Públicos y financiamiento del BCB,diario,acumulada,24/12/2026,2026-12-24,Créditos de Liquidez c/garantía del encaje legal en títulos,2.874571917808219,0.2,2.674571917808219
+Operaciones con Títulos Públicos y financiamiento del BCB,diario,acumulada,24/12/2026,2026-12-24,Financiamiento de corto plazo al sistema financiero,10.077934503424657,18.52201166180758,-8.444077158382921
+Operaciones con Títulos Públicos y financiamiento del BCB,diario,acumulada,24/12/2026,2026-12-24,Reportos,7.203362585616438,18.32201166180758,-11.11864907619114
+Operaciones con Títulos Públicos y financiamiento del BCB,diario,acumulada,24/12/2026,2026-12-24,Saldos netos de títulos,9665.328369639556,13753.953962811955,-4088.625593172399
+Operaciones con Títulos Públicos y financiamiento del BCB,diario,acumulada,24/12/2026,2026-12-24,Tesoro General de la Nación,7172.8499280821925,10542.546865262391,-3369.696937180199
+Operaciones con Títulos Públicos y financiamiento del BCB,diario,acumulada,24/12/2026,2026-12-24,Venta directa de títulos del BCB,207.49221321575342,359.60784390379007,-152.11563068803665
 Operaciones con Títulos Públicos y financiamiento del BCB,mensual,acumulada,30/11/2026,2026-11-30,Banco Central de Bolivia,2402.1917079142854,3211.407097549563,-809.2153896352775
 Operaciones con Títulos Públicos y financiamiento del BCB,mensual,acumulada,30/11/2026,2026-11-30,Créditos de Liquidez c/garantía del encaje legal en títulos,2.892436974789916,0.2,2.6924369747899157
 Operaciones con Títulos Públicos y financiamiento del BCB,mensual,acumulada,30/11/2026,2026-11-30,Financiamiento de corto plazo al sistema financiero,12.071199579831934,18.52201166180758,-6.450812081975645
@@ -154,8 +154,8 @@ Operaciones con Títulos Públicos y financiamiento del BCB,semanal,acumulada,30
 Operaciones con Títulos Públicos y financiamiento del BCB,semanal,acumulada,30/11/2026,2026-11-30,Saldos netos de títulos,9405.931817157983,13753.953962811955,-4348.022145653971
 Operaciones con Títulos Públicos y financiamiento del BCB,semanal,acumulada,30/11/2026,2026-11-30,Tesoro General de la Nación,7003.740109243698,10542.546865262391,-3538.8067560186937
 Operaciones con Títulos Públicos y financiamiento del BCB,semanal,acumulada,30/11/2026,2026-11-30,Venta directa de títulos del BCB,208.13071010504203,359.60784390379007,-151.47713379874804
-Precios y tasas de interés,diario,acumulada,18/12/2026,2026-12-18,Tasa premio de reporto del BCB en ME,0,0,0
-Precios y tasas de interés,diario,acumulada,18/12/2026,2026-12-18,Tasa premio de reporto del BCB en MN,14,9.75,4.25
+Precios y tasas de interés,diario,acumulada,24/12/2026,2026-12-24,Tasa premio de reporto del BCB en ME,0,0,0
+Precios y tasas de interés,diario,acumulada,24/12/2026,2026-12-24,Tasa premio de reporto del BCB en MN,14,9.75,4.25
 Precios y tasas de interés,diario,acumulada,30/11/2026,2026-11-30,Variación a doce meses inflación núcleo,3.8569343634708986,17.021816286535298,-13.1648819230644
 Precios y tasas de interés,diario,acumulada,30/11/2026,2026-11-30,Variación a doce meses inflación subyacente,6.645132865631287,19.325259739509292,-12.680126873878006
 Precios y tasas de interés,diario,acumulada,30/11/2026,2026-11-30,Variación a doce meses inflación total,7.828502428920725,20.399589983931854,-12.571087555011129
@@ -224,30 +224,30 @@ Precios y tasas de interés,semanal,acumulada,31/10/2026,2026-10-31,Variación m
 Precios y tasas de interés,semanal,acumulada,31/10/2026,2026-10-31,Índice Núcleo (2016=100),145.42008793232296,139.91305791888743,5.507030013435525
 Precios y tasas de interés,semanal,acumulada,31/10/2026,2026-10-31,Índice Subyacente (2016=100),147.62057714248795,139.92995828135795,7.690618861129991
 Precios y tasas de interés,semanal,acumulada,31/10/2026,2026-10-31,Índice de Precios al Consumidor (2016=100),156.01413424699996,147.1364641781,8.87767006889996
-Sector Externo,diario,acumulada,18/12/2026,2026-12-18,Activos externos netos de entidades financieras de intermediación,419.6783772280851,464.28320751166183,-44.604830283576746
-Sector Externo,diario,acumulada,18/12/2026,2026-12-18,Adjudicación de dólares en Ventas Directas (Sector Privado),0,0,0
-Sector Externo,diario,acumulada,18/12/2026,2026-12-18,Adjudicación de dólares en Ventas Directas (Sistema Financiero),0,0,0
-Sector Externo,diario,acumulada,18/12/2026,2026-12-18,Adjudicación de dólares en el Bolsín (Sector Privado),0,0,0
-Sector Externo,diario,acumulada,18/12/2026,2026-12-18,Adjudicación de dólares en el Bolsín (Sistema Financiero),0,0,0
-Sector Externo,diario,acumulada,18/12/2026,2026-12-18,Compras de dólares al Sistema Financiero,0,12,-12
-Sector Externo,diario,acumulada,18/12/2026,2026-12-18,DEG,25.251278409999998,39.71962566,-14.46834725
-Sector Externo,diario,acumulada,18/12/2026,2026-12-18,Divisas,1015.21404922,504.76077115,510.45327807
-Sector Externo,diario,acumulada,18/12/2026,2026-12-18,Obligaciones de reservas,1.09e-06,3.8e-07,7.1e-07
-Sector Externo,diario,acumulada,18/12/2026,2026-12-18,Oro,2915.08286,3132.98677968,-217.90391967999994
-Sector Externo,diario,acumulada,18/12/2026,2026-12-18,Oro en toneladas,24.408660140121146,22.336617030706904,2.072043109414242
-Sector Externo,diario,acumulada,18/12/2026,2026-12-18,Pasivos relacionados con operaciones con oro,0,741.6713285379009,-741.6713285379009
-Sector Externo,diario,acumulada,18/12/2026,2026-12-18,Posición con el FMI,34.61612038,35.77751305,-1.161392670000005
-Sector Externo,diario,acumulada,18/12/2026,2026-12-18,RIN (Incluyendo obligaciones relativas al oro),3990.16430687,2971.573360622099,1018.5909462479012
-Sector Externo,diario,acumulada,18/12/2026,2026-12-18,Recursos de Alta Liquidez,1302.8760449872555,551.9754727124636,750.9005722747919
-Sector Externo,diario,acumulada,18/12/2026,2026-12-18,Reservas Internacionales Brutas,3990.16430796,3713.2446895400003,276.91961841999955
-Sector Externo,diario,acumulada,18/12/2026,2026-12-18,Reservas Internacionales Netas,3990.16430687,3713.24468916,276.91961771000024
-Sector Externo,diario,acumulada,18/12/2026,2026-12-18,Reservas de Oro neto de Pasivos,2915.08285995,2391.315451142099,523.7674088079011
-Sector Externo,diario,acumulada,18/12/2026,2026-12-18,Reservas de Oro neto de Pasivos en toneladas,24.408660140121146,15.766620685365037,8.642039454756109
-Sector Externo,diario,acumulada,18/12/2026,2026-12-18,Transferencias al Exterior,46.2498942,918.0620133004766,-871.8121191004766
-Sector Externo,diario,acumulada,18/12/2026,2026-12-18,Transferencias del Exterior,50.4289383,970.8864306933841,-920.4574923933841
-Sector Externo,diario,acumulada,18/12/2026,2026-12-18,Transferencias del Sistema Financiero al exterior a través del BCB,0,0,0
-Sector Externo,diario,acumulada,18/12/2026,2026-12-18,Transferencias del exterior al Sistema Financiero a través del BCB,0,0,0
-Sector Externo,diario,acumulada,18/12/2026,2026-12-18,Índice de tipo de cambio real (base diciembre 2022=100),130.4015666,82.99598273007084,47.40558386992916
+Sector Externo,diario,acumulada,24/12/2026,2026-12-24,Activos externos netos de entidades financieras de intermediación,421.8453351232876,464.28320751166183,-42.43787238837422
+Sector Externo,diario,acumulada,24/12/2026,2026-12-24,Adjudicación de dólares en Ventas Directas (Sector Privado),0,0,0
+Sector Externo,diario,acumulada,24/12/2026,2026-12-24,Adjudicación de dólares en Ventas Directas (Sistema Financiero),0,0,0
+Sector Externo,diario,acumulada,24/12/2026,2026-12-24,Adjudicación de dólares en el Bolsín (Sector Privado),0,0,0
+Sector Externo,diario,acumulada,24/12/2026,2026-12-24,Adjudicación de dólares en el Bolsín (Sistema Financiero),0,0,0
+Sector Externo,diario,acumulada,24/12/2026,2026-12-24,Compras de dólares al Sistema Financiero,0,12,-12
+Sector Externo,diario,acumulada,24/12/2026,2026-12-24,DEG,24.51966928,39.71962566,-15.19995638
+Sector Externo,diario,acumulada,24/12/2026,2026-12-24,Divisas,2493.37871547,504.76077115,1988.6179443199999
+Sector Externo,diario,acumulada,24/12/2026,2026-12-24,Obligaciones de reservas,1.09e-06,3.8e-07,7.1e-07
+Sector Externo,diario,acumulada,24/12/2026,2026-12-24,Oro,2834.69049963,3132.98677968,-298.29628004999995
+Sector Externo,diario,acumulada,24/12/2026,2026-12-24,Oro en toneladas,24.4061227187546,22.336617030706904,2.0695056880476947
+Sector Externo,diario,acumulada,24/12/2026,2026-12-24,Pasivos relacionados con operaciones con oro,0,741.6713285379009,-741.6713285379009
+Sector Externo,diario,acumulada,24/12/2026,2026-12-24,Posición con el FMI,34.60725709,35.77751305,-1.1702559600000058
+Sector Externo,diario,acumulada,24/12/2026,2026-12-24,RIN (Incluyendo obligaciones relativas al oro),5387.19614256,2971.573360622099,2415.6227819379014
+Sector Externo,diario,acumulada,24/12/2026,2026-12-24,Recursos de Alta Liquidez,2772.84191781457,551.9754727124636,2220.8664451021064
+Sector Externo,diario,acumulada,24/12/2026,2026-12-24,Reservas Internacionales Brutas,5387.19614147,3713.2446895400003,1673.9514519299996
+Sector Externo,diario,acumulada,24/12/2026,2026-12-24,Reservas Internacionales Netas,5387.19614038,3713.24468916,1673.9514512199999
+Sector Externo,diario,acumulada,24/12/2026,2026-12-24,Reservas de Oro neto de Pasivos,2834.69049963,2391.315451142099,443.37504848790104
+Sector Externo,diario,acumulada,24/12/2026,2026-12-24,Reservas de Oro neto de Pasivos en toneladas,24.4061227187546,15.766620685365037,8.639502033389562
+Sector Externo,diario,acumulada,24/12/2026,2026-12-24,Transferencias al Exterior,38.5425616,918.0620133004766,-879.5194517004766
+Sector Externo,diario,acumulada,24/12/2026,2026-12-24,Transferencias del Exterior,38.1918628,970.8864306933841,-932.6945678933841
+Sector Externo,diario,acumulada,24/12/2026,2026-12-24,Transferencias del Sistema Financiero al exterior a través del BCB,0,0,0
+Sector Externo,diario,acumulada,24/12/2026,2026-12-24,Transferencias del exterior al Sistema Financiero a través del BCB,0,0,0
+Sector Externo,diario,acumulada,24/12/2026,2026-12-24,Índice de tipo de cambio real (base diciembre 2022=100),129.7395607,82.99598273007084,46.74357796992916
 Sector Externo,mensual,acumulada,30/11/2026,2026-11-30,Activos externos netos de entidades financieras de intermediación,416.9890659504202,464.28320751166183,-47.294141561241645
 Sector Externo,mensual,acumulada,30/11/2026,2026-11-30,Adjudicación de dólares en Ventas Directas (Sector Privado),0,0,0
 Sector Externo,mensual,acumulada,30/11/2026,2026-11-30,Adjudicación de dólares en Ventas Directas (Sistema Financiero),0,0,0
@@ -344,22 +344,22 @@ Sector Externo,semanal,acumulada,30/11/2026,2026-11-30,Transferencias del Exteri
 Sector Externo,semanal,acumulada,30/11/2026,2026-11-30,Transferencias del Sistema Financiero al exterior a través del BCB,0.423335,0,0.423335
 Sector Externo,semanal,acumulada,30/11/2026,2026-11-30,Transferencias del exterior al Sistema Financiero a través del BCB,0,0,0
 Sector Externo,semanal,acumulada,30/11/2026,2026-11-30,Índice de tipo de cambio real (base diciembre 2022=100),133.999520394977,82.99598273007084,51.00353766490616
-Sector Financiero,diario,acumulada,18/12/2026,2026-12-18,A la vista,4450.596275532766,6275.201726938774,-1824.605451406008
-Sector Financiero,diario,acumulada,18/12/2026,2026-12-18,Ahorro en el Sistema Financiero,23482.184480441636,35750.29025106071,-12268.105770619073
-Sector Financiero,diario,acumulada,18/12/2026,2026-12-18,Bolivianización Caja de Ahorro,90.57511361462234,93.06108312525613,-2.485969510633794
-Sector Financiero,diario,acumulada,18/12/2026,2026-12-18,Bolivianización Créditos,99.52909916915485,99.62913206135609,-0.10003289220124145
-Sector Financiero,diario,acumulada,18/12/2026,2026-12-18,Bolivianización Otros,94.63768227263587,96.44050055797454,-1.8028182853386738
-Sector Financiero,diario,acumulada,18/12/2026,2026-12-18,Bolivianización Plazo,89.1449212080781,93.03326508545376,-3.888343877375661
-Sector Financiero,diario,acumulada,18/12/2026,2026-12-18,Bolivianización Vista,85.76285840658794,89.63651320072582,-3.8736547941378774
-Sector Financiero,diario,acumulada,18/12/2026,2026-12-18,Bolivianización de Depósitos,90.07753560699749,93.13200363435709,-3.0544680273596043
-Sector Financiero,diario,acumulada,18/12/2026,2026-12-18,Bolivianización del Ahorro,87.78053844091009,90.59030935575,-2.809770914839902
-Sector Financiero,diario,acumulada,18/12/2026,2026-12-18,Caja de ahorro,7865.03942510468,12093.84420121137,-4228.80477610669
-Sector Financiero,diario,acumulada,18/12/2026,2026-12-18,Cartera,19749.139744427237,32827.31362985132,-13078.173885424083
-Sector Financiero,diario,acumulada,18/12/2026,2026-12-18,Crédito del sistema financiero a Empresas públicas,132.69673963319147,208.12512264868803,-75.42838301549656
-Sector Financiero,diario,acumulada,18/12/2026,2026-12-18,Crédito del sistema financiero a Gobernaciones y Municipios,126.1105038868085,221.5287321107872,-95.41822822397869
-Sector Financiero,diario,acumulada,18/12/2026,2026-12-18,Depósitos,23190.629897791492,35235.59621573616,-12044.966317944665
-Sector Financiero,diario,acumulada,18/12/2026,2026-12-18,Otros,487.88056716170223,915.8165428644317,-427.9359757027294
-Sector Financiero,diario,acumulada,18/12/2026,2026-12-18,Plazo,10387.113629992342,15950.733744721574,-5563.620114729232
+Sector Financiero,diario,acumulada,24/12/2026,2026-12-24,A la vista,4483.220663916952,6275.201726938774,-1791.9810630218226
+Sector Financiero,diario,acumulada,24/12/2026,2026-12-24,Ahorro en el Sistema Financiero,23481.501849533415,35750.29025106071,-12268.788401527294
+Sector Financiero,diario,acumulada,24/12/2026,2026-12-24,Bolivianización Caja de Ahorro,90.47133757076364,93.06108312525613,-2.589745554492495
+Sector Financiero,diario,acumulada,24/12/2026,2026-12-24,Bolivianización Créditos,99.5278422011174,99.62913206135609,-0.10128986023869402
+Sector Financiero,diario,acumulada,24/12/2026,2026-12-24,Bolivianización Otros,94.36598896095937,96.44050055797454,-2.0745115970151744
+Sector Financiero,diario,acumulada,24/12/2026,2026-12-24,Bolivianización Plazo,89.31292105428246,93.03326508545376,-3.720344031171308
+Sector Financiero,diario,acumulada,24/12/2026,2026-12-24,Bolivianización Vista,85.69465953522929,89.63651320072582,-3.9418536654965237
+Sector Financiero,diario,acumulada,24/12/2026,2026-12-24,Bolivianización de Depósitos,90.10636575662097,93.13200363435709,-3.0256378777361164
+Sector Financiero,diario,acumulada,24/12/2026,2026-12-24,Bolivianización del Ahorro,87.93014007653024,90.59030935575,-2.660169279219758
+Sector Financiero,diario,acumulada,24/12/2026,2026-12-24,Caja de ahorro,7773.409395756849,12093.84420121137,-4320.434805454521
+Sector Financiero,diario,acumulada,24/12/2026,2026-12-24,Cartera,19899.784376729447,32827.31362985132,-12927.529253121873
+Sector Financiero,diario,acumulada,24/12/2026,2026-12-24,Crédito del sistema financiero a Empresas públicas,133.0901230547945,208.12512264868803,-75.03499959389353
+Sector Financiero,diario,acumulada,24/12/2026,2026-12-24,Crédito del sistema financiero a Gobernaciones y Municipios,126.00415756934932,221.5287321107872,-95.52457454143787
+Sector Financiero,diario,acumulada,24/12/2026,2026-12-24,Depósitos,23190.106093523973,35235.59621573616,-12045.490122212184
+Sector Financiero,diario,acumulada,24/12/2026,2026-12-24,Otros,486.17906279965763,915.8165428644317,-429.637480064774
+Sector Financiero,diario,acumulada,24/12/2026,2026-12-24,Plazo,10447.296971050513,15950.733744721574,-5503.436773671061
 Sector Financiero,mensual,acumulada,30/11/2026,2026-11-30,A la vista,4464.3161347243695,6275.201726938774,-1810.8855922144048
 Sector Financiero,mensual,acumulada,30/11/2026,2026-11-30,Ahorro en el Sistema Financiero,23190.897294542505,35750.29025106071,-12559.392956518204
 Sector Financiero,mensual,acumulada,30/11/2026,2026-11-30,Bolivianización Caja de Ahorro,90.45882825561503,93.06108312525613,-2.6022548696411008
@@ -424,7 +424,7 @@ Sector Financiero,semanal,acumulada,30/11/2026,2026-11-30,Crédito del sistema f
 Sector Financiero,semanal,acumulada,30/11/2026,2026-11-30,Depósitos,22898.607154677313,35235.59621573616,-12336.989061058845
 Sector Financiero,semanal,acumulada,30/11/2026,2026-11-30,Otros,487.6535278697479,915.8165428644317,-428.16301499468375
 Sector Financiero,semanal,acumulada,30/11/2026,2026-11-30,Plazo,10182.907929477311,15950.733744721574,-5767.825815244263
-Tipo de Cambio Oficial,diario,acumulada,18/12/2026,2026-12-18,Tipo de Cambio Oficial,11.75,9.76,1.9900000000000002
+Tipo de Cambio Oficial,diario,acumulada,24/12/2026,2026-12-24,Tipo de Cambio Oficial,11.68,9.76,1.92
 Tipo de Cambio Oficial,mensual,acumulada,30/11/2026,2026-11-30,Tipo de Cambio Oficial,11.9,9.76,2.1400000000000006
 Tipo de Cambio Oficial,mensual,interanual,30/11/2026,2026-11-30,Tipo de Cambio Oficial,11.9,,
 Tipo de Cambio Oficial,mensual,mensual,30/11/2026,2026-11-30,Tipo de Cambio Oficial,11.9,12.09,-0.1899999999999995
@@ -449,7 +449,7 @@ Tipos de cambio y valor referencial del dólar estadounidense,semanal,acumulada,
 Tipos de cambio y valor referencial del dólar estadounidense,semanal,acumulada,30/4/2026,2026-04-30,Tipo de cambio de venta en el Bolsín,6.96,6.96,0.0
 Tipos de cambio y valor referencial del dólar estadounidense,semanal,acumulada,30/4/2026,2026-04-30,Valor referencial de compra del dólar estadounidense,9.7,7.89,1.8099999999999996
 Tipos de cambio y valor referencial del dólar estadounidense,semanal,acumulada,30/4/2026,2026-04-30,Valor referencial de venta del dólar estadounidense,9.9,8.55,1.3499999999999996
-Unidad de Fomento de Vivienda,diario,acumulada,18/12/2026,2026-12-18,UFV (día hábil),3.39603,3.04561,0.3504200000000002
+Unidad de Fomento de Vivienda,diario,acumulada,24/12/2026,2026-12-24,UFV (día hábil),3.40017,3.04561,0.3545600000000002
 Unidad de Fomento de Vivienda,diario,acumulada,30/11/2026,2026-11-30,UFV (último día del mes),3.38431,3.04561,0.3387000000000002
 Unidad de Fomento de Vivienda,mensual,acumulada,30/11/2026,2026-11-30,UFV (día hábil),3.38431,3.04561,0.3387000000000002
 Unidad de Fomento de Vivienda,mensual,acumulada,30/11/2026,2026-11-30,UFV (último día del mes),3.38431,3.04561,0.3387000000000002

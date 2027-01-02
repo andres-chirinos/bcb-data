@@ -21,17 +21,17 @@ sources:
   resource: https://www.bcb.gob.bo/bcb_estadisticas/index.php
   title: Panel de Estadísticas Semanales del BCB
   author: org:bcb-bolivia
-  last_modified: '2026-12-18T00:00:00Z'
+  last_modified: '2026-12-24T00:00:00Z'
 - id: api-bcb
   resource: https://www.bcb.gob.bo/bcb_estadisticas/api.php?v=4.0.5
   title: API JSON de Estadísticas Semanales (v=4.0.5)
   author: org:bcb-bolivia
-  last_modified: '2026-12-18T00:00:00Z'
+  last_modified: '2026-12-24T00:00:00Z'
 x-odkn:
   metadata:
   - standard: datapackage/2.0
     path: /datapackage.json
-    sha256: af201f563e2cf1381b117a96d63952a936d501fd6be80ae98d72e28e92bedb20
+    sha256: 09a0ad9d71ff7cde34899f19d1de8793638bc4366a357fcf4d8a3fb8ec5d4833
     format: json
     publisher:
       name: Banco Central de Bolivia (BCB)
@@ -39,7 +39,7 @@ x-odkn:
     license: NOASSERTION
   distributions:
   - path: /data/sectores/precios_y_tasas_de_interes.csv
-    sha256: f4145ff03075f2c69fa2f93a1fda94429f730a4f85765eaa6bfaee316efcabd8
+    sha256: 40fe046a7a08c7c5b87023ee8ddb008f2ab6b7f3c8a3c3f47321c9f2acd1747f
     format: csv
     media_type: text/csv
     byte_size: 88689
@@ -54,7 +54,7 @@ x-odkn:
   coverage:
     temporal:
       start: '1987-12-31'
-      end: '2026-12-18'
+      end: '2026-12-24'
 ---
 
 # Precios y tasas de interés
